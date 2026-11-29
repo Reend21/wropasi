@@ -17,8 +17,8 @@ from gi.repository import Gtk, Adw, Gdk, Gio, GLib  # noqa: E402
 from .constants import APP_ID
 from .i18n import _
 from .system import get_system_info, desktop_install, desktop_uninstall
-from .formats import get_handler, get_unknown_result
-from .formats.base import Action, FormatResult
+from .handlers import get_handler, get_unknown_result
+from .handlers.base import Action, FormatResult
 
 
 # Application class managing lifecycle and single/multi instance behavior

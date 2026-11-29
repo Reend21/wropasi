@@ -1,9 +1,9 @@
 app/src/wropasi/app.py
-app/src/wropasi/formats/__init__.py
-app/src/wropasi/formats/base.py
-app/src/wropasi/formats/deb.py
-app/src/wropasi/formats/rpm.py
-app/src/wropasi/formats/appimage.py
-app/src/wropasi/formats/flatpak.py
-app/src/wropasi/formats/snap.py
-app/src/wropasi/formats/pacman.py
+app/src/wropasi/handlers/__init__.py
+app/src/wropasi/handlers/base.py
+app/src/wropasi/handlers/deb.py
+app/src/wropasi/handlers/rpm.py
+app/src/wropasi/handlers/appimage.py
+app/src/wropasi/handlers/flatpak.py
+app/src/wropasi/handlers/snap.py
+app/src/wropasi/handlers/pacman.py

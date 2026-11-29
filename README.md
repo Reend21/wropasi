@@ -31,7 +31,7 @@ And the **Guide the User** method solves that. After the text and symbolic image
 
 wropasi is currently in **alpha** state, which means the app is working but i need to finish localization integration, properly check all the both Turkish and English strings and package it to .deb and .rpm packages. Then we can talk about an stable release.
 
-You can help me by adding new PM handlers, (located at app/src/wropasi/formats), polish and check the existing ones, **try wropasi in your own system**, do localization for your language and creating a .deb package because i dont know how to package debs.
+You can help me by adding new PM handlers, (located at app/src/wropasi/handlers), polish and check the existing ones, **try wropasi in your own system**, do localization for your language and creating a .deb package because i dont know how to package debs.
 
 Found a thing? If you can fix yourself own, just make an pull request properly. If you cant just create a issue.
 
