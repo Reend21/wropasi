@@ -31,6 +31,8 @@
 - [ !STABLE! ] AppImage (.AppImage) handler was added.
 - [ !STABLE! ] Pacman (.pkg.tar.*) handler was added.
 - [ !STABLE! ] PKGBUILD (AUR) handler was added.
+- [ !STABLE! ] Handler selection was moved from file extensions to MIME types.
+- [ !STABLE! ] Desktop MIME registration and default associations were completed, including .pkg.tar.* and PKGBUILD.
 - [ NEXT ] .exe, .msi, .msix, .appx, .msu, .cab and .dll handler will be added.
 - [ NEXT ] .desktop handler will be added.
 - [ NEXT ] .sh handler will be added.
@@ -68,7 +70,7 @@
 - [ NEXT ] Settings page and cache refresh will be added
 - [ NEXT ] Already-installed package warning
 - [ NEXT ] Uninstall and update actions will be added
-- [ NEXT ] Cache system will be reviewed and made refreshable
+- [ !STABLE! ] Cache system was replaced with real-time dynamic system detection.
 - [ NEXT ] Install-in-container action (Distrobox/Toolbx) will be added
 - [ NEXT ] Proper AppImage integration will be added
 - [ NEXT ] Bug report feature and About dialog will be added

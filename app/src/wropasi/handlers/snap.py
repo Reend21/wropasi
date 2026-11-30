@@ -17,7 +17,7 @@ from ..system import get_native_install_cmd
 
 
 class SnapHandler(BaseFormatHandler):
-    extensions = (".snap",)
+    mime_types = ("application/vnd.snap",)
     display_name = "Snap (.snap)"
 
     def extract_name(self, filepath: str) -> str:

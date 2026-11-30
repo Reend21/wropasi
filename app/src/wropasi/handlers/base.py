@@ -48,9 +48,12 @@ class FormatResult:
 
 # Abstract base class that all format handlers must implement
 class BaseFormatHandler(ABC):
-    extensions: tuple[str, ...] = ()
+    mime_types: tuple[str, ...] = ()
     display_name: str = ""
     required_pm: str | None = None
+    # When analyze() rejects a file, hand it to the user's normal archive
+    # manager instead of silently exiting.
+    archive_fallback: bool = False
 
     # Extract the application / package name from a filepath
     @abstractmethod

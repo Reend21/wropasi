@@ -1,9 +1,14 @@
 # Format handler registry.
+#
+# Handlers are selected by MIME type. Filename checks are only kept where a
+# format has no reliable MIME type (PKGBUILD) or to reject formats that share
+# a MIME type with a supported handler (udeb, source RPM).
 
 from __future__ import annotations
 
 import os
 import re
+import subprocess
 
 from ..i18n import _
 from .base import BaseFormatHandler, FormatResult, StatusInfo, Action  # noqa: F401
@@ -25,29 +30,137 @@ _HANDLERS: list[BaseFormatHandler] = [
     PKGBUILDHandler(),
 ]
 
+_PKGBUILD_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, PKGBUILDHandler)
+)
+
+_PKGTAR_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, PkgTarHandler)
+)
+
+_ARCH_PKG_PATTERN = re.compile(r"\.pkg\.tar(\.[a-z0-9]+)?$", re.I)
+
 _REGISTRY: dict[str, BaseFormatHandler] = {}
 for _handler in _HANDLERS:
-    for _ext in _handler.extensions:
-        _REGISTRY[_ext] = _handler
+    for _mime_type in _handler.mime_types:
+        _REGISTRY[_mime_type.lower()] = _handler
+
+# Content sniffing reports these types for tar archives and for files it cannot
+# identify. When that happens we ask again using the filename / glob database,
+# which can surface types such as application/vnd.flatpakref or our custom Arch
+# package MIME type.
+_FILENAME_FALLBACK_TYPES = frozenset({
+    "application/x-tar",
+    "application/x-compressed-tar",
+    "application/x-bzip-compressed-tar",
+    "application/x-bzip2-compressed-tar",
+    "application/x-xz-compressed-tar",
+    "application/x-zstd-compressed-tar",
+    "application/x-lz4-compressed-tar",
+    "application/x-lzip-compressed-tar",
+    "application/x-lzma-compressed-tar",
+    "application/x-tzo",
+    "application/x-brotli-compressed-tar",
+    "application/zstd",
+    "application/gzip",
+    "application/x-xz",
+    "application/x-bzip2",
+    "application/x-compress",
+    "application/octet-stream",
+    "application/x-zerosize",
+    "text/plain",
+})
 
 
-def get_handler(filepath_or_ext: str) -> BaseFormatHandler | None:
-    # 1. Bare filename: e.g. "PKGBUILD"
-    basename = os.path.basename(filepath_or_ext)
+def _read_head(filepath: str) -> bytes | None:
+    if not os.path.isfile(filepath):
+        return None
+    try:
+        if os.path.getsize(filepath) == 0:
+            return b""
+        with open(filepath, "rb") as fh:
+            return fh.read(4096)
+    except OSError:
+        return None
+
+
+# Guess a type from file content only (Gio magic, with xdg-mime as fallback).
+def get_content_mime_type(filepath: str) -> str | None:
+    data = _read_head(filepath)
+    try:
+        from gi.repository import Gio
+
+        content_type, _uncertain = Gio.content_type_guess(filepath, data)
+        if content_type:
+            return content_type
+    except Exception:
+        pass
+
+    try:
+        proc = subprocess.run(
+            ["xdg-mime", "query", "filetype", filepath],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        if proc.returncode == 0:
+            content_type = proc.stdout.strip()
+            if content_type:
+                return content_type
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+    return None
+
+
+# Detect a file's MIME type using the freedesktop shared-mime-info database.
+# Content detection wins for real package files; the filename database is used
+# as a second pass for archives and ambiguous/empty files.
+def _detect_mime_type(filepath: str) -> str | None:
+    content_type = get_content_mime_type(filepath)
+
+    if content_type and content_type.lower() not in _FILENAME_FALLBACK_TYPES:
+        return content_type
+
+    try:
+        from gi.repository import Gio
+
+        filename_type, _uncertain = Gio.content_type_guess(filepath, None)
+        if filename_type and filename_type.lower() not in _FILENAME_FALLBACK_TYPES:
+            return filename_type
+    except Exception:
+        pass
+
+    return content_type
+
+
+def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
+    # Allow callers that already know the MIME type (useful for tests and APIs).
+    mime_key = filepath_or_mime.lower()
+    if "/" in mime_key and mime_key in _REGISTRY:
+        return _REGISTRY[mime_key]
+
+    basename = os.path.basename(filepath_or_mime)
+
+    # PKGBUILD has no reliable MIME type; its exact filename is the marker.
     if basename.upper() == "PKGBUILD":
-        return _REGISTRY.get("PKGBUILD")
+        return _PKGBUILD_HANDLER
 
-    # 2. Arch Linux package compound extension: .pkg.tar(.zst|.xz|...)
-    if re.search(r"\.pkg\.tar(\.[a-z0-9]+)?$", filepath_or_ext, re.I):
-        return _REGISTRY.get(".pkg.tar")
+    # Arch Linux packages use the standard compound extension .pkg.tar.*
+    if _ARCH_PKG_PATTERN.search(basename):
+        return _PKGTAR_HANDLER
 
-    # 3. Standard extension lookup
-    ext = os.path.splitext(filepath_or_ext)[1].lower()
-    if ext in _REGISTRY:
-        return _REGISTRY[ext]
+    # These formats share a MIME type with a supported handler but are not
+    # supported yet. Reject them instead of routing them to the wrong handler.
+    lower_name = basename.lower()
+    if lower_name.endswith((".udeb", ".src.rpm", ".nosrc.rpm")):
+        return None
 
-    # 4. Direct match (e.g. if ".deb" was passed directly)
-    return _REGISTRY.get(filepath_or_ext.lower())
+    mime_type = _detect_mime_type(filepath_or_mime)
+    if mime_type is None:
+        return None
+
+    return _REGISTRY.get(mime_type.lower())
 
 
 # Generate fallback result for unknown / unsupported formats.

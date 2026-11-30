@@ -18,7 +18,7 @@ from ..system import get_native_install_cmd
 
 # Handler for Flatpak application bundles (.flatpak)
 class FlatpakBundleHandler(BaseFormatHandler):
-    extensions = (".flatpak",)
+    mime_types = ("application/vnd.flatpak",)
     display_name = "Flatpak (.flatpak)"
 
     def extract_name(self, filepath: str) -> str:
@@ -153,7 +153,10 @@ class FlatpakBundleHandler(BaseFormatHandler):
 
 # Handler for Flatpak reference files (.flatpakref)
 class FlatpakRefHandler(BaseFormatHandler):
-    extensions = (".flatpakref",)
+    mime_types = (
+        "application/vnd.flatpak.ref",
+        "application/vnd.flatpakref",
+    )
     display_name = "Flatpak Reference (.flatpakref)"
     required_pm = "flatpak"
 

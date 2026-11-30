@@ -6,7 +6,11 @@ from .base import NativeFormatHandler
 
 
 class DebHandler(NativeFormatHandler):
-    extensions = (".deb",)
+    mime_types = (
+        "application/vnd.debian.binary-package",
+        "application/x-deb",
+        "application/x-debian-package",
+    )
     display_name = "Debian (.deb)"
     required_pm = "dpkg"
     compatible_pms = ("dpkg", "apt")

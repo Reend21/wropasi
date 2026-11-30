@@ -14,7 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, Gdk, Gio, GLib  # noqa: E402
 
-from .constants import APP_ID
+from .constants import APP_ID, APP_VERSION
 from .i18n import _
 from .system import get_system_info, desktop_install, desktop_uninstall
 from .handlers import get_handler, get_unknown_result
@@ -64,7 +64,7 @@ class WropasiWindow(Adw.ApplicationWindow):
             else:
                 self.result = get_unknown_result(self.ext)
 
-        # Silent exit if format was rejected (e.g. non-Arch tar file)
+        # Silent exit if format was ignored (e.g. standard archive files)
         if self.result is None:
             return
 
@@ -472,8 +472,12 @@ def main():
     if len(sys.argv) >= 2 and sys.argv[1] in ("--help", "-h"):
         print(
             "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
-            "       wropasi --test <scenario-id>  |  wropasi --test list"
+            "       wropasi --version   |  wropasi --test <scenario-id>  |  wropasi --test list"
         )
+        sys.exit(0)
+
+    if len(sys.argv) >= 2 and sys.argv[1] in ("--version", "-v"):
+        print(f"wropasi {APP_VERSION}")
         sys.exit(0)
 
     if len(sys.argv) >= 2 and sys.argv[1] == "--install":
@@ -512,10 +516,31 @@ def main():
 
     if len(sys.argv) < 2:
         print(
-            "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall",
+            "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
+            "       wropasi --version   |  wropasi --test <scenario-id>  |  wropasi --test list",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    app = WropasiApp(filepath=sys.argv[1])
+    target_path = sys.argv[1]
+    if target_path.startswith("-"):
+        print(
+            f"error: unrecognized option '{target_path}'\n"
+            "run 'wropasi --help' for usage.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    if not os.path.exists(target_path):
+        print(f"error: file not found '{target_path}'", file=sys.stderr)
+        sys.exit(1)
+
+    if os.path.isdir(target_path):
+        print(
+            f"error: '{target_path}' is a directory, not a package file",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    app = WropasiApp(filepath=target_path)
     sys.exit(app.run(sys.argv[:1]))

@@ -15,7 +15,7 @@
     <glob pattern="*.flatpakref"/>
   </mime-type>
 
-  <!-- AppImage (.AppImage / .appimage) 
+  <!-- AppImage (.AppImage / .appimage)
       Freedesktop'ta birden fazla tip önerilmiş (x-iso9660-appimage vb.), resmi konsensüs application/vnd.appimage üzerine yaklaşıyor. Her iki glob da eklenmiştir.
   -->
   <mime-type type="application/vnd.appimage">
@@ -27,6 +27,33 @@
     <magic priority="60">
       <match type="string" offset="8" value="AI\x02"/>
     </magic>
+  </mime-type>
+
+  <!-- Arch Linux binary package (.pkg.tar / .pkg.tar.*) -->
+  <mime-type type="application/x-archlinux-package">
+    <comment>Arch Linux Package</comment>
+    <comment xml:lang="tr">Arch Linux Paketi</comment>
+    <acronym>Arch</acronym>
+    <glob pattern="*.pkg.tar" weight="90"/>
+    <glob pattern="*.pkg.tar.zst" weight="95"/>
+    <glob pattern="*.pkg.tar.xz" weight="95"/>
+    <glob pattern="*.pkg.tar.gz" weight="95"/>
+    <glob pattern="*.pkg.tar.bz2" weight="95"/>
+    <glob pattern="*.pkg.tar.lz4" weight="95"/>
+    <glob pattern="*.pkg.tar.lz" weight="95"/>
+    <glob pattern="*.pkg.tar.lzma" weight="95"/>
+    <glob pattern="*.pkg.tar.lzo" weight="95"/>
+    <glob pattern="*.pkg.tar.Z" weight="95"/>
+    <glob pattern="*.pkg.tar.z" weight="95"/>
+    <glob pattern="*.pkg.tar.*" weight="90"/>
+  </mime-type>
+
+  <!-- Arch Linux / AUR PKGBUILD recipe -->
+  <mime-type type="application/x-archlinux-pkgbuild">
+    <comment>Arch Linux PKGBUILD</comment>
+    <comment xml:lang="tr">Arch Linux PKGBUILD Dosyası</comment>
+    <acronym>PKGBUILD</acronym>
+    <glob pattern="PKGBUILD"/>
   </mime-type>
 
 </mime-info>

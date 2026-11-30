@@ -10,7 +10,10 @@ from .base import BaseFormatHandler, FormatResult, StatusInfo
 
 
 class AppImageHandler(BaseFormatHandler):
-    extensions = (".appimage",)
+    mime_types = (
+        "application/vnd.appimage",
+        "application/x-iso9660-appimage",
+    )
     display_name = "AppImage (.AppImage)"
     required_pm = None  # Portable bundle; does not require a native package manager
 

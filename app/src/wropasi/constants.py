@@ -3,6 +3,21 @@
 from textwrap import dedent
 
 APP_ID = "io.github.wropasi"
+APP_NAME = "wropasi"
+APP_VERSION = "0.1.0"
+
+# MIME types wropasi registers as its default handlers.
+MIME_TYPES = [
+    "application/vnd.debian.binary-package",
+    "application/x-rpm",
+    "application/vnd.snap",
+    "application/vnd.flatpak",
+    "application/vnd.flatpakref",
+    "application/vnd.flatpak.ref",
+    "application/vnd.appimage",
+    "application/x-archlinux-package",
+    "application/x-archlinux-pkgbuild",
+]
 
 DESKTOP_ENTRY = dedent("""\
     [Desktop Entry]
@@ -14,8 +29,8 @@ DESKTOP_ENTRY = dedent("""\
     NoDisplay=true
     Type=Application
     Categories=System;PackageManager;Settings;
-    Keywords=package;install;deb;rpm;flatpak;snap;appimage;paket;
-    MimeType=application/vnd.debian.binary-package;application/x-rpm;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpakref;application/vnd.flatpak.ref;application/vnd.appimage;
+    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;paket;
+    MimeType={mime_types};
 """)
 
 MIME_XML = dedent("""\
@@ -48,15 +63,32 @@ MIME_XML = dedent("""\
         </magic>
     </mime-type>
 
+    <!-- Arch Linux binary package (.pkg.tar / .pkg.tar.*) -->
+    <mime-type type="application/x-archlinux-package">
+        <comment>Arch Linux Package</comment>
+        <comment xml:lang="tr">Arch Linux Paketi</comment>
+        <acronym>Arch</acronym>
+        <glob pattern="*.pkg.tar" weight="90"/>
+        <glob pattern="*.pkg.tar.zst" weight="95"/>
+        <glob pattern="*.pkg.tar.xz" weight="95"/>
+        <glob pattern="*.pkg.tar.gz" weight="95"/>
+        <glob pattern="*.pkg.tar.bz2" weight="95"/>
+        <glob pattern="*.pkg.tar.lz4" weight="95"/>
+        <glob pattern="*.pkg.tar.lz" weight="95"/>
+        <glob pattern="*.pkg.tar.lzma" weight="95"/>
+        <glob pattern="*.pkg.tar.lzo" weight="95"/>
+        <glob pattern="*.pkg.tar.Z" weight="95"/>
+        <glob pattern="*.pkg.tar.z" weight="95"/>
+        <glob pattern="*.pkg.tar.*" weight="90"/>
+    </mime-type>
+
+    <!-- Arch Linux / AUR PKGBUILD recipe -->
+    <mime-type type="application/x-archlinux-pkgbuild">
+        <comment>Arch Linux PKGBUILD</comment>
+        <comment xml:lang="tr">Arch Linux PKGBUILD Dosyası</comment>
+        <acronym>PKGBUILD</acronym>
+        <glob pattern="PKGBUILD"/>
+    </mime-type>
+
     </mime-info>
 """)
-
-MIME_TYPES = [
-    "application/vnd.debian.binary-package",
-    "application/x-rpm",
-    "application/vnd.snap",
-    "application/vnd.flatpak",
-    "application/vnd.flatpakref",
-    "application/vnd.flatpak.ref",
-    "application/vnd.appimage",
-]

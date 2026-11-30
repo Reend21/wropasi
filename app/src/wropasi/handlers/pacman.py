@@ -1,17 +1,13 @@
 # Pacman / AUR format handlers.
 #
-# PkgTarHandler  – Arch Linux binary packages (.pkg.tar.zst / .pkg.tar.xz / …)
-#                  Registered under the virtual extension ".pkg.tar".
-#                  Performs a content check (looks for .PKGINFO) so that
-#                  ordinary .tar.zst archives never trigger a wropasi dialog.
-#
+# PkgTarHandler   – Arch Linux binary packages (.pkg.tar.zst / .pkg.tar.xz / …)
 # PKGBUILDHandler – Arch / AUR source-build recipes (bare filename "PKGBUILD").
-#                   No content check is needed; nobody names a random file PKGBUILD.
 
 from __future__ import annotations
 
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import tarfile
@@ -33,12 +29,16 @@ from ..system import get_native_install_cmd
 # ---------------------------------------------------------------------------
 
 class PkgTarHandler(NativeFormatHandler):
-    extensions    = (".pkg.tar",)       # virtual compound-extension key
+    mime_types = ("application/x-archlinux-package",)
     display_name  = "Arch Linux Package (.pkg.tar)"
     compatible_pms = ("pacman",)
 
     def _read_pkginfo_name(self, filepath: str) -> str | None:
         """Attempt to read the exact pkgname from .PKGINFO inside the archive."""
+        if not os.path.isfile(filepath):
+            return None
+
+        # 1. Try python tarfile (works natively for gz, bz2, xz; and zstd on Python 3.14+)
         try:
             with tarfile.open(filepath, "r:*") as tf:
                 try:
@@ -46,13 +46,15 @@ class PkgTarHandler(NativeFormatHandler):
                     if f:
                         for line in f:
                             s = line.decode("utf-8", "ignore").strip()
-                            if s.startswith("pkgname ="):
-                                return s.split("=", 1)[1].strip()
+                            m = re.match(r"^pkgname\s*=\s*(.+)$", s)
+                            if m:
+                                return m.group(1).strip()
                 except Exception:
                     pass
         except Exception:
             pass
 
+        # 2. Try fast tar extraction of .PKGINFO only
         try:
             proc = subprocess.run(
                 ["tar", "-xOf", filepath, ".PKGINFO"],
@@ -60,9 +62,9 @@ class PkgTarHandler(NativeFormatHandler):
             )
             if proc.returncode == 0:
                 for line in proc.stdout.splitlines():
-                    s = line.strip()
-                    if s.startswith("pkgname ="):
-                        return s.split("=", 1)[1].strip()
+                    m = re.match(r"^pkgname\s*=\s*(.+)$", line.strip())
+                    if m:
+                        return m.group(1).strip()
         except Exception:
             pass
         return None
@@ -81,47 +83,17 @@ class PkgTarHandler(NativeFormatHandler):
             basename,
             flags=re.I,
         )
-        # Strip version-pkgrel-arch: foo-1.0-1-x86_64 → foo
+        # Arch package format specification: <pkgname>-<pkgver>-<pkgrel>-<arch>
+        # The last three hyphen-delimited fields are arch, pkgrel, and pkgver.
+        parts = name.rsplit("-", 3)
+        if len(parts) == 4 and parts[0]:
+            return parts[0]
+
+        # Fallback: strip version-pkgrel-arch if standard split didn't match 4 parts
         name = re.sub(r"-\d.*$", "", name)
         return name or basename
 
-    @staticmethod
-    def _is_arch_package(filepath: str) -> bool:
-        """Return True if the archive contains a .PKGINFO entry (Arch package marker)."""
-        # Try Python tarfile first – supports gz, bz2, xz natively.
-        try:
-            with tarfile.open(filepath, "r:*") as tf:
-                for member in tf:
-                    if member.name == ".PKGINFO":
-                        return True
-            return False
-        except (tarfile.CompressionError, tarfile.ReadError):
-            pass   # fall through to system tar (handles zstd on Python < 3.14)
-        except Exception:
-            pass
-
-        # Fallback: system tar via libarchive (handles zstd on Arch and most distros).
-        try:
-            proc = subprocess.run(
-                ["tar", "tf", filepath],
-                capture_output=True, text=True, timeout=10,
-            )
-            if proc.returncode == 0:
-                return ".PKGINFO" in proc.stdout.splitlines()
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-
-        return False
-
-    def analyze(self, filepath: str, system_info: dict) -> FormatResult | None:
-        # Content gate: if the file exists and isn't an Arch package, signal the
-        # caller to close silently by returning None.
-        # Non-existent paths (test / mock mode) bypass the check.
-        if os.path.exists(filepath) and not self._is_arch_package(filepath):
-            return None
-        # Delegate to NativeFormatHandler – it already handles pacman in
-        # _build_compatible(), and alien is excluded automatically in
-        # _build_incompatible() because ext ≠ ".deb" / ".rpm".
+    def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         return super().analyze(filepath, system_info)
 
 
@@ -130,22 +102,70 @@ class PkgTarHandler(NativeFormatHandler):
 # ---------------------------------------------------------------------------
 
 class PKGBUILDHandler(BaseFormatHandler):
-    extensions   = ("PKGBUILD",)        # bare filename, not an extension
+    # Most systems only report text/plain. The exact filename is the reliable
+    # marker; the custom MIME type is used when the desktop database knows it.
+    mime_types = ("application/x-archlinux-pkgbuild",)
     display_name = "PKGBUILD (Arch / AUR)"
 
     def extract_name(self, filepath: str) -> str:
-        """Read pkgname= from the PKGBUILD; fall back to parent directory name."""
-        try:
-            with open(filepath, "r", encoding="utf-8", errors="ignore") as fh:
-                for line in fh:
-                    line = line.strip()
-                    if line.startswith("pkgname="):
-                        val = line.split("=", 1)[1].strip().strip("'\"()")
-                        val = val.split()[0].strip("'\"")
-                        if val:
-                            return val
-        except Exception:
-            pass
+        """Extract pkgname (or pkgbase) from a PKGBUILD file."""
+        if os.path.isfile(filepath):
+            try:
+                pkgbase = None
+                pkgname = None
+                in_pkgname_array = False
+                array_items: list[str] = []
+
+                with open(filepath, "r", encoding="utf-8", errors="ignore") as fh:
+                    for line in fh:
+                        line = line.strip()
+                        if not line or line.startswith("#"):
+                            continue
+
+                        # Check for pkgbase
+                        m_base = re.match(r"^pkgbase\s*=\s*['\"]?([a-zA-Z0-9@+._-]+)['\"]?", line)
+                        if m_base and not pkgbase:
+                            pkgbase = m_base.group(1)
+
+                        # Check for pkgname=
+                        if in_pkgname_array:
+                            if ")" in line:
+                                before_paren = line.split(")", 1)[0]
+                                tokens = re.findall(r"['\"]?([a-zA-Z0-9@+._-]+)['\"]?", before_paren)
+                                array_items.extend(t for t in tokens if t)
+                                in_pkgname_array = False
+                                if array_items and not pkgname:
+                                    pkgname = array_items[0]
+                            else:
+                                tokens = re.findall(r"['\"]?([a-zA-Z0-9@+._-]+)['\"]?", line)
+                                array_items.extend(t for t in tokens if t)
+                            continue
+
+                        m_pkg = re.match(r"^pkgname\s*=\s*(.*)$", line)
+                        if m_pkg:
+                            raw_val = m_pkg.group(1).strip()
+                            if raw_val.startswith("("):
+                                if ")" in raw_val:
+                                    inner = raw_val.strip("()")
+                                    tokens = re.findall(r"['\"]?([a-zA-Z0-9@+._-]+)['\"]?", inner)
+                                    if tokens:
+                                        pkgname = tokens[0]
+                                else:
+                                    in_pkgname_array = True
+                                    tokens = re.findall(r"['\"]?([a-zA-Z0-9@+._-]+)['\"]?", raw_val.lstrip("("))
+                                    array_items.extend(t for t in tokens if t)
+                            else:
+                                m_val = re.match(r"^['\"]?([a-zA-Z0-9@+._-]+)['\"]?", raw_val)
+                                if m_val:
+                                    pkgname = m_val.group(1)
+
+                if pkgbase:
+                    return pkgbase
+                if pkgname:
+                    return pkgname
+            except Exception:
+                pass
+
         parent = os.path.basename(os.path.dirname(os.path.abspath(filepath)))
         if parent and parent != "/":
             return parent
@@ -155,9 +175,10 @@ class PKGBUILDHandler(BaseFormatHandler):
         name      = self.extract_name(filepath)
         native_pm = system_info.get("native_pm")
         # Treat the system as makepkg-capable when native_pm is pacman (covers
-        # test / mock mode) or when makepkg is actually on PATH.
+        # test / mock mode) or when makepkg is actually available.
         has_makepkg = (
             native_pm == "pacman"
+            or system_info.get("has_makepkg", False)
             or shutil.which("makepkg") is not None
         )
 
@@ -169,7 +190,7 @@ class PKGBUILDHandler(BaseFormatHandler):
 
     def _build_compatible(self, name: str, filepath: str) -> FormatResult:
         pkg_dir   = os.path.dirname(os.path.abspath(filepath))
-        build_cmd = f'cd "{pkg_dir}" && makepkg -si'
+        build_cmd = f"cd {shlex.quote(pkg_dir)} && makepkg -si"
 
         return FormatResult(
             status=StatusInfo(
