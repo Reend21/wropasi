@@ -2,10 +2,22 @@
 
 from __future__ import annotations
 
+import html
+import os
+import platform
+import re
+import shlex
+import urllib.parse
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
 from ..i18n import _
+from ..system import PM_DISPLAY, is_arch_compatible
+
+
+def escape_markup(text: str) -> str:
+    """Escape dynamic text for safe interpolation inside Pango markup templates."""
+    return html.escape(text, quote=False)
 
 
 # Status information displayed to the user (icon + CSS class + title + body)
@@ -15,6 +27,9 @@ class StatusInfo:
     css_class: str   # "success", "warning", "error"
     title: str
     body: str
+    alt_icon_names: tuple[str, ...] = ()
+    fallback_icon_path: str = ""
+    badge_icon_name: str = ""
 
 
 # A single action presented to the user
@@ -66,6 +81,17 @@ class BaseFormatHandler(ABC):
         ...
 
 
+_ARCH_TOKEN_RE = re.compile(
+    r"(?:^|[._-])("
+    r"x86_64|amd64|x64|aarch64|arm64|"
+    r"armv7hl|armv7h|armv7l|armhf|"
+    r"i[3-6]86|noarch|all|any|"
+    r"ppc64le|ppc64el|s390x|riscv64"
+    r")(?:\.[a-z0-9.]+)?$",
+    re.I,
+)
+
+
 # Base handler for packages tied to a native package manager (deb, rpm, etc.)
 class NativeFormatHandler(BaseFormatHandler):
     compatible_pms: tuple[str, ...] = ()
@@ -78,9 +104,6 @@ class NativeFormatHandler(BaseFormatHandler):
         return native_pm == self.required_pm
 
     def extract_name(self, filepath: str) -> str:
-        import os
-        import re
-
         base = os.path.basename(filepath)
         name, _ = os.path.splitext(base)
         cleaned = re.sub(
@@ -94,14 +117,35 @@ class NativeFormatHandler(BaseFormatHandler):
         parts = re.split(r"-(?=\d)", cleaned)
         return parts[0]
 
+    def extract_arch(self, filepath: str) -> str | None:
+        """Extract target CPU architecture from the package filename."""
+        base = os.path.basename(filepath)
+        match = _ARCH_TOKEN_RE.search(base)
+        return match.group(1) if match else None
+
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         name = self.extract_name(filepath)
+        pkg_arch = self.extract_arch(filepath)
+        sys_arch = system_info.get("arch") or platform.machine()
+        arch_ok = is_arch_compatible(pkg_arch, sys_arch)
         native_pm = system_info.get("native_pm")
 
         if self.is_compatible(native_pm):
+            if not arch_ok and pkg_arch:
+                return self._build_arch_mismatch(
+                    name, pkg_arch, sys_arch, native_pm, system_info
+                )
             return self._build_compatible(name, filepath, native_pm, system_info)
 
-        return self._build_incompatible(name, filepath, native_pm, system_info)
+        return self._build_incompatible(
+            name,
+            filepath,
+            native_pm,
+            system_info,
+            pkg_arch=pkg_arch,
+            sys_arch=sys_arch,
+            arch_ok=arch_ok,
+        )
 
     def _build_compatible(
         self,
@@ -110,18 +154,24 @@ class NativeFormatHandler(BaseFormatHandler):
         native_pm: str | None,
         system_info: dict,
     ) -> FormatResult:
+        q_path = shlex.quote(filepath)
         if native_pm in ("dpkg", "apt"):
-            fallback_cmd = f'sudo apt install "{filepath}"'
+            fallback_cmd = f"sudo apt install {q_path}"
         elif native_pm == "dnf":
-            fallback_cmd = f'sudo dnf install "{filepath}"'
+            fallback_cmd = f"sudo dnf install {q_path}"
         elif native_pm == "zypper":
-            fallback_cmd = f'sudo zypper install "{filepath}"'
+            fallback_cmd = f"sudo zypper install {q_path}"
         elif native_pm == "rpm":
-            fallback_cmd = f'sudo rpm -i "{filepath}"'
+            fallback_cmd = f"sudo rpm -i {q_path}"
         elif native_pm == "pacman":
-            fallback_cmd = f'sudo pacman -U "{filepath}"'
+            fallback_cmd = f"sudo pacman -U {q_path}"
+        elif native_pm in ("pisi", "eopkg"):
+            fallback_cmd = f"sudo {native_pm} it {q_path}"
+        elif native_pm == "xbps":
+            repo_dir = shlex.quote(os.path.dirname(os.path.abspath(filepath)))
+            fallback_cmd = f"sudo xbps-install -R {repo_dir} {shlex.quote(name)}"
         else:
-            fallback_cmd = f'pkcon install-local "{filepath}"'
+            fallback_cmd = f"pkcon install-local {q_path}"
 
         actions: list[Action] = [
             Action(
@@ -139,7 +189,7 @@ class NativeFormatHandler(BaseFormatHandler):
             ),
             Action(
                 title=_("Install via Terminal"),
-                subtitle=f"{fallback_cmd}",
+                subtitle=fallback_cmd,
                 icon_name="utilities-terminal-symbolic",
                 action_type="command",
                 payload=fallback_cmd,
@@ -156,27 +206,22 @@ class NativeFormatHandler(BaseFormatHandler):
                 _(
                     "<b>{name}</b> is completely compatible with your system. "
                     "Go ahead and install it before you change your mind."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),
             close_suggested=False,
         )
 
-    def _build_incompatible(
+    def _build_alternative_actions(
         self,
         name: str,
-        filepath: str,
         native_pm: str | None,
         system_info: dict,
-    ) -> FormatResult:
-        import os
-        import urllib.parse
-        from ..system import PM_DISPLAY
-
-        native_str = PM_DISPLAY.get(native_pm, native_pm or _("unknown"))
-        ext = os.path.splitext(filepath)[1].lower()
-
+        *,
+        alien_filepath: str | None = None,
+        search_arch: str | None = None,
+    ) -> list[Action]:
         actions: list[Action] = []
 
         if system_info.get("has_flatpak"):
@@ -201,25 +246,33 @@ class NativeFormatHandler(BaseFormatHandler):
                 )
             )
 
-        can_alien = (
-            system_info.get("has_alien")
-            and ext in (".deb", ".rpm")
-            and native_pm in ("dpkg", "apt", "rpm", "dnf", "zypper")
-        )
-        if can_alien:
-            target_str = "DEB" if native_pm in ("dpkg", "apt") else "RPM"
-            actions.append(
-                Action(
-                    title=_("Convert with alien (Desperate times only)"),
-                    subtitle=_(
-                        "Mutate the package to {target} format (May work, may summon demons)"
-                    ).format(target=target_str),
-                    icon_name="emblem-important-symbolic",
-                    action_type="alien",
-                    payload=filepath,
-                    danger=True,
-                )
+        if alien_filepath is not None:
+            ext = os.path.splitext(alien_filepath)[1].lower()
+            can_alien = (
+                system_info.get("has_alien")
+                and ext in (".deb", ".rpm")
+                and native_pm in ("dpkg", "apt", "rpm", "dnf", "zypper")
             )
+            if can_alien:
+                target_str = "DEB" if native_pm in ("dpkg", "apt") else "RPM"
+                actions.append(
+                    Action(
+                        title=_("Convert with alien (Desperate times only)"),
+                        subtitle=_(
+                            "Mutate the package to {target} format (May work, may summon demons)"
+                        ).format(target=target_str),
+                        icon_name="emblem-important-symbolic",
+                        action_type="alien",
+                        payload=alien_filepath,
+                        danger=True,
+                    )
+                )
+
+        query_parts = [name]
+        if search_arch:
+            query_parts.append(search_arch)
+        query_parts.append(native_pm or "linux")
+        query_parts.append("download")
 
         actions.append(
             Action(
@@ -229,20 +282,83 @@ class NativeFormatHandler(BaseFormatHandler):
                 action_type="url",
                 payload=(
                     "https://duckduckgo.com/?q="
-                    + urllib.parse.quote(f"{name} {native_pm or 'linux'} download")
+                    + urllib.parse.quote(" ".join(query_parts))
                 ),
             )
         )
+
+        return actions
+
+    def _build_arch_mismatch(
+        self,
+        name: str,
+        pkg_arch: str,
+        sys_arch: str,
+        native_pm: str | None,
+        system_info: dict,
+    ) -> FormatResult:
+        actions = self._build_alternative_actions(
+            name, native_pm, system_info, search_arch=sys_arch
+        )
+        return FormatResult(
+            status=StatusInfo(
+                "dialog-warning-symbolic",
+                "warning",
+                _("Wrong Architecture!"),
+                _(
+                    "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses <b>{sys_arch}</b>.\n"
+                    "Although the package format matches your system, it cannot run natively on this CPU architecture."
+                ).format(
+                    name=escape_markup(name),
+                    pkg_arch=escape_markup(pkg_arch),
+                    sys_arch=escape_markup(sys_arch),
+                ),
+            ),
+            actions=actions,
+            close_label=_("OK"),
+        )
+
+    def _build_incompatible(
+        self,
+        name: str,
+        filepath: str,
+        native_pm: str | None,
+        system_info: dict,
+        *,
+        pkg_arch: str | None = None,
+        sys_arch: str | None = None,
+        arch_ok: bool = True,
+    ) -> FormatResult:
+        native_str = PM_DISPLAY.get(native_pm, native_pm or _("unknown"))
+        actions = self._build_alternative_actions(
+            name,
+            native_pm,
+            system_info,
+            alien_filepath=filepath if arch_ok else None,
+        )
+
+        body = _(
+            "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks <b>{native}</b>.\n"
+            "Trying to shove this into your system won't end well."
+        ).format(
+            name=escape_markup(name),
+            format=escape_markup(self.display_name),
+            native=escape_markup(native_str),
+        )
+        if not arch_ok and pkg_arch and sys_arch:
+            body += "\n" + _(
+                "Also, this package is built for <b>{pkg_arch}</b>, whereas your device uses <b>{sys_arch}</b>."
+            ).format(
+                pkg_arch=escape_markup(pkg_arch),
+                sys_arch=escape_markup(sys_arch),
+            )
 
         return FormatResult(
             status=StatusInfo(
                 "dialog-warning-symbolic",
                 "warning",
                 _("Wrong Package, Silly!"),
-                _(
-                    "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks <b>{native}</b>.\n"
-                    "Trying to shove this into your system won't end well."
-                ).format(name=name, format=self.display_name, native=native_str),
+                body,
             ),
             actions=actions,
             close_label=_("OK"),

@@ -35,6 +35,42 @@ You can help me by adding new PM handlers, (located at app/src/wropasi/handlers)
 
 Found a thing? If you can fix yourself own, just make an pull request properly. If you cant just create a issue.
 
+### Testing & Local Installation
+
+#### Prerequisites
+Make sure you have Python 3.10+, GTK 4, Libadwaita, PyGObject (`python3-gobject` / `python-gobject`), and `xdg-utils` (`xdg-mime`) installed on your system.
+
+#### Install Locally for Testing
+You can install `wropasi` into `~/.local` to test real desktop & file manager integration:
+
+```bash
+git clone https://github.com/Reend21/wropasi.git
+cd wropasi
+PYTHONPATH=app/src python3 -m wropasi --install
+```
+
+Make sure `~/.local/bin` is in your `PATH`. Once installed, double-clicking supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`) in your file manager will open `wropasi`, or you can invoke it from the terminal:
+
+```bash
+wropasi /path/to/package.deb
+```
+
+#### Built-in Test Scenarios (No Installation Required)
+To preview all UI dialogs and compatibility states without installing or creating package files:
+
+```bash
+PYTHONPATH=app/src python3 -m wropasi --test list
+PYTHONPATH=app/src python3 -m wropasi --test <scenario-id>
+```
+
+#### Uninstall
+To remove all locally installed files, MIME associations, and user data:
+
+```bash
+wropasi --uninstall
+```
+*(Or `PYTHONPATH=app/src python3 -m wropasi --uninstall` if `~/.local/bin` is not in your `PATH`.)*
+
 ## Large Language Model (AI) Usage Disclosure
 
 Yes, i did use Large Language Models (AI) for this project. So you can call this project aislop if you want. But firstly, lets take a look that where and which AI models that we use in this software.

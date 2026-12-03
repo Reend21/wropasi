@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import os
 import platform
 import shutil
+import stat
 import subprocess
 from pathlib import Path
 
@@ -18,7 +20,52 @@ PM_DISPLAY: dict[str, str] = {
     "zypper": "Zypper/RPM",
     "rpm":    "RPM",
     "pacman": "Pacman",
+    "pisi":   "PiSi",
+    "eopkg":  "eopkg (Solus)",
+    "xbps":   "XBPS (Void)",
 }
+
+PM_BINARIES: dict[str, str] = {
+    "xbps": "xbps-install",
+}
+
+ARCH_ALIASES: dict[str, str] = {
+    "x86_64": "x86_64",
+    "amd64": "x86_64",
+    "x64": "x86_64",
+    "aarch64": "aarch64",
+    "arm64": "aarch64",
+    "armv7hl": "armv7",
+    "armv7h": "armv7",
+    "armv7l": "armv7",
+    "armhf": "armv7",
+    "i386": "x86",
+    "i486": "x86",
+    "i586": "x86",
+    "i686": "x86",
+    "x86": "x86",
+    "ppc64le": "ppc64le",
+    "ppc64el": "ppc64le",
+    "s390x": "s390x",
+    "riscv64": "riscv64",
+    "all": "noarch",
+    "any": "noarch",
+    "noarch": "noarch",
+}
+
+
+def normalize_arch(arch: str) -> str:
+    key = arch.strip().lower()
+    return ARCH_ALIASES.get(key, key)
+
+
+def is_arch_compatible(pkg_arch: str | None, sys_arch: str | None) -> bool:
+    if not pkg_arch or not sys_arch:
+        return True
+    norm_pkg = normalize_arch(pkg_arch)
+    if norm_pkg == "noarch":
+        return True
+    return norm_pkg == normalize_arch(sys_arch)
 
 # Distribution ID / ID_LIKE to native package manager mapping
 DISTRO_PM_MAP: dict[str, str] = {
@@ -60,6 +107,12 @@ DISTRO_PM_MAP: dict[str, str] = {
     "neon": "apt",
     "tuxedo": "apt",
     "deepin": "apt",
+    # PiSi / eopkg-based
+    "pisilinux": "pisi",
+    "pisi": "pisi",
+    "solus": "eopkg",
+    # Void Linux
+    "void": "xbps",
 }
 
 
@@ -101,7 +154,7 @@ def _detect_native_pm_from_os_release() -> str | None:
     distro_id = os_info.get("ID", "").strip().lower()
     if distro_id in DISTRO_PM_MAP:
         pm = DISTRO_PM_MAP[distro_id]
-        if shutil.which(pm):
+        if shutil.which(PM_BINARIES.get(pm, pm)):
             return pm
 
     # 2. Check ID_LIKE tokens
@@ -109,15 +162,15 @@ def _detect_native_pm_from_os_release() -> str | None:
     for token in id_like.split():
         if token in DISTRO_PM_MAP:
             pm = DISTRO_PM_MAP[token]
-            if shutil.which(pm):
+            if shutil.which(PM_BINARIES.get(pm, pm)):
                 return pm
 
     return None
 
 
 def _detect_native_pm_from_path() -> str | None:
-    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm"):
-        if shutil.which(pm):
+    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm", "xbps"):
+        if shutil.which(PM_BINARIES.get(pm, pm)):
             return pm
     return None
 
@@ -131,6 +184,84 @@ def _run_quiet(*cmd: str) -> bool:
         return True
     except (subprocess.CalledProcessError, FileNotFoundError):
         return False
+
+
+def detect_gearlever_cmd() -> list[str] | None:
+    """Return command prefix to launch Gear Lever (native or Flatpak), or None."""
+    if shutil.which("gearlever"):
+        return ["gearlever"]
+    if shutil.which("it.mijorus.gearlever"):
+        return ["it.mijorus.gearlever"]
+
+    data_home = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    flatpak_roots = [data_home / "flatpak", Path("/var/lib/flatpak")]
+    for root in flatpak_roots:
+        exported_bin = root / "exports" / "bin" / "it.mijorus.gearlever"
+        exported_desktop = root / "exports" / "share" / "applications" / "it.mijorus.gearlever.desktop"
+        if exported_bin.exists():
+            return [str(exported_bin)]
+        if exported_desktop.exists() and shutil.which("flatpak"):
+            return ["flatpak", "run", "it.mijorus.gearlever"]
+
+    return None
+
+
+def _trusted_appimages_path() -> Path:
+    data_home = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    return data_home / "wropasi" / "trusted_appimages.json"
+
+
+def _load_trusted_appimages() -> list[str]:
+    path = _trusted_appimages_path()
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return [str(item) for item in data]
+    except (OSError, json.JSONDecodeError):
+        pass
+    return []
+
+
+def is_appimage_remembered(filepath: str) -> bool:
+    if not os.path.isfile(filepath):
+        return False
+    canonical = os.path.realpath(filepath)
+    return canonical in _load_trusted_appimages()
+
+
+def remember_appimage(filepath: str) -> None:
+    canonical = os.path.realpath(filepath)
+    trusted = _load_trusted_appimages()
+    if canonical not in trusted:
+        trusted.append(canonical)
+        path = _trusted_appimages_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(trusted, indent=2), encoding="utf-8")
+
+
+def launch_appimage(filepath: str) -> None:
+    """Grant executable permissions if needed and launch an AppImage detached."""
+    abs_path = os.path.abspath(filepath)
+    if not os.path.isfile(abs_path):
+        raise FileNotFoundError(abs_path)
+
+    st_mode = os.stat(abs_path).st_mode
+    new_mode = st_mode | stat.S_IXUSR
+    if st_mode & stat.S_IRGRP:
+        new_mode |= stat.S_IXGRP
+    if st_mode & stat.S_IROTH:
+        new_mode |= stat.S_IXOTH
+    if new_mode != st_mode:
+        os.chmod(abs_path, new_mode)
+
+    subprocess.Popen(
+        [abs_path],
+        start_new_session=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 # Probe system in real time for OS details and installed package managers
@@ -151,6 +282,7 @@ def _build_system_info() -> dict:
         "pkcon": shutil.which("pkcon") is not None,
         "apk": shutil.which("apk") is not None,
         "xbps": shutil.which("xbps-install") is not None,
+        "pisi": shutil.which("pisi") is not None,
         "eopkg": shutil.which("eopkg") is not None,
         "emerge": shutil.which("emerge") is not None,
         "nix": shutil.which("nix") is not None,
@@ -160,7 +292,8 @@ def _build_system_info() -> dict:
     # Universal runtimes & AppImage integrators
     has_flatpak = shutil.which("flatpak") is not None
     has_snap = shutil.which("snap") is not None
-    has_gearlever = shutil.which("gearlever") is not None
+    gearlever_cmd = detect_gearlever_cmd()
+    has_gearlever = gearlever_cmd is not None
     has_appimagelauncher = shutil.which("appimagelauncher") is not None
 
     # AUR & packaging build tools
@@ -176,12 +309,16 @@ def _build_system_info() -> dict:
     available_pms = [name for name, is_installed in pms.items() if is_installed]
     aur_helper = "yay" if has_yay else ("paru" if has_paru else None)
 
+    sys_arch = platform.machine()
+
     return {
         # OS / distribution metadata
         "os_name": os_info.get("PRETTY_NAME") or os_info.get("NAME") or "Linux",
         "distro_id": os_info.get("ID", "").strip().lower(),
         "distro_like": os_info.get("ID_LIKE", "").strip().lower(),
         "distro_version": os_info.get("VERSION_ID", "").strip(),
+        "arch": sys_arch,
+        "arch_canonical": normalize_arch(sys_arch),
 
         # Native package manager
         "native_pm": native_pm,
@@ -198,6 +335,7 @@ def _build_system_info() -> dict:
         "has_toolbox": has_toolbox,
         "has_nix": pms["nix"],
         "has_gearlever": has_gearlever,
+        "gearlever_cmd": gearlever_cmd,
         "has_appimagelauncher": has_appimagelauncher,
         "aur_helper": aur_helper,
         "package_managers": pms,
@@ -228,6 +366,12 @@ def get_native_install_cmd(pkg: str) -> str:
         return f"sudo pacman -S {pkg}"
     elif native == "rpm":
         return f"sudo rpm -i {pkg}"
+    elif native == "pisi":
+        return f"sudo pisi it {pkg}"
+    elif native == "eopkg":
+        return f"sudo eopkg it {pkg}"
+    elif native == "xbps":
+        return f"sudo xbps-install {pkg}"
     elif shutil.which("pkcon"):
         return f"pkcon install {pkg}"
 
@@ -347,28 +491,43 @@ def desktop_install() -> None:
         else "  ⚠ gtk-update-icon-cache not available"
     )
 
-    # 8. Configure default MIME associations
+    # 8. Configure default MIME associations (single batch xdg-mime invocation)
     print("Configuring default MIME handlers...")
-    for mime in MIME_TYPES:
-        ok = _run_quiet("xdg-mime", "default", f"{APP_ID}.desktop", mime)
-        print(f"  {'✓' if ok else '⚠'} {mime}")
+    desktop_id = f"{APP_ID}.desktop"
+    batch_ok = _run_quiet("xdg-mime", "default", desktop_id, *MIME_TYPES)
+    if batch_ok:
+        for mime in MIME_TYPES:
+            print(f"  ✓ {mime}")
+    else:
+        for mime in MIME_TYPES:
+            ok = _run_quiet("xdg-mime", "default", desktop_id, mime)
+            print(f"  {'✓' if ok else '⚠'} {mime}")
 
     # 9. Verify the associations actually landed
     print("Verifying MIME associations...")
     failed: list[str] = []
-    for mime in MIME_TYPES:
-        try:
-            proc = subprocess.run(
-                ["xdg-mime", "query", "default", mime],
-                capture_output=True,
-                text=True,
-                timeout=5,
-            )
-            current = proc.stdout.strip()
-        except (OSError, subprocess.SubprocessError):
-            current = ""
-        if current != f"{APP_ID}.desktop":
-            failed.append(mime)
+    try:
+        from gi.repository import Gio
+
+        for mime in MIME_TYPES:
+            app_info = Gio.AppInfo.get_default_for_type(mime, False)
+            current = app_info.get_id() if app_info else ""
+            if current != desktop_id:
+                failed.append(mime)
+    except Exception:
+        for mime in MIME_TYPES:
+            try:
+                proc = subprocess.run(
+                    ["xdg-mime", "query", "default", mime],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                )
+                current = proc.stdout.strip()
+            except (OSError, subprocess.SubprocessError):
+                current = ""
+            if current != desktop_id:
+                failed.append(mime)
 
     if failed:
         print(f"  ⚠ {len(failed)} association(s) could not be verified")
@@ -409,8 +568,15 @@ def desktop_uninstall() -> None:
         shutil.rmtree(cache_dir, ignore_errors=True)
         print(f"  removed cache: {cache_dir}")
 
-    # Clean up associations from ~/.config/mimeapps.list
-    mimeapps_file = Path.home() / ".config" / "mimeapps.list"
+    # Remove trusted AppImages list if present
+    trusted_file = _trusted_appimages_path()
+    if trusted_file.exists():
+        trusted_file.unlink(missing_ok=True)
+        print(f"  removed: {trusted_file}")
+
+    # Clean up associations from mimeapps.list
+    config_home = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    mimeapps_file = config_home / "mimeapps.list"
     if mimeapps_file.exists():
         try:
             lines = mimeapps_file.read_text(encoding="utf-8").splitlines()

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import urllib.parse
 
 from ..i18n import _
@@ -12,6 +13,7 @@ from .base import (
     Action,
     FormatResult,
     StatusInfo,
+    escape_markup,
 )
 from ..system import get_native_install_cmd
 
@@ -44,7 +46,7 @@ class FlatpakBundleHandler(BaseFormatHandler):
         return self._no_flatpak(name, filepath, system_info)
 
     def _has_flatpak(self, name: str, filepath: str) -> FormatResult:
-        fallback_cmd = f'flatpak install "{filepath}"'
+        fallback_cmd = f"flatpak install {shlex.quote(filepath)}"
 
         actions = [
             Action(
@@ -79,7 +81,7 @@ class FlatpakBundleHandler(BaseFormatHandler):
                 _(
                     "<b>{name}</b> is an offline Flatpak bundle (.flatpak).\n"
                     "Flatpak is installed on your system, so you can install this right away."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),
@@ -144,7 +146,7 @@ class FlatpakBundleHandler(BaseFormatHandler):
                 _(
                     "<b>{name}</b> is a Flatpak bundle (.flatpak).\n"
                     "Linux's favorite universal sandbox runtime is not installed on this machine."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),
@@ -201,7 +203,7 @@ class FlatpakRefHandler(BaseFormatHandler):
         return self._no_flatpak(name, filepath, system_info)
 
     def _has_flatpak(self, name: str, filepath: str) -> FormatResult:
-        fallback_cmd = f'flatpak install "{filepath}"'
+        fallback_cmd = f"flatpak install {shlex.quote(filepath)}"
 
         actions = [
             Action(
@@ -237,7 +239,7 @@ class FlatpakRefHandler(BaseFormatHandler):
                     "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
                     "Flatpak is installed on your system — this file points to an online source "
                     "and can be installed directly."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),
@@ -301,7 +303,7 @@ class FlatpakRefHandler(BaseFormatHandler):
                 _(
                     "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
                     "Linux's favorite universal sandbox runtime is not installed on this machine."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),

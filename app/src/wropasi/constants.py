@@ -17,6 +17,8 @@ MIME_TYPES = [
     "application/vnd.appimage",
     "application/x-archlinux-package",
     "application/x-archlinux-pkgbuild",
+    "application/x-pisi",
+    "application/x-xbps",
 ]
 
 DESKTOP_ENTRY = dedent("""\
@@ -29,7 +31,7 @@ DESKTOP_ENTRY = dedent("""\
     NoDisplay=true
     Type=Application
     Categories=System;PackageManager;Settings;
-    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;paket;
+    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;paket;
     MimeType={mime_types};
 """)
 
@@ -88,6 +90,22 @@ MIME_XML = dedent("""\
         <comment xml:lang="tr">Arch Linux PKGBUILD Dosyası</comment>
         <acronym>PKGBUILD</acronym>
         <glob pattern="PKGBUILD"/>
+    </mime-type>
+
+    <!-- PiSi Linux / legacy Solus package (.pisi) -->
+    <mime-type type="application/x-pisi">
+        <comment>PiSi Package</comment>
+        <comment xml:lang="tr">PiSi Paketi</comment>
+        <acronym>PiSi</acronym>
+        <glob pattern="*.pisi" weight="90"/>
+    </mime-type>
+
+    <!-- Void Linux binary package (.xbps) -->
+    <mime-type type="application/x-xbps">
+        <comment>Void Linux XBPS Package</comment>
+        <comment xml:lang="tr">Void Linux XBPS Paketi</comment>
+        <acronym>XBPS</acronym>
+        <glob pattern="*.xbps" weight="90"/>
     </mime-type>
 
     </mime-info>

@@ -10,14 +10,16 @@ import os
 import re
 import subprocess
 
-from ..i18n import _
-from .base import BaseFormatHandler, FormatResult, StatusInfo, Action  # noqa: F401
+from ..i18n import _, _resolve_domain_fallback
+from .base import BaseFormatHandler, FormatResult, StatusInfo, Action, escape_markup  # noqa: F401
 from .deb import DebHandler
 from .rpm import RpmHandler
 from .flatpak import FlatpakBundleHandler, FlatpakRefHandler
 from .snap import SnapHandler
 from .appimage import AppImageHandler
 from .pacman import PkgTarHandler, PKGBUILDHandler
+from .pisi import PisiHandler
+from .xbps import XbpsHandler
 
 _HANDLERS: list[BaseFormatHandler] = [
     DebHandler(),
@@ -28,6 +30,8 @@ _HANDLERS: list[BaseFormatHandler] = [
     AppImageHandler(),
     PkgTarHandler(),
     PKGBUILDHandler(),
+    PisiHandler(),
+    XbpsHandler(),
 ]
 
 _PKGBUILD_HANDLER = next(
@@ -36,6 +40,14 @@ _PKGBUILD_HANDLER = next(
 
 _PKGTAR_HANDLER = next(
     handler for handler in _HANDLERS if isinstance(handler, PkgTarHandler)
+)
+
+_PISI_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, PisiHandler)
+)
+
+_XBPS_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, XbpsHandler)
 )
 
 _ARCH_PKG_PATTERN = re.compile(r"\.pkg\.tar(\.[a-z0-9]+)?$", re.I)
@@ -66,6 +78,7 @@ _FILENAME_FALLBACK_TYPES = frozenset({
     "application/x-xz",
     "application/x-bzip2",
     "application/x-compress",
+    "application/zip",
     "application/octet-stream",
     "application/x-zerosize",
     "text/plain",
@@ -84,17 +97,29 @@ def _read_head(filepath: str) -> bytes | None:
         return None
 
 
-# Guess a type from file content only (Gio magic, with xdg-mime as fallback).
-def get_content_mime_type(filepath: str) -> str | None:
+# Detect a file's MIME type using the freedesktop shared-mime-info database.
+# Content detection wins for real package files; the filename database is used
+# as a second pass for archives and ambiguous/empty files.
+def _detect_mime_type(filepath: str) -> str | None:
     data = _read_head(filepath)
+    content_type = None
+
     try:
         from gi.repository import Gio
 
         content_type, _uncertain = Gio.content_type_guess(filepath, data)
-        if content_type:
+        if content_type and content_type.lower() not in _FILENAME_FALLBACK_TYPES:
             return content_type
+
+        if data is not None:
+            filename_type, _uncertain = Gio.content_type_guess(filepath, None)
+            if filename_type and filename_type.lower() not in _FILENAME_FALLBACK_TYPES:
+                return filename_type
     except Exception:
         pass
+
+    if content_type:
+        return content_type
 
     try:
         proc = subprocess.run(
@@ -104,34 +129,13 @@ def get_content_mime_type(filepath: str) -> str | None:
             timeout=5,
         )
         if proc.returncode == 0:
-            content_type = proc.stdout.strip()
-            if content_type:
-                return content_type
+            detected = proc.stdout.strip()
+            if detected:
+                return detected
     except (OSError, subprocess.SubprocessError):
         pass
 
     return None
-
-
-# Detect a file's MIME type using the freedesktop shared-mime-info database.
-# Content detection wins for real package files; the filename database is used
-# as a second pass for archives and ambiguous/empty files.
-def _detect_mime_type(filepath: str) -> str | None:
-    content_type = get_content_mime_type(filepath)
-
-    if content_type and content_type.lower() not in _FILENAME_FALLBACK_TYPES:
-        return content_type
-
-    try:
-        from gi.repository import Gio
-
-        filename_type, _uncertain = Gio.content_type_guess(filepath, None)
-        if filename_type and filename_type.lower() not in _FILENAME_FALLBACK_TYPES:
-            return filename_type
-    except Exception:
-        pass
-
-    return content_type
 
 
 def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
@@ -150,6 +154,14 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     if _ARCH_PKG_PATTERN.search(basename):
         return _PKGTAR_HANDLER
 
+    # PiSi packages (.pisi) are ZIP archives whose MIME type may not be registered yet
+    if basename.lower().endswith(".pisi"):
+        return _PISI_HANDLER
+
+    # Void Linux packages (.xbps) are compressed tar archives
+    if basename.lower().endswith(".xbps"):
+        return _XBPS_HANDLER
+
     # These formats share a MIME type with a supported handler but are not
     # supported yet. Reject them instead of routing them to the wrong handler.
     lower_name = basename.lower()
@@ -163,8 +175,45 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     return _REGISTRY.get(mime_type.lower())
 
 
+# Generate fallback result for recognized formats not yet supported (e.g. .udeb, .src.rpm).
+def get_unsupported_result(filepath: str) -> FormatResult | None:
+    lower_name = os.path.basename(filepath).lower()
+    if lower_name.endswith((".src.rpm", ".nosrc.rpm")):
+        fmt_label = ".src.rpm"
+        detail = _(
+            "<b>{ext}</b> is an RPM source package meant for building packages from source, "
+            "not for direct desktop installation."
+        )
+    elif lower_name.endswith(".udeb"):
+        fmt_label = ".udeb"
+        detail = _(
+            "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system installers, "
+            "not for regular user systems."
+        )
+    else:
+        return None
+
+    return FormatResult(
+        status=StatusInfo(
+            "dialog-information-symbolic",
+            "warning",
+            _("Unsupported Package Variant"),
+            detail.format(ext=escape_markup(fmt_label)),
+        ),
+        close_label=_("OK"),
+        close_suggested=True,
+    )
+
+
 # Generate fallback result for unknown / unsupported formats.
 def get_unknown_result(ext: str) -> FormatResult:
+    extra = _resolve_domain_fallback(ext)
+    if extra is not None:
+        return FormatResult(
+            status=StatusInfo(extra[0], extra[1], extra[2], extra[3]),
+            actions=[Action(extra[4], "", extra[5], "url", extra[6])],
+            close_label=_("OK"),
+        )
     ext_label = ext or _("(no extension)")
     return FormatResult(
         status=StatusInfo(
@@ -174,7 +223,7 @@ def get_unknown_result(ext: str) -> FormatResult:
             _(
                 "We don't recognize the <b>{ext}</b> format. If this is our blunder, "
                 "our apologies. But this packaging system is either wildly niche or straight up made up."
-            ).format(ext=ext_label),
+            ).format(ext=escape_markup(ext_label)),
         ),
         close_label=_("OK"),
         close_suggested=True,

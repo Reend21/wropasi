@@ -20,6 +20,7 @@ from .base import (
     Action,
     FormatResult,
     StatusInfo,
+    escape_markup,
 )
 from ..system import get_native_install_cmd
 
@@ -33,10 +34,29 @@ class PkgTarHandler(NativeFormatHandler):
     display_name  = "Arch Linux Package (.pkg.tar)"
     compatible_pms = ("pacman",)
 
-    def _read_pkginfo_name(self, filepath: str) -> str | None:
-        """Attempt to read the exact pkgname from .PKGINFO inside the archive."""
+    @staticmethod
+    def _parse_pkginfo(lines) -> tuple[str | None, str | None]:
+        pkgname = None
+        arch = None
+        for raw_line in lines:
+            s = raw_line.decode("utf-8", "ignore").strip() if isinstance(raw_line, bytes) else raw_line.strip()
+            if pkgname is None:
+                m_name = re.match(r"^pkgname\s*=\s*(.+)$", s)
+                if m_name:
+                    pkgname = m_name.group(1).strip()
+                    continue
+            if arch is None:
+                m_arch = re.match(r"^arch\s*=\s*(.+)$", s)
+                if m_arch:
+                    arch = m_arch.group(1).strip()
+            if pkgname is not None and arch is not None:
+                break
+        return pkgname, arch
+
+    def _read_pkginfo_meta(self, filepath: str) -> tuple[str | None, str | None]:
+        """Attempt to read pkgname and arch from .PKGINFO inside the archive."""
         if not os.path.isfile(filepath):
-            return None
+            return None, None
 
         # 1. Try python tarfile (works natively for gz, bz2, xz; and zstd on Python 3.14+)
         try:
@@ -44,11 +64,7 @@ class PkgTarHandler(NativeFormatHandler):
                 try:
                     f = tf.extractfile(".PKGINFO")
                     if f:
-                        for line in f:
-                            s = line.decode("utf-8", "ignore").strip()
-                            m = re.match(r"^pkgname\s*=\s*(.+)$", s)
-                            if m:
-                                return m.group(1).strip()
+                        return self._parse_pkginfo(f)
                 except Exception:
                     pass
         except Exception:
@@ -61,17 +77,14 @@ class PkgTarHandler(NativeFormatHandler):
                 capture_output=True, text=True, timeout=5,
             )
             if proc.returncode == 0:
-                for line in proc.stdout.splitlines():
-                    m = re.match(r"^pkgname\s*=\s*(.+)$", line.strip())
-                    if m:
-                        return m.group(1).strip()
+                return self._parse_pkginfo(proc.stdout.splitlines())
         except Exception:
             pass
-        return None
+        return None, None
 
     def extract_name(self, filepath: str) -> str:
         if os.path.exists(filepath):
-            exact = self._read_pkginfo_name(filepath)
+            exact, _arch = self._read_pkginfo_meta(filepath)
             if exact:
                 return exact
 
@@ -92,6 +105,13 @@ class PkgTarHandler(NativeFormatHandler):
         # Fallback: strip version-pkgrel-arch if standard split didn't match 4 parts
         name = re.sub(r"-\d.*$", "", name)
         return name or basename
+
+    def extract_arch(self, filepath: str) -> str | None:
+        if os.path.exists(filepath):
+            _name, arch = self._read_pkginfo_meta(filepath)
+            if arch:
+                return arch
+        return super().extract_arch(filepath)
 
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         return super().analyze(filepath, system_info)
@@ -201,7 +221,7 @@ class PKGBUILDHandler(BaseFormatHandler):
                     "<b>{name}</b> is an Arch Linux PKGBUILD source recipe.\n"
                     "makepkg is available on your system, so you can build and "
                     "install it right here."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=[
                 Action(
@@ -275,7 +295,7 @@ class PKGBUILDHandler(BaseFormatHandler):
                     "<b>{name}</b> is an Arch Linux PKGBUILD source recipe, "
                     "but your system does not use Pacman or makepkg.\n"
                     "This can only be built on an Arch-based system."
-                ).format(name=name),
+                ).format(name=escape_markup(name)),
             ),
             actions=actions,
             close_label=_("OK"),

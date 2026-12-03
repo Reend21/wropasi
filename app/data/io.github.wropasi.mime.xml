@@ -56,4 +56,20 @@
     <glob pattern="PKGBUILD"/>
   </mime-type>
 
+  <!-- PiSi Linux / legacy Solus package (.pisi) -->
+  <mime-type type="application/x-pisi">
+    <comment>PiSi Package</comment>
+    <comment xml:lang="tr">PiSi Paketi</comment>
+    <acronym>PiSi</acronym>
+    <glob pattern="*.pisi" weight="90"/>
+  </mime-type>
+
+  <!-- Void Linux binary package (.xbps) -->
+  <mime-type type="application/x-xbps">
+    <comment>Void Linux XBPS Package</comment>
+    <comment xml:lang="tr">Void Linux XBPS Paketi</comment>
+    <acronym>XBPS</acronym>
+    <glob pattern="*.xbps" weight="90"/>
+  </mime-type>
+
 </mime-info>

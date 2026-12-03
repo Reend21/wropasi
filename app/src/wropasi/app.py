@@ -16,9 +16,30 @@ from gi.repository import Gtk, Adw, Gdk, Gio, GLib  # noqa: E402
 
 from .constants import APP_ID, APP_VERSION
 from .i18n import _
-from .system import get_system_info, desktop_install, desktop_uninstall
-from .handlers import get_handler, get_unknown_result
-from .handlers.base import Action, FormatResult
+from .system import (
+    PM_DISPLAY,
+    get_system_info,
+    desktop_install,
+    desktop_uninstall,
+    detect_gearlever_cmd,
+    get_native_install_cmd,
+    is_appimage_remembered,
+    remember_appimage,
+    launch_appimage,
+)
+from .handlers import get_handler, get_unknown_result, get_unsupported_result
+from .handlers.base import Action, FormatResult, NativeFormatHandler, StatusInfo
+
+
+def _format_file_size(size_bytes: int) -> str:
+    value = float(size_bytes)
+    for unit in ("B", "KB", "MB", "GB"):
+        if value < 1024.0 or unit == "GB":
+            if unit == "B":
+                return f"{int(value)} B"
+            return f"{value:.1f} {unit}"
+        value /= 1024.0
+    return f"{size_bytes} B"
 
 
 # Application class managing lifecycle and single/multi instance behavior
@@ -47,91 +68,262 @@ class WropasiApp(Adw.Application):
 
 # Main dialog window presenting package analysis and available actions
 class WropasiWindow(Adw.ApplicationWindow):
+    _css_loaded = False
+
     def __init__(self, filepath: str, override_system_info: dict | None = None, **kwargs):
         super().__init__(**kwargs)
         self.filepath = filepath
         self.system_info = override_system_info if override_system_info is not None else get_system_info()
+        self.handler = get_handler(filepath)
 
         # Resolve format handler for this filepath / extension
-        handler = get_handler(filepath)
-        if handler is not None:
-            self.result = handler.analyze(filepath, self.system_info)
+        if self.handler is not None:
+            self.result = self.handler.analyze(filepath, self.system_info)
         else:
-            self.ext = os.path.splitext(filepath)[1].lower()
-            # Do not trigger a dialog for standard archive files that aren't packages
-            if self.ext in (".zip", ".tar", ".gz", ".bz2", ".xz", ".7z", ".rar", ".zst", ".tgz", ".txz"):
-                self.result = None
+            unsupported = get_unsupported_result(filepath)
+            if unsupported is not None:
+                self.result = unsupported
             else:
-                self.result = get_unknown_result(self.ext)
+                self.ext = os.path.splitext(filepath)[1].lower()
+                # Do not trigger a dialog for standard archive files that aren't packages
+                if self.ext in (
+                    ".zip", ".tar", ".gz", ".bz2", ".xz", ".7z",
+                    ".rar", ".zst", ".tgz", ".txz", ".lz4", ".lzma", ".lz", ".tbz2",
+                ):
+                    self.result = None
+                else:
+                    self.result = get_unknown_result(self.ext)
 
         # Silent exit if format was ignored (e.g. standard archive files)
         if self.result is None:
             return
 
         self.set_title("wropasi")
-        self.set_default_size(1024, -1)
-        self.set_resizable(False)
+        self.set_default_size(520, -1)
+        self.set_size_request(360, -1)
+        self.set_resizable(True)
+        self._setup_actions()
         self._build_ui()
 
-    def _build_ui(self):
-        tv = Adw.ToolbarView()
-        tv.add_top_bar(Adw.HeaderBar())
+    def _setup_actions(self):
+        act_sysinfo = Gio.SimpleAction.new("system-info", None)
+        act_sysinfo.connect("activate", lambda *_: self._show_system_info_dialog())
+        self.add_action(act_sysinfo)
 
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
-        root.set_margin_top(24)
-        root.set_margin_bottom(32)
-        root.set_margin_start(24)
-        root.set_margin_end(24)
+        act_about = Gio.SimpleAction.new("about", None)
+        act_about.connect("activate", lambda *_: self._show_about_dialog())
+        self.add_action(act_about)
+
+        key_ctrl = Gtk.EventControllerKey()
+        key_ctrl.connect("key-pressed", self._on_key_pressed)
+        self.add_controller(key_ctrl)
+
+    def _on_key_pressed(self, _ctrl, keyval, _keycode, _state):
+        if keyval == Gdk.KEY_Escape:
+            self.close()
+            return True
+        return False
+
+    def _build_ui(self):
+        self._ensure_css()
+
+        header = Adw.HeaderBar()
+        menu = Gio.Menu()
+        menu.append(_("System Information"), "win.system-info")
+        menu.append(_("About wropasi"), "win.about")
+
+        menu_btn = Gtk.MenuButton(
+            icon_name="open-menu-symbolic",
+            menu_model=menu,
+            tooltip_text=_("Main Menu"),
+        )
+        header.pack_end(menu_btn)
+
+        tv = Adw.ToolbarView()
+        tv.add_top_bar(header)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        root.set_margin_top(12)
+        root.set_margin_bottom(28)
+        root.set_margin_start(20)
+        root.set_margin_end(20)
 
         self._render_result(root, self.result)
 
-        scroll = Gtk.ScrolledWindow(
+        clamp = Adw.Clamp(
+            maximum_size=520,
+            tightening_threshold=400,
             child=root,
+        )
+
+        scroll = Gtk.ScrolledWindow(
+            child=clamp,
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             propagate_natural_height=True,
         )
         tv.set_content(scroll)
-        self.set_content(tv)
+
+        self.toast_overlay = Adw.ToastOverlay(child=tv)
+        self.set_content(self.toast_overlay)
+
+    def _ensure_css(self):
+        if WropasiWindow._css_loaded:
+            return
+        display = Gdk.Display.get_default()
+        if display is None:
+            return
+        provider = Gtk.CssProvider()
+        provider.load_from_string(
+            """
+            .wropasi-status-badge {
+                background-color: var(--window-bg-color);
+                border-radius: 999px;
+                padding: 3px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            }
+            .wropasi-chip {
+                background-color: color-mix(in srgb, currentColor 8%, transparent);
+                border-radius: 999px;
+                padding: 4px 10px;
+                font-size: 0.85em;
+                font-weight: 600;
+            }
+            """
+        )
+        Gtk.StyleContext.add_provider_for_display(
+            display,
+            provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+        WropasiWindow._css_loaded = True
+
+    def _show_toast(self, message: str):
+        if hasattr(self, "toast_overlay") and self.toast_overlay is not None:
+            self.toast_overlay.add_toast(Adw.Toast.new(message))
+
+    def _copy_to_clipboard(self, text: str):
+        display = Gdk.Display.get_default()
+        if display is None:
+            return
+        display.get_clipboard().set(text)
+        self._show_toast(_("Command copied to clipboard"))
+
+    def _build_context_chips(self) -> Gtk.Widget | None:
+        chips: list[str] = []
+        basename = os.path.basename(self.filepath)
+        lower_name = basename.lower()
+
+        if basename.upper() == "PKGBUILD":
+            chips.append("PKGBUILD")
+        elif ".pkg.tar" in lower_name:
+            idx = lower_name.find(".pkg.tar")
+            chips.append(basename[idx:])
+        else:
+            ext = os.path.splitext(basename)[1]
+            if ext:
+                chips.append(ext)
+
+        if isinstance(self.handler, NativeFormatHandler):
+            pkg_arch = self.handler.extract_arch(self.filepath)
+            if pkg_arch:
+                chips.append(pkg_arch)
+
+        if os.path.isfile(self.filepath):
+            try:
+                chips.append(_format_file_size(os.path.getsize(self.filepath)))
+            except OSError:
+                pass
+
+        native_pm = self.system_info.get("native_pm")
+        sys_arch = self.system_info.get("arch")
+        if native_pm or sys_arch:
+            pm_label = PM_DISPLAY.get(native_pm, native_pm or _("Unknown"))
+            if sys_arch:
+                chips.append(f"{pm_label} · {sys_arch}")
+            else:
+                chips.append(pm_label)
+
+        if not chips:
+            return None
+
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=6,
+            halign=Gtk.Align.CENTER,
+        )
+        box.set_margin_top(2)
+        for text in chips:
+            lbl = Gtk.Label(label=text)
+            lbl.add_css_class("wropasi-chip")
+            lbl.add_css_class("dim-label")
+            box.append(lbl)
+        return box
 
     def _render_result(self, box: Gtk.Box, result: FormatResult):
-        # Header banner with icon, title, and body description
-        self._status(
-            box,
-            result.status.icon_name,
-            result.status.css_class,
-            result.status.title,
-            result.status.body,
-        )
+        # Header banner with icon, title, body description, and context chips
+        self._status(box, result.status)
 
-        # Action list guiding the user
+        chips = self._build_context_chips()
+        if chips is not None:
+            box.append(chips)
+
+        # Action list guiding the user via Adw.PreferencesGroup
         if result.actions:
-            hdr = Gtk.Label(label=_("What can you do?"))
-            hdr.add_css_class("heading")
-            hdr.set_xalign(0)
-            box.append(hdr)
-
-            lb = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-            lb.add_css_class("boxed-list")
+            group = Adw.PreferencesGroup(title=_("What can you do?"))
             for action in result.actions:
-                lb.append(self._action_row(action))
-            box.append(lb)
+                group.add(self._action_row(action))
+            box.append(group)
 
         close_text = result.close_label or _("Close")
-        self._close_btn(box, close_text, suggested=result.close_suggested)
+        should_suggest = result.close_suggested or not result.actions
+        self._close_btn(box, close_text, suggested=should_suggest)
 
-    def _status(self, box, icon_name, css, title, body):
-        icon = Gtk.Image.new_from_icon_name(icon_name)
+    def _build_status_icon(self, status: StatusInfo) -> Gtk.Widget:
+        display = Gdk.Display.get_default()
+        icon_theme = Gtk.IconTheme.get_for_display(display) if display else None
+
+        icon: Gtk.Image | None = None
+        if status.alt_icon_names:
+            if icon_theme is not None:
+                for candidate in status.alt_icon_names:
+                    if icon_theme.has_icon(candidate):
+                        icon = Gtk.Image.new_from_icon_name(candidate)
+                        break
+            if icon is None and status.fallback_icon_path and os.path.isfile(status.fallback_icon_path):
+                icon = Gtk.Image.new_from_file(status.fallback_icon_path)
+
+        if icon is None:
+            icon = Gtk.Image.new_from_icon_name(status.icon_name)
+            if not status.badge_icon_name:
+                icon.add_css_class(status.css_class)
+
         icon.set_pixel_size(72)
-        icon.add_css_class(css)
-        box.append(icon)
 
-        lbl_title = Gtk.Label(label=title)
+        if not status.badge_icon_name:
+            return icon
+
+        self._ensure_css()
+        badge_box = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.END)
+        badge_box.add_css_class("wropasi-status-badge")
+        badge = Gtk.Image.new_from_icon_name(status.badge_icon_name)
+        badge.set_pixel_size(24)
+        badge.add_css_class(status.css_class)
+        badge_box.append(badge)
+
+        overlay = Gtk.Overlay(child=icon, halign=Gtk.Align.CENTER)
+        overlay.add_overlay(badge_box)
+        return overlay
+
+    def _status(self, box: Gtk.Box, status: StatusInfo):
+        box.append(self._build_status_icon(status))
+
+        lbl_title = Gtk.Label(label=status.title)
         lbl_title.add_css_class("title-1")
         lbl_title.set_wrap(True)
         lbl_title.set_justify(Gtk.Justification.CENTER)
         box.append(lbl_title)
 
-        lbl_body = Gtk.Label(label=body)
+        lbl_body = Gtk.Label(label=status.body)
         lbl_body.set_use_markup(True)
         lbl_body.add_css_class("body")
         lbl_body.set_wrap(True)
@@ -151,7 +343,10 @@ class WropasiWindow(Adw.ApplicationWindow):
 
     def _action_row(self, action: Action) -> Adw.ActionRow:
         row = Adw.ActionRow(
-            title=action.title, subtitle=action.subtitle, activatable=True,
+            title=action.title,
+            subtitle=action.subtitle,
+            activatable=True,
+            use_markup=False,
         )
 
         prefix = Gtk.Image.new_from_icon_name(action.icon_name)
@@ -167,12 +362,97 @@ class WropasiWindow(Adw.ApplicationWindow):
             badge.set_valign(Gtk.Align.CENTER)
             row.add_suffix(badge)
         else:
+            copy_cmd = (
+                action.payload
+                if action.action_type == "command"
+                else action.fallback_command
+            )
+            if copy_cmd:
+                copy_btn = Gtk.Button(
+                    icon_name="edit-copy-symbolic",
+                    valign=Gtk.Align.CENTER,
+                    tooltip_text=_("Copy Command"),
+                )
+                copy_btn.add_css_class("flat")
+                copy_btn.connect("clicked", lambda _, c=copy_cmd: self._copy_to_clipboard(c))
+                row.add_suffix(copy_btn)
+
             chevron = Gtk.Image.new_from_icon_name("go-next-symbolic")
             chevron.add_css_class("dim-label")
             row.add_suffix(chevron)
 
         row.connect("activated", lambda _: self._execute_action(action))
         return row
+
+    def _show_system_info_dialog(self):
+        dlg = Adw.PreferencesDialog(title=_("System Information"))
+        page = Adw.PreferencesPage()
+
+        os_group = Adw.PreferencesGroup(title=_("Operating System"))
+        os_name = self.system_info.get("os_name") or "Linux"
+        native_pm = self.system_info.get("native_pm")
+        pm_label = PM_DISPLAY.get(native_pm, native_pm or _("Unknown"))
+        arch = self.system_info.get("arch") or _("Unknown")
+
+        for label, value in (
+            (_("Distribution"), os_name),
+            (_("Native Package Manager"), pm_label),
+            (_("CPU Architecture"), arch),
+        ):
+            r = Adw.ActionRow(title=label, subtitle=str(value), use_markup=False)
+            r.add_css_class("property")
+            os_group.add(r)
+
+        available_pms = self.system_info.get("available_pms") or []
+        if available_pms:
+            r_pms = Adw.ActionRow(
+                title=_("Detected Package Managers"),
+                subtitle=", ".join(available_pms),
+                use_markup=False,
+            )
+            r_pms.add_css_class("property")
+            os_group.add(r_pms)
+        page.add(os_group)
+
+        tools_group = Adw.PreferencesGroup(title=_("Runtimes & Tools"))
+        for label, key in (
+            ("Flatpak", "has_flatpak"),
+            ("Snap", "has_snap"),
+            ("Gear Lever", "has_gearlever"),
+            ("Alien", "has_alien"),
+            ("makepkg", "has_makepkg"),
+            ("Distrobox", "has_distrobox"),
+            ("Toolbx", "has_toolbox"),
+        ):
+            installed = bool(self.system_info.get(key))
+            r = Adw.ActionRow(
+                title=label,
+                subtitle=_("Installed") if installed else _("Not installed"),
+                use_markup=False,
+            )
+            ico = Gtk.Image.new_from_icon_name(
+                "emblem-ok-symbolic" if installed else "window-close-symbolic"
+            )
+            ico.add_css_class("success" if installed else "dim-label")
+            r.add_suffix(ico)
+            tools_group.add(r)
+
+        page.add(tools_group)
+        dlg.add(page)
+        dlg.present(self)
+
+    def _show_about_dialog(self):
+        about = Adw.AboutDialog(
+            application_name="wropasi",
+            application_icon=APP_ID,
+            version=APP_VERSION,
+            developer_name="Akın Birdal",
+            license_type=Gtk.License.GPL_3_0,
+            website="https://github.com/Reend21/wropasi",
+            issue_url="https://github.com/Reend21/wropasi/issues",
+            comments=_("Wrong Package Silly! Helps you handle unfamiliar Linux package formats."),
+        )
+        about.present(self)
 
     def _execute_action(self, action: Action):
         match action.action_type:
@@ -190,110 +470,107 @@ class WropasiWindow(Adw.ApplicationWindow):
                 self._exec_packagekit_install(action)
             case "alien":
                 self._exec_alien(action)
+            case "appimage_run":
+                self._exec_appimage_run(action)
+            case "appimage_gearlever":
+                self._exec_appimage_gearlever(action)
+
+    def _call_packagekit_async(self, method: str, arg: str, on_fallback):
+        """Invoke PackageKit session DBus asynchronously without blocking the UI."""
+        def on_call_done(bus, res):
+            try:
+                bus.call_finish(res)
+            except Exception:
+                on_fallback()
+
+        def on_bus_ready(_src, res):
+            try:
+                bus = Gio.bus_get_finish(res)
+                bus.call(
+                    "org.freedesktop.PackageKit",
+                    "/org/freedesktop/PackageKit",
+                    "org.freedesktop.PackageKit.Modify",
+                    method,
+                    GLib.Variant("(uass)", (0, [arg], "")),
+                    None,
+                    Gio.DBusCallFlags.NONE,
+                    1500,
+                    None,
+                    on_call_done,
+                )
+            except Exception:
+                on_fallback()
+
+        Gio.bus_get(Gio.BusType.SESSION, None, on_bus_ready)
 
     # Attempt to open package file via PackageKit session bus or GUI software store
     def _exec_packagekit_file(self, action: Action):
         abs_path = os.path.abspath(action.payload)
 
-        # 1. PackageKit session DBus call
-        try:
-            bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-            bus.call_sync(
-                "org.freedesktop.PackageKit",
-                "/org/freedesktop/PackageKit",
-                "org.freedesktop.PackageKit.Modify",
-                "InstallPackageFiles",
-                GLib.Variant("(uass)", (0, [abs_path], "")),
-                None,
-                Gio.DBusCallFlags.NONE,
-                1500,
-                None,
+        def fallback():
+            for store, args in (
+                ("gnome-software", ["gnome-software", f"--local-filename={abs_path}"]),
+                ("plasma-discover", ["plasma-discover", abs_path]),
+                ("io.elementary.appcenter", ["io.elementary.appcenter", abs_path]),
+                ("pamac-installer", ["pamac-installer", abs_path]),
+                ("pamac-manager", ["pamac-manager", abs_path]),
+                ("gpk-install-local-file", ["gpk-install-local-file", abs_path]),
+                ("bauh", ["bauh", abs_path]),
+            ):
+                if shutil.which(store):
+                    try:
+                        subprocess.Popen(args)
+                        return
+                    except OSError:
+                        continue
+
+            self._show_command_dialog(
+                action.dialog_heading or _("Package Manager Not Found"),
+                action.dialog_body or _("You can install the package manually via terminal:"),
+                action.fallback_command,
             )
-            return
-        except Exception:
-            pass
 
-        # 2. Known software stores
-        for store, args in (
-            ("gnome-software", ["gnome-software", f"--local-filename={abs_path}"]),
-            ("plasma-discover", ["plasma-discover", abs_path]),
-            ("io.elementary.appcenter", ["io.elementary.appcenter", abs_path]),
-            ("pamac-installer", ["pamac-installer", abs_path]),
-            ("pamac-manager", ["pamac-manager", abs_path]),
-            ("gpk-install-local-file", ["gpk-install-local-file", abs_path]),
-            ("bauh", ["bauh", abs_path]),
-        ):
-            if shutil.which(store):
-                try:
-                    subprocess.Popen(args)
-                    return
-                except OSError:
-                    continue
-
-        # 3. Fallback command dialog
-        self._show_command_dialog(
-            action.dialog_heading or _("Package Manager Not Found"),
-            action.dialog_body or _("You can install the package manually via terminal:"),
-            action.fallback_command,
-        )
+        self._call_packagekit_async("InstallPackageFiles", abs_path, fallback)
 
     # Attempt to install package by name via PackageKit session bus or GUI software store
     def _exec_packagekit_install(self, action: Action):
         pkg_name = action.payload
 
-        # 1. PackageKit session DBus
-        try:
-            bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-            bus.call_sync(
-                "org.freedesktop.PackageKit",
-                "/org/freedesktop/PackageKit",
-                "org.freedesktop.PackageKit.Modify",
-                "InstallPackageNames",
-                GLib.Variant("(uass)", (0, [pkg_name], "")),
-                None,
-                Gio.DBusCallFlags.NONE,
-                1500,
-                None,
+        def fallback():
+            for store, args in (
+                ("gnome-software", ["gnome-software", f"--search={pkg_name}"]),
+                ("plasma-discover", ["plasma-discover", "--mode", "search", pkg_name]),
+                ("io.elementary.appcenter", ["io.elementary.appcenter", "--search", pkg_name]),
+                ("pamac-manager", ["pamac-manager", "--search", pkg_name]),
+                ("bauh", ["bauh", pkg_name]),
+            ):
+                if shutil.which(store):
+                    try:
+                        subprocess.Popen(args)
+                        return
+                    except OSError:
+                        continue
+
+            try:
+                subprocess.Popen(["xdg-open", f"appstream://{pkg_name}"])
+                return
+            except OSError:
+                pass
+
+            self._show_command_dialog(
+                action.dialog_heading or _("Installation"),
+                action.dialog_body or _("You can install this package via terminal:"),
+                action.fallback_command,
             )
-            return
-        except Exception:
-            pass
 
-        # 2. Known software stores
-        for store, args in (
-            ("gnome-software", ["gnome-software", f"--search={pkg_name}"]),
-            ("plasma-discover", ["plasma-discover", "--mode", "search", pkg_name]),
-            ("io.elementary.appcenter", ["io.elementary.appcenter", "--search", pkg_name]),
-            ("pamac-manager", ["pamac-manager", "--search", pkg_name]),
-            ("bauh", ["bauh", pkg_name]),
-        ):
-            if shutil.which(store):
-                try:
-                    subprocess.Popen(args)
-                    return
-                except OSError:
-                    continue
-
-        # 3. appstream:// URI fallback
-        try:
-            subprocess.Popen(["xdg-open", f"appstream://{pkg_name}"])
-            return
-        except OSError:
-            pass
-
-        # 4. Fallback command dialog
-        self._show_command_dialog(
-            action.dialog_heading or _("Installation"),
-            action.dialog_body or _("You can install this package via terminal:"),
-            action.fallback_command,
-        )
+        self._call_packagekit_async("InstallPackageNames", pkg_name, fallback)
 
     # Show alien package conversion dialog
     def _exec_alien(self, action: Action):
         native_pm = self.system_info.get("native_pm")
         target = "deb" if native_pm in ("dpkg", "apt") else "rpm"
         fname = os.path.basename(action.payload)
-        cmd = f'sudo alien --to-{target} "{fname}"'
+        cmd = f"sudo alien --to-{target} {shlex.quote(fname)}"
 
         self._show_command_dialog(
             action.dialog_heading or _("Alien Package Converter"),
@@ -301,33 +578,210 @@ class WropasiWindow(Adw.ApplicationWindow):
             cmd,
         )
 
+    def _show_error_dialog(self, heading: str, body_text: str):
+        d = Adw.AlertDialog(heading=heading, body=body_text)
+        d.add_response("ok", _("OK"))
+        d.set_default_response("ok")
+        d.present(self)
+
+    def _exec_appimage_run(self, action: Action):
+        filepath = action.payload
+        fname = GLib.markup_escape_text(os.path.basename(filepath), -1)
+
+        d = Adw.AlertDialog(
+            heading=_("Run AppImage?"),
+            body=_(
+                "wropasi will grant executable permission to <b>{name}</b> (if needed) "
+                "and launch it directly."
+            ).format(name=fname),
+        )
+        d.set_body_use_markup(True)
+
+        extra = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        extra.set_margin_top(6)
+
+        chk_remember = Gtk.CheckButton(
+            label=_("Remember my choice for this AppImage"),
+        )
+        extra.append(chk_remember)
+
+        hint = Gtk.Label(
+            label=_(
+                "Next time you open this file, it will launch directly without showing wropasi."
+            ),
+        )
+        hint.add_css_class("dim-label")
+        hint.add_css_class("caption")
+        hint.set_wrap(True)
+        hint.set_xalign(0)
+        hint.set_margin_start(26)
+        extra.append(hint)
+
+        d.set_extra_child(extra)
+        d.add_response("cancel", _("Cancel"))
+        d.add_response("run", _("Run"))
+        d.set_response_appearance("run", Adw.ResponseAppearance.SUGGESTED)
+        d.set_default_response("run")
+        d.set_close_response("cancel")
+
+        def on_response(_dialog, response_id):
+            if response_id != "run":
+                return
+            if not os.path.isfile(filepath):
+                self._show_error_dialog(
+                    _("File Not Found"),
+                    _("The AppImage file could not be found on disk."),
+                )
+                return
+            try:
+                launch_appimage(filepath)
+                if chk_remember.get_active():
+                    remember_appimage(filepath)
+                self.close()
+            except OSError as exc:
+                self._show_error_dialog(
+                    _("Launch Failed"),
+                    _("Could not run the AppImage: {error}").format(error=str(exc)),
+                )
+
+        d.connect("response", on_response)
+        d.present(self)
+
+    def _exec_appimage_gearlever(self, action: Action):
+        abs_path = os.path.abspath(action.payload)
+        has_gearlever = self.system_info.get("has_gearlever", False)
+        gearlever_cmd = (
+            self.system_info.get("gearlever_cmd") or detect_gearlever_cmd()
+            if has_gearlever
+            else None
+        )
+
+        if gearlever_cmd:
+            if not os.path.isfile(abs_path):
+                self._show_error_dialog(
+                    _("File Not Found"),
+                    _("The AppImage file could not be found on disk."),
+                )
+                return
+            try:
+                subprocess.Popen(
+                    [*gearlever_cmd, abs_path],
+                    start_new_session=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                self.close()
+                return
+            except OSError:
+                pass
+
+        # Gear Lever is not installed — show a separate dialog with Flatpak install option
+        has_flatpak = self.system_info.get("has_flatpak", False)
+        if has_flatpak:
+            body = _(
+                "<b>Gear Lever</b> integrates AppImages into your application menu so you "
+                "can use them like regular installed apps.\n\n"
+                "It is not installed on your system, but you can download and install it "
+                "via Flatpak from Flathub."
+            )
+        else:
+            body = _(
+                "<b>Gear Lever</b> integrates AppImages into your application menu so you "
+                "can use them like regular installed apps.\n\n"
+                "It can be installed via Flatpak from Flathub, but Flatpak is not "
+                "installed on your system yet."
+            )
+
+        d = Adw.AlertDialog(
+            heading=_("Gear Lever is Not Installed"),
+            body=body,
+        )
+        d.set_body_use_markup(True)
+        d.add_response("close", _("Cancel"))
+        d.add_response("flathub", _("View on Flathub"))
+        if has_flatpak:
+            d.add_response("install", _("Install via Flatpak"))
+            d.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
+            d.set_default_response("install")
+        else:
+            d.add_response("install_flatpak", _("Install Flatpak"))
+            d.set_response_appearance("install_flatpak", Adw.ResponseAppearance.SUGGESTED)
+            d.set_default_response("install_flatpak")
+        d.set_close_response("close")
+
+        def on_response(_dialog, response_id):
+            if response_id == "install":
+                self._exec_in_terminal(
+                    "flatpak install flathub it.mijorus.gearlever",
+                    fallback_heading=_("Install Gear Lever via Flatpak"),
+                    fallback_body=_("Run this command in your terminal to install Gear Lever:"),
+                )
+            elif response_id == "install_flatpak":
+                self._exec_packagekit_install(
+                    Action(
+                        title=_("Install Flatpak"),
+                        subtitle="",
+                        icon_name="folder-download-symbolic",
+                        action_type="packagekit_install",
+                        payload="flatpak",
+                        dialog_heading=_("Flatpak Installation"),
+                        dialog_body=_(
+                            "No graphical software store or PackageKit service was found.\n"
+                            "You can install Flatpak via terminal with this command:"
+                        ),
+                        fallback_command=get_native_install_cmd("flatpak"),
+                    )
+                )
+            elif response_id == "flathub":
+                self._xdg_open("https://flathub.org/apps/it.mijorus.gearlever")
+
+        d.connect("response", on_response)
+        d.present(self)
+
     # Try to open a terminal emulator and run the command inside it.
     # Falls back to a copy-command dialog if no terminal is found.
     def _exec_in_terminal(self, command: str, fallback_heading: str = "", fallback_body: str = ""):
-        shell_cmd = command + '; echo; read -rp "Press Enter to close..." _'
+        prompt = shlex.quote(_("Press Enter to close..."))
+        shell_cmd = f"{command}; echo; read -rp {prompt} _"
         q = shlex.quote(shell_cmd)
 
-        env_term = os.environ.get("TERMINAL", "")
+        env_term = os.environ.get("TERMINAL", "").strip()
 
         # Build ordered list of (binary, args) attempts.
         # Terminals that accept `-- bash -c CMD` pass CMD as a single arg to bash;
-        # terminals using -e expect a quoted shell string.
+        # terminals using -e expect a quoted shell string or argv list.
         attempts: list[list[str]] = []
         if env_term:
-            attempts.append([env_term, "-e", f"bash -c {q}"])
+            env_parts = shlex.split(env_term)
+            if env_parts:
+                bin_name = os.path.basename(env_parts[0])
+                if bin_name in ("gnome-terminal", "kgx", "ptyxis"):
+                    attempts.append([*env_parts, "--", "bash", "-c", shell_cmd])
+                elif bin_name in ("kitty", "foot"):
+                    attempts.append([*env_parts, "bash", "-c", shell_cmd])
+                elif bin_name == "wezterm":
+                    attempts.append([*env_parts, "start", "--", "bash", "-c", shell_cmd])
+                elif bin_name in ("xfce4-terminal", "mate-terminal", "tilix"):
+                    attempts.append([*env_parts, "-e", f"bash -c {q}"])
+                else:
+                    attempts.append([*env_parts, "-e", "bash", "-c", shell_cmd])
 
         attempts += [
-            ["gnome-terminal", "--",   "bash", "-c", shell_cmd],
-            ["kgx",            "--",   "bash", "-c", shell_cmd],
-            ["konsole",        "-e",   "bash", "-c", shell_cmd],
-            ["xterm",          "-e",   "bash", "-c", shell_cmd],
-            ["alacritty",      "-e",   "bash", "-c", shell_cmd],
-            ["kitty",                  "bash", "-c", shell_cmd],
-            ["foot",                   "bash", "-c", shell_cmd],
-            ["wezterm", "start", "--", "bash", "-c", shell_cmd],
-            ["xfce4-terminal", "-e",   f"bash -c {q}"],
-            ["mate-terminal",  "-e",   f"bash -c {q}"],
-            ["tilix",          "-e",   f"bash -c {q}"],
+            ["xdg-terminal-exec", "bash", "-c", shell_cmd],
+            ["ptyxis",            "--",   "bash", "-c", shell_cmd],
+            ["gnome-terminal",    "--",   "bash", "-c", shell_cmd],
+            ["kgx",               "--",   "bash", "-c", shell_cmd],
+            ["konsole",           "-e",   "bash", "-c", shell_cmd],
+            ["ghostty",           "-e",   "bash", "-c", shell_cmd],
+            ["cosmic-term",       "-e",   "bash", "-c", shell_cmd],
+            ["alacritty",         "-e",   "bash", "-c", shell_cmd],
+            ["kitty",                     "bash", "-c", shell_cmd],
+            ["foot",                      "bash", "-c", shell_cmd],
+            ["wezterm", "start",  "--",   "bash", "-c", shell_cmd],
+            ["xfce4-terminal",    "-e",   f"bash -c {q}"],
+            ["mate-terminal",     "-e",   f"bash -c {q}"],
+            ["tilix",             "-e",   f"bash -c {q}"],
+            ["xterm",             "-e",   "bash", "-c", shell_cmd],
         ]
 
         for args in attempts:
@@ -346,9 +800,11 @@ class WropasiWindow(Adw.ApplicationWindow):
         )
 
     def _show_command_dialog(self, heading: str, body_text: str, command: str):
+        esc_body = GLib.markup_escape_text(body_text, -1)
+        esc_cmd = GLib.markup_escape_text(command, -1)
         d = Adw.AlertDialog(
             heading=heading,
-            body=f"{body_text}\n\n<b>{command}</b>",
+            body=f"{esc_body}\n\n<b>{esc_cmd}</b>",
         )
         d.set_body_use_markup(True)
         d.add_response("copy", _("Copy Command"))
@@ -357,8 +813,7 @@ class WropasiWindow(Adw.ApplicationWindow):
 
         def on_response(_dialog, response_id):
             if response_id == "copy":
-                clipboard = Gdk.Display.get_default().get_clipboard()
-                clipboard.set(command)
+                self._copy_to_clipboard(command)
 
         d.connect("response", on_response)
         d.present(self)
@@ -377,7 +832,12 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
     # .deb – native APT/dpkg system → compatible ✅
     "deb-compatible": (
         "/tmp/test-pkg_1.0_amd64.deb",
-        {"native_pm": "apt", "has_flatpak": True,  "has_snap": False, "has_alien": False},
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True,  "has_snap": False, "has_alien": False},
+    ),
+    # .deb – native APT/dpkg system, wrong CPU architecture ⚠️
+    "deb-arch-mismatch": (
+        "/tmp/test-pkg_1.0_arm64.deb",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True,  "has_snap": False, "has_alien": False},
     ),
     # .deb – DNF system, no alien → incompatible ⚠️
     "deb-incompatible": (
@@ -392,7 +852,12 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
     # .rpm – native DNF system → compatible ✅
     "rpm-compatible": (
         "/tmp/test-pkg-1.0.x86_64.rpm",
-        {"native_pm": "dnf", "has_flatpak": True,  "has_snap": False, "has_alien": False},
+        {"native_pm": "dnf", "arch": "x86_64", "has_flatpak": True,  "has_snap": False, "has_alien": False},
+    ),
+    # .rpm – native DNF system, wrong CPU architecture ⚠️
+    "rpm-arch-mismatch": (
+        "/tmp/test-pkg-1.0.aarch64.rpm",
+        {"native_pm": "dnf", "arch": "x86_64", "has_flatpak": True,  "has_snap": False, "has_alien": False},
     ),
     # .rpm – APT system, no alien → incompatible ⚠️
     "rpm-incompatible": (
@@ -434,10 +899,15 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
         "/tmp/test-pkg_1.0_amd64.snap",
         {"native_pm": "apt", "has_flatpak": True,  "has_snap": False, "has_alien": False},
     ),
-    # .AppImage – always portable ✅
+    # .AppImage – portable (Gear Lever missing) ✅
     "appimage": (
         "/tmp/TestApp-1.0-x86_64.AppImage",
-        {"native_pm": "apt", "has_flatpak": True,  "has_snap": False, "has_alien": False},
+        {"native_pm": "apt", "has_flatpak": True,  "has_snap": False, "has_alien": False, "has_gearlever": False},
+    ),
+    # .AppImage – portable (Gear Lever installed) ✅
+    "appimage-gearlever": (
+        "/tmp/TestApp-1.0-x86_64.AppImage",
+        {"native_pm": "apt", "has_flatpak": True,  "has_snap": False, "has_alien": False, "has_gearlever": True},
     ),
     # Arch Linux (.pkg.tar.zst) – Pacman system → compatible ✅
     "pacman-compatible": (
@@ -458,6 +928,31 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
     "pkgbuild-incompatible": (
         "/tmp/PKGBUILD",
         {"native_pm": "dnf", "has_flatpak": True,  "has_snap": True,  "has_alien": False},
+    ),
+    # .pisi (Pisi Linux) – PiSi system → compatible ✅
+    "pisi-compatible": (
+        "/tmp/test-pkg-1.0-1-x86_64.pisi",
+        {"native_pm": "pisi", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .pisi (Pisi Linux) – APT system → incompatible ⚠️
+    "pisi-incompatible": (
+        "/tmp/test-pkg-1.0-1-x86_64.pisi",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # .pisi (Solus) – DNF system → incompatible ⚠️
+    "pisi-solus": (
+        "/tmp/solus-app-1.0-1-x86_64.pisi",
+        {"native_pm": "dnf", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .xbps (Void Linux) – XBPS system → compatible ✅
+    "xbps-compatible": (
+        "/tmp/test-pkg-1.0_1.x86_64.xbps",
+        {"native_pm": "xbps", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .xbps (Void Linux) – APT system → incompatible ⚠️
+    "xbps-incompatible": (
+        "/tmp/test-pkg-1.0_1.x86_64.xbps",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
     ),
     # unknown extension ❌
     "unknown": (
@@ -541,6 +1036,13 @@ def main():
             file=sys.stderr,
         )
         sys.exit(1)
+
+    if is_appimage_remembered(target_path):
+        try:
+            launch_appimage(target_path)
+            sys.exit(0)
+        except OSError:
+            pass
 
     app = WropasiApp(filepath=target_path)
     sys.exit(app.run(sys.argv[:1]))

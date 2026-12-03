@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import os
 import re
+from pathlib import Path
 
 from ..i18n import _
-from .base import BaseFormatHandler, FormatResult, StatusInfo
+from .base import Action, BaseFormatHandler, FormatResult, StatusInfo, escape_markup
+
+_APPIMAGE_LOGO = str(
+    Path(__file__).resolve().parent.parent / "assets" / "appimage-logo.svg"
+)
 
 
 class AppImageHandler(BaseFormatHandler):
@@ -28,19 +33,51 @@ class AppImageHandler(BaseFormatHandler):
 
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         name = self.extract_name(filepath)
+        has_gearlever = system_info.get("has_gearlever", False)
+
+        gearlever_subtitle = (
+            _("Integrate this AppImage into your desktop like a native app")
+            if has_gearlever
+            else _("Manage and integrate AppImages into your app menu")
+        )
+
+        actions = [
+            Action(
+                title=_("Run AppImage Directly"),
+                subtitle=_("Grant executable permission if needed and launch it"),
+                icon_name="media-playback-start-symbolic",
+                action_type="appimage_run",
+                payload=filepath,
+            ),
+            Action(
+                title=_("Install with Gear Lever"),
+                subtitle=gearlever_subtitle,
+                icon_name="system-software-install-symbolic",
+                action_type="appimage_gearlever",
+                payload=filepath,
+            ),
+        ]
 
         return FormatResult(
             status=StatusInfo(
-                "emblem-ok-symbolic",
-                "success",
-                _("Surprise! This actually runs everywhere."),
-                _(
+                icon_name="application-vnd.appimage",
+                css_class="success",
+                title=_("Surprise! This actually runs everywhere."),
+                body=_(
                     "<b>{name}</b> is an AppImage. Believe it or not, these portable bundles "
                     "work on virtually any Linux distro without throwing a tantrum. "
-                    "Instead of launching it raw, you might want to use <b>Gear Lever</b> or "
-                    "<b>AppImageLauncher</b> to integrate it into your desktop."
-                ).format(name=name),
+                    "You can run it directly or use <b>Gear Lever</b> to integrate it into "
+                    "your desktop like a regular app."
+                ).format(name=escape_markup(name)),
+                alt_icon_names=(
+                    "application-vnd.appimage",
+                    "application-x-iso9660-appimage",
+                    "application-x-appimage",
+                ),
+                fallback_icon_path=_APPIMAGE_LOGO,
+                badge_icon_name="emblem-ok-symbolic",
             ),
-            close_label=_("All right"),
-            close_suggested=True,
+            actions=actions,
+            close_label=_("Close"),
+            close_suggested=False,
         )

@@ -7,3 +7,5 @@ app/src/wropasi/handlers/appimage.py
 app/src/wropasi/handlers/flatpak.py
 app/src/wropasi/handlers/snap.py
 app/src/wropasi/handlers/pacman.py
+app/src/wropasi/handlers/pisi.py
+app/src/wropasi/handlers/xbps.py
