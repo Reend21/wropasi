@@ -1,6 +1,4 @@
-<a href="./README/readmeTr.md">README in TR</a>
-<br>
-<p align="center">
+<p align="center" width="256" height="256">
   <img src="branding/wropasi.png" />
 </p>
 
