@@ -30,7 +30,7 @@ DESKTOP_ENTRY = dedent("""\
     Terminal=false
     NoDisplay=true
     Type=Application
-    Categories=System;PackageManager;Settings;
+    Categories=Settings;PackageManager;
     Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;paket;
     MimeType={mime_types};
 """)
@@ -46,10 +46,15 @@ MIME_XML = dedent("""\
         <glob pattern="*.flatpak"/>
     </mime-type>
 
-    <mime-type type="application/vnd.flatpakref">
-        <comment>Flatpak Reference</comment>
-        <comment xml:lang="tr">Flatpak Referans Dosyası</comment>
+    <mime-type type="application/vnd.flatpak.ref">
+        <comment>Flatpak Repository Reference</comment>
+        <comment xml:lang="tr">Flatpak Depo Referansı</comment>
         <acronym>Flatpak</acronym>
+        <sub-class-of type="text/plain"/>
+        <alias type="application/vnd.flatpakref"/>
+        <magic>
+            <match type="string" value="[Flatpak Ref]" offset="0:256"/>
+        </magic>
         <glob pattern="*.flatpakref"/>
     </mime-type>
 
@@ -58,6 +63,7 @@ MIME_XML = dedent("""\
         <comment>AppImage Application Bundle</comment>
         <comment xml:lang="tr">AppImage Uygulama Paketi</comment>
         <acronym>AppImage</acronym>
+        <sub-class-of type="application/x-executable"/>
         <glob pattern="*.AppImage"/>
         <glob pattern="*.appimage"/>
         <magic priority="60">

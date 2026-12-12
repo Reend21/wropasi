@@ -79,6 +79,12 @@ _FILENAME_FALLBACK_TYPES = frozenset({
     "application/x-bzip2",
     "application/x-compress",
     "application/zip",
+    "application/x-archive",
+    "application/vnd.squashfs",
+    "application/vnd.efi.img",
+    "application/x-executable",
+    "application/x-sharedlib",
+    "application/x-iso9660-image",
     "application/octet-stream",
     "application/x-zerosize",
     "text/plain",
@@ -123,7 +129,7 @@ def _detect_mime_type(filepath: str) -> str | None:
 
     try:
         proc = subprocess.run(
-            ["xdg-mime", "query", "filetype", filepath],
+            ["xdg-mime", "query", "filetype", os.path.abspath(filepath)],
             capture_output=True,
             text=True,
             timeout=5,
@@ -162,10 +168,10 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     if basename.lower().endswith(".xbps"):
         return _XBPS_HANDLER
 
-    # These formats share a MIME type with a supported handler but are not
-    # supported yet. Reject them instead of routing them to the wrong handler.
+    # These formats share a MIME type with a supported handler or are distinct
+    # non-installable variants; reject them instead of routing to the wrong handler.
     lower_name = basename.lower()
-    if lower_name.endswith((".udeb", ".src.rpm", ".nosrc.rpm")):
+    if lower_name.endswith((".udeb", ".src.rpm", ".nosrc.rpm", ".spm", ".flatpakrepo")):
         return None
 
     mime_type = _detect_mime_type(filepath_or_mime)
@@ -175,11 +181,11 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     return _REGISTRY.get(mime_type.lower())
 
 
-# Generate fallback result for recognized formats not yet supported (e.g. .udeb, .src.rpm).
+# Generate fallback result for recognized formats not yet supported (e.g. .udeb, .src.rpm, .flatpakrepo).
 def get_unsupported_result(filepath: str) -> FormatResult | None:
     lower_name = os.path.basename(filepath).lower()
-    if lower_name.endswith((".src.rpm", ".nosrc.rpm")):
-        fmt_label = ".src.rpm"
+    if lower_name.endswith((".src.rpm", ".nosrc.rpm", ".spm")):
+        fmt_label = ".spm" if lower_name.endswith(".spm") else ".src.rpm"
         detail = _(
             "<b>{ext}</b> is an RPM source package meant for building packages from source, "
             "not for direct desktop installation."
@@ -189,6 +195,12 @@ def get_unsupported_result(filepath: str) -> FormatResult | None:
         detail = _(
             "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system installers, "
             "not for regular user systems."
+        )
+    elif lower_name.endswith(".flatpakrepo"):
+        fmt_label = ".flatpakrepo"
+        detail = _(
+            "<b>{ext}</b> is a Flatpak repository configuration file, not an application package. "
+            "Add it with <b>flatpak remote-add</b> or your software center."
         )
     else:
         return None

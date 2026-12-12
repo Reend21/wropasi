@@ -11,7 +11,6 @@ import shlex
 import shutil
 import subprocess
 import tarfile
-import urllib.parse
 
 from ..i18n import _
 from .base import (
@@ -20,9 +19,9 @@ from .base import (
     Action,
     FormatResult,
     StatusInfo,
+    build_store_search_actions,
     escape_markup,
 )
-from ..system import get_native_install_cmd
 
 
 # ---------------------------------------------------------------------------
@@ -58,29 +57,37 @@ class PkgTarHandler(NativeFormatHandler):
         if not os.path.isfile(filepath):
             return None, None
 
+        abs_path = os.path.abspath(filepath)
+
         # 1. Try python tarfile (works natively for gz, bz2, xz; and zstd on Python 3.14+)
         try:
-            with tarfile.open(filepath, "r:*") as tf:
-                try:
-                    f = tf.extractfile(".PKGINFO")
-                    if f:
-                        return self._parse_pkginfo(f)
-                except Exception:
-                    pass
+            with tarfile.open(abs_path, "r:*") as tf:
+                for member_name in (".PKGINFO", "./.PKGINFO"):
+                    try:
+                        f = tf.extractfile(member_name)
+                        if f:
+                            raw = f.read(1024 * 1024).decode("utf-8", "ignore").splitlines()
+                            return self._parse_pkginfo(raw)
+                    except Exception:
+                        continue
         except Exception:
             pass
 
         # 2. Try fast tar extraction of .PKGINFO only
-        try:
-            proc = subprocess.run(
-                ["tar", "-xOf", filepath, ".PKGINFO"],
-                capture_output=True, text=True, timeout=5,
-            )
-            if proc.returncode == 0:
-                return self._parse_pkginfo(proc.stdout.splitlines())
-        except Exception:
-            pass
+        for member_name in (".PKGINFO", "./.PKGINFO"):
+            try:
+                proc = subprocess.run(
+                    ["tar", "-xOf", abs_path, member_name],
+                    capture_output=True, text=True, timeout=5,
+                )
+                if proc.returncode == 0 and proc.stdout:
+                    return self._parse_pkginfo(proc.stdout.splitlines())
+            except Exception:
+                continue
         return None, None
+
+    def _extract_meta(self, filepath: str) -> tuple[str | None, str | None]:
+        return self._read_pkginfo_meta(filepath)
 
     def extract_name(self, filepath: str) -> str:
         if os.path.exists(filepath):
@@ -194,12 +201,15 @@ class PKGBUILDHandler(BaseFormatHandler):
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         name      = self.extract_name(filepath)
         native_pm = system_info.get("native_pm")
-        # Treat the system as makepkg-capable when native_pm is pacman (covers
-        # test / mock mode) or when makepkg is actually available.
+        # Treat the system as makepkg-capable when native_pm is pacman or
+        # system_info reports makepkg; only probe PATH if key is absent.
         has_makepkg = (
             native_pm == "pacman"
-            or system_info.get("has_makepkg", False)
-            or shutil.which("makepkg") is not None
+            or (
+                system_info["has_makepkg"]
+                if "has_makepkg" in system_info
+                else (shutil.which("makepkg") is not None and native_pm is None)
+            )
         )
 
         if has_makepkg:
@@ -249,42 +259,7 @@ class PKGBUILDHandler(BaseFormatHandler):
         native_pm: str | None,
         system_info: dict,
     ) -> FormatResult:
-        actions: list[Action] = []
-
-        if system_info.get("has_flatpak"):
-            actions.append(
-                Action(
-                    title=_("Search on Flathub"),
-                    subtitle=_("Check the universal sandbox emporium for this app"),
-                    icon_name="edit-find-symbolic",
-                    action_type="url",
-                    payload=f"https://flathub.org/apps/search?q={urllib.parse.quote(name)}",
-                )
-            )
-
-        if system_info.get("has_snap"):
-            actions.append(
-                Action(
-                    title=_("Search on Snap Store"),
-                    subtitle=_("Search Canonical's walled-ish garden for this app"),
-                    icon_name="edit-find-symbolic",
-                    action_type="url",
-                    payload=f"https://snapcraft.io/search?q={urllib.parse.quote(name)}",
-                )
-            )
-
-        actions.append(
-            Action(
-                title=_("Search the Web Manually"),
-                subtitle=_("Hunt for a compatible installer across the wild internet"),
-                icon_name="web-browser-symbolic",
-                action_type="url",
-                payload=(
-                    "https://duckduckgo.com/?q="
-                    + urllib.parse.quote(f"{name} {native_pm or 'linux'} download")
-                ),
-            )
-        )
+        actions = build_store_search_actions(name, native_pm, system_info)
 
         return FormatResult(
             status=StatusInfo(

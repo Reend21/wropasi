@@ -42,14 +42,16 @@ class XbpsHandler(NativeFormatHandler):
         if not os.path.isfile(filepath):
             return None, None
 
+        abs_path = os.path.abspath(filepath)
+
         # 1. Try Python tarfile (handles gz, bz2, xz; and zstd on Python 3.14+)
         try:
-            with tarfile.open(filepath, "r:*") as tf:
+            with tarfile.open(abs_path, "r:*") as tf:
                 for member_name in ("props.plist", "./props.plist"):
                     try:
                         f = tf.extractfile(member_name)
                         if f:
-                            return self._parse_props_plist(f.read())
+                            return self._parse_props_plist(f.read(1024 * 1024))
                     except KeyError:
                         continue
         except Exception:
@@ -59,46 +61,51 @@ class XbpsHandler(NativeFormatHandler):
         for member_name in ("props.plist", "./props.plist"):
             try:
                 proc = subprocess.run(
-                    ["tar", "-xOf", filepath, member_name],
+                    ["tar", "-xOf", abs_path, member_name],
                     capture_output=True,
                     timeout=5,
                 )
                 if proc.returncode == 0 and proc.stdout:
-                    return self._parse_props_plist(proc.stdout)
+                    return self._parse_props_plist(proc.stdout[: 1024 * 1024])
             except Exception:
                 continue
 
         return None, None
 
-    def extract_name(self, filepath: str) -> str:
-        pkgname, _arch = self._read_xbps_meta(filepath)
-        if pkgname:
-            return pkgname
-
+    @staticmethod
+    def _extract_name_from_filename(filepath: str) -> str:
         # Void naming convention: <pkgname>-<version>_<revision>.<arch>.xbps
         base = os.path.basename(filepath)
         name = re.sub(r"\.xbps$", "", base, flags=re.I)
-        name = re.sub(r"\.[a-z0-9_-]+$", "", name, flags=re.I)
+        name = re.sub(
+            r"\.(?:x86_64|i686|aarch64|armv[67]l|noarch|[a-z0-9_]+-musl)$",
+            "",
+            name,
+            flags=re.I,
+        )
         # Strip -<version>_<revision> suffix
         name = re.sub(r"-[^-_]+_\d+$", "", name)
         return name or base
 
-    def extract_arch(self, filepath: str) -> str | None:
-        _name, arch = self._read_xbps_meta(filepath)
-        if arch:
-            return arch
-
+    def _extract_arch_from_filename(self, filepath: str) -> str | None:
         base = os.path.basename(filepath)
         m_musl = _XBPS_MUSL_ARCH_RE.search(base)
         if m_musl:
             return m_musl.group(1)
-
         return super().extract_arch(filepath)
+
+    def extract_name(self, filepath: str) -> str:
+        pkgname, _arch = self._read_xbps_meta(filepath)
+        return pkgname or self._extract_name_from_filename(filepath)
+
+    def extract_arch(self, filepath: str) -> str | None:
+        _name, arch = self._read_xbps_meta(filepath)
+        return arch or self._extract_arch_from_filename(filepath)
 
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         meta_name, meta_arch = self._read_xbps_meta(filepath)
-        name = meta_name or self.extract_name(filepath)
-        pkg_arch = meta_arch or self.extract_arch(filepath)
+        name = meta_name or self._extract_name_from_filename(filepath)
+        pkg_arch = meta_arch or self._extract_arch_from_filename(filepath)
         sys_arch = system_info.get("arch") or platform.machine()
         arch_ok = is_arch_compatible(pkg_arch, sys_arch)
         native_pm = system_info.get("native_pm")
@@ -108,7 +115,9 @@ class XbpsHandler(NativeFormatHandler):
                 return self._build_arch_mismatch(
                     name, pkg_arch, sys_arch, native_pm, system_info
                 )
-            return self._build_compatible(name, filepath, native_pm, system_info)
+            return self._build_compatible(
+                name, filepath, native_pm, system_info, pkg_arch=pkg_arch
+            )
 
         native_str = PM_DISPLAY.get(native_pm, native_pm or _("unknown"))
         actions = self._build_alternative_actions(name, native_pm, system_info)
@@ -138,4 +147,5 @@ class XbpsHandler(NativeFormatHandler):
             ),
             actions=actions,
             close_label=_("OK"),
+            pkg_arch=pkg_arch,
         )

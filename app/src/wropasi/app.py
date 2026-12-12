@@ -7,6 +7,8 @@ import shlex
 import shutil
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 
 import gi
 
@@ -21,6 +23,7 @@ from .system import (
     get_system_info,
     desktop_install,
     desktop_uninstall,
+    diagnose_mime_integration,
     detect_gearlever_cmd,
     get_native_install_cmd,
     is_appimage_remembered,
@@ -99,6 +102,7 @@ class WropasiWindow(Adw.ApplicationWindow):
             return
 
         self.set_title("wropasi")
+        self.set_icon_name(APP_ID)
         self.set_default_size(520, -1)
         self.set_size_request(360, -1)
         self.set_resizable(True)
@@ -224,7 +228,11 @@ class WropasiWindow(Adw.ApplicationWindow):
                 chips.append(ext)
 
         if isinstance(self.handler, NativeFormatHandler):
-            pkg_arch = self.handler.extract_arch(self.filepath)
+            pkg_arch = (
+                self.result.pkg_arch
+                if self.result is not None and self.result.pkg_arch is not None
+                else self.handler.extract_arch(self.filepath)
+            )
             if pkg_arch:
                 chips.append(pkg_arch)
 
@@ -246,18 +254,22 @@ class WropasiWindow(Adw.ApplicationWindow):
         if not chips:
             return None
 
-        box = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=6,
+        flow = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE,
+            homogeneous=False,
+            row_spacing=6,
+            column_spacing=6,
+            max_children_per_line=6,
             halign=Gtk.Align.CENTER,
         )
-        box.set_margin_top(2)
+        flow.set_margin_top(2)
         for text in chips:
             lbl = Gtk.Label(label=text)
             lbl.add_css_class("wropasi-chip")
             lbl.add_css_class("dim-label")
-            box.append(lbl)
-        return box
+            child = Gtk.FlowBoxChild(child=lbl, focusable=False, can_focus=False)
+            flow.append(child)
+        return flow
 
     def _render_result(self, box: Gtk.Box, result: FormatResult):
         # Header banner with icon, title, body description, and context chips
@@ -446,7 +458,7 @@ class WropasiWindow(Adw.ApplicationWindow):
             application_name="wropasi",
             application_icon=APP_ID,
             version=APP_VERSION,
-            developer_name="Akın Birdal",
+            developer_name="Reend (Akın Birdal)",
             license_type=Gtk.License.GPL_3_0,
             website="https://github.com/Reend21/wropasi",
             issue_url="https://github.com/Reend21/wropasi/issues",
@@ -503,12 +515,35 @@ class WropasiWindow(Adw.ApplicationWindow):
 
         Gio.bus_get(Gio.BusType.SESSION, None, on_bus_ready)
 
+    @staticmethod
+    def _find_store_executable(name: str) -> str | None:
+        found = shutil.which(name)
+        if found:
+            return found
+        # Desktop sessions may omit /snap/bin from PATH even when snap-store is installed.
+        if name.startswith("snap-store"):
+            snap_bin = os.path.join("/snap/bin", name)
+            if os.path.isfile(snap_bin) and os.access(snap_bin, os.X_OK):
+                return snap_bin
+        return None
+
+    def _launch_first_available_store(self, stores: list[tuple[str, list[str]]]) -> bool:
+        for store, args in stores:
+            exe = self._find_store_executable(store)
+            if exe:
+                try:
+                    subprocess.Popen([exe, *args[1:]], start_new_session=True)
+                    return True
+                except OSError:
+                    continue
+        return False
+
     # Attempt to open package file via PackageKit session bus or GUI software store
     def _exec_packagekit_file(self, action: Action):
         abs_path = os.path.abspath(action.payload)
 
         def fallback():
-            for store, args in (
+            stores: list[tuple[str, list[str]]] = [
                 ("gnome-software", ["gnome-software", f"--local-filename={abs_path}"]),
                 ("plasma-discover", ["plasma-discover", abs_path]),
                 ("io.elementary.appcenter", ["io.elementary.appcenter", abs_path]),
@@ -516,13 +551,16 @@ class WropasiWindow(Adw.ApplicationWindow):
                 ("pamac-manager", ["pamac-manager", abs_path]),
                 ("gpk-install-local-file", ["gpk-install-local-file", abs_path]),
                 ("bauh", ["bauh", abs_path]),
-            ):
-                if shutil.which(store):
-                    try:
-                        subprocess.Popen(args)
-                        return
-                    except OSError:
-                        continue
+            ]
+            if abs_path.lower().endswith(".deb"):
+                stores.extend([
+                    ("snap-store.ubuntu-software-local-file", ["snap-store.ubuntu-software-local-file", abs_path]),
+                    ("snap-store", ["snap-store", abs_path]),
+                    ("gdebi-gtk", ["gdebi-gtk", abs_path]),
+                ])
+
+            if self._launch_first_available_store(stores):
+                return
 
             self._show_command_dialog(
                 action.dialog_heading or _("Package Manager Not Found"),
@@ -537,22 +575,18 @@ class WropasiWindow(Adw.ApplicationWindow):
         pkg_name = action.payload
 
         def fallback():
-            for store, args in (
+            stores: list[tuple[str, list[str]]] = [
                 ("gnome-software", ["gnome-software", f"--search={pkg_name}"]),
                 ("plasma-discover", ["plasma-discover", "--mode", "search", pkg_name]),
                 ("io.elementary.appcenter", ["io.elementary.appcenter", "--search", pkg_name]),
                 ("pamac-manager", ["pamac-manager", "--search", pkg_name]),
                 ("bauh", ["bauh", pkg_name]),
-            ):
-                if shutil.which(store):
-                    try:
-                        subprocess.Popen(args)
-                        return
-                    except OSError:
-                        continue
+            ]
+            if self._launch_first_available_store(stores):
+                return
 
             try:
-                subprocess.Popen(["xdg-open", f"appstream://{pkg_name}"])
+                subprocess.Popen(["xdg-open", f"appstream://{pkg_name}"], start_new_session=True)
                 return
             except OSError:
                 pass
@@ -569,8 +603,10 @@ class WropasiWindow(Adw.ApplicationWindow):
     def _exec_alien(self, action: Action):
         native_pm = self.system_info.get("native_pm")
         target = "deb" if native_pm in ("dpkg", "apt") else "rpm"
-        fname = os.path.basename(action.payload)
-        cmd = f"sudo alien --to-{target} {shlex.quote(fname)}"
+        abs_path = os.path.abspath(action.payload)
+        pkg_dir = os.path.dirname(abs_path)
+        fname = os.path.basename(abs_path)
+        cmd = f"cd {shlex.quote(pkg_dir)} && sudo alien --to-{target} {shlex.quote(fname)}"
 
         self._show_command_dialog(
             action.dialog_heading or _("Alien Package Converter"),
@@ -729,7 +765,9 @@ class WropasiWindow(Adw.ApplicationWindow):
                             "No graphical software store or PackageKit service was found.\n"
                             "You can install Flatpak via terminal with this command:"
                         ),
-                        fallback_command=get_native_install_cmd("flatpak"),
+                        fallback_command=get_native_install_cmd(
+                            "flatpak", system_info=self.system_info
+                        ),
                     )
                 )
             elif response_id == "flathub":
@@ -742,13 +780,14 @@ class WropasiWindow(Adw.ApplicationWindow):
     # Falls back to a copy-command dialog if no terminal is found.
     def _exec_in_terminal(self, command: str, fallback_heading: str = "", fallback_body: str = ""):
         prompt = shlex.quote(_("Press Enter to close..."))
-        shell_cmd = f"{command}; echo; read -rp {prompt} _"
+        shell_bin = "bash" if shutil.which("bash") else "sh"
+        shell_cmd = f"{command}; echo; printf '%s' {prompt}; read -r _"
         q = shlex.quote(shell_cmd)
 
         env_term = os.environ.get("TERMINAL", "").strip()
 
         # Build ordered list of (binary, args) attempts.
-        # Terminals that accept `-- bash -c CMD` pass CMD as a single arg to bash;
+        # Terminals that accept `-- <shell> -c CMD` pass CMD as a single arg;
         # terminals using -e expect a quoted shell string or argv list.
         attempts: list[list[str]] = []
         if env_term:
@@ -756,38 +795,38 @@ class WropasiWindow(Adw.ApplicationWindow):
             if env_parts:
                 bin_name = os.path.basename(env_parts[0])
                 if bin_name in ("gnome-terminal", "kgx", "ptyxis"):
-                    attempts.append([*env_parts, "--", "bash", "-c", shell_cmd])
+                    attempts.append([*env_parts, "--", shell_bin, "-c", shell_cmd])
                 elif bin_name in ("kitty", "foot"):
-                    attempts.append([*env_parts, "bash", "-c", shell_cmd])
+                    attempts.append([*env_parts, shell_bin, "-c", shell_cmd])
                 elif bin_name == "wezterm":
-                    attempts.append([*env_parts, "start", "--", "bash", "-c", shell_cmd])
+                    attempts.append([*env_parts, "start", "--", shell_bin, "-c", shell_cmd])
                 elif bin_name in ("xfce4-terminal", "mate-terminal", "tilix"):
-                    attempts.append([*env_parts, "-e", f"bash -c {q}"])
+                    attempts.append([*env_parts, "-e", f"{shell_bin} -c {q}"])
                 else:
-                    attempts.append([*env_parts, "-e", "bash", "-c", shell_cmd])
+                    attempts.append([*env_parts, "-e", shell_bin, "-c", shell_cmd])
 
         attempts += [
-            ["xdg-terminal-exec", "bash", "-c", shell_cmd],
-            ["ptyxis",            "--",   "bash", "-c", shell_cmd],
-            ["gnome-terminal",    "--",   "bash", "-c", shell_cmd],
-            ["kgx",               "--",   "bash", "-c", shell_cmd],
-            ["konsole",           "-e",   "bash", "-c", shell_cmd],
-            ["ghostty",           "-e",   "bash", "-c", shell_cmd],
-            ["cosmic-term",       "-e",   "bash", "-c", shell_cmd],
-            ["alacritty",         "-e",   "bash", "-c", shell_cmd],
-            ["kitty",                     "bash", "-c", shell_cmd],
-            ["foot",                      "bash", "-c", shell_cmd],
-            ["wezterm", "start",  "--",   "bash", "-c", shell_cmd],
-            ["xfce4-terminal",    "-e",   f"bash -c {q}"],
-            ["mate-terminal",     "-e",   f"bash -c {q}"],
-            ["tilix",             "-e",   f"bash -c {q}"],
-            ["xterm",             "-e",   "bash", "-c", shell_cmd],
+            ["xdg-terminal-exec", shell_bin, "-c", shell_cmd],
+            ["ptyxis",            "--",   shell_bin, "-c", shell_cmd],
+            ["gnome-terminal",    "--",   shell_bin, "-c", shell_cmd],
+            ["kgx",               "--",   shell_bin, "-c", shell_cmd],
+            ["konsole",           "-e",   shell_bin, "-c", shell_cmd],
+            ["ghostty",           "-e",   shell_bin, "-c", shell_cmd],
+            ["cosmic-term",       "-e",   shell_bin, "-c", shell_cmd],
+            ["alacritty",         "-e",   shell_bin, "-c", shell_cmd],
+            ["kitty",                     shell_bin, "-c", shell_cmd],
+            ["foot",                      shell_bin, "-c", shell_cmd],
+            ["wezterm", "start",  "--",   shell_bin, "-c", shell_cmd],
+            ["xfce4-terminal",    "-e",   f"{shell_bin} -c {q}"],
+            ["mate-terminal",     "-e",   f"{shell_bin} -c {q}"],
+            ["tilix",             "-e",   f"{shell_bin} -c {q}"],
+            ["xterm",             "-e",   shell_bin, "-c", shell_cmd],
         ]
 
         for args in attempts:
             if shutil.which(args[0]):
                 try:
-                    subprocess.Popen(args)
+                    subprocess.Popen(args, start_new_session=True)
                     return
                 except OSError:
                     continue
@@ -821,7 +860,7 @@ class WropasiWindow(Adw.ApplicationWindow):
     @staticmethod
     def _xdg_open(url: str):
         try:
-            subprocess.Popen(["xdg-open", url])
+            subprocess.Popen(["xdg-open", url], start_new_session=True)
         except OSError:
             pass
 
@@ -962,12 +1001,45 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
 }
 
 
+def _resolve_cli_target(arg: str) -> str:
+    """Resolve a CLI path argument, decoding file:// URIs when provided."""
+    if arg.startswith("file://"):
+        parsed = urllib.parse.urlparse(arg)
+        if parsed.netloc in ("", "localhost"):
+            return urllib.request.url2pathname(parsed.path)
+    return arg
+
+
+def _print_diagnostics() -> None:
+    diag = diagnose_mime_integration()
+    print(f"wropasi {APP_VERSION} diagnostics")
+    print(f"  desktop:      {diag['desktop_env']} ({diag['session_type']})")
+    print(f"  XDG_DATA_HOME:   {diag['xdg_data_home']}")
+    print(f"  XDG_CONFIG_HOME: {diag['xdg_config_home']}")
+    print(f"  desktop entry:   {'installed' if diag['desktop_file_installed'] else 'missing'} ({diag['desktop_file_path']})")
+    print(f"  mime xml:        {'installed' if diag['mime_xml_installed'] else 'missing'} ({diag['mime_xml_path']})")
+    print(f"  mime backup:     {'present' if diag['has_backup'] else 'none'}")
+    tools = ", ".join(
+        f"{name}={'ok' if avail else 'missing'}"
+        for name, avail in diag["tools"].items()
+    )
+    print(f"  tools:           {tools}")
+    print("  MIME associations:")
+    for mime, info in diag["associations"].items():
+        status = "wropasi" if info["is_wropasi"] else (info["default"] or "(none)")
+        mark = "✓" if info["is_wropasi"] else "!"
+        print(f"    {mark} {mime:<40} -> {status}")
+    if diag["conflicts"]:
+        print(f"  conflicts detected: {len(diag['conflicts'])}")
+
+
 # CLI entry point
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] in ("--help", "-h"):
         print(
             "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
-            "       wropasi --version   |  wropasi --test <scenario-id>  |  wropasi --test list"
+            "       wropasi --diagnose  |  wropasi --version\n"
+            "       wropasi --test <scenario-id>  |  wropasi --test list"
         )
         sys.exit(0)
 
@@ -983,6 +1055,10 @@ def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "--uninstall":
         print("removing wropasi <")
         desktop_uninstall()
+        sys.exit(0)
+
+    if len(sys.argv) >= 2 and sys.argv[1] == "--diagnose":
+        _print_diagnostics()
         sys.exit(0)
 
     if len(sys.argv) >= 2 and sys.argv[1] == "--test":
@@ -1012,19 +1088,28 @@ def main():
     if len(sys.argv) < 2:
         print(
             "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
-            "       wropasi --version   |  wropasi --test <scenario-id>  |  wropasi --test list",
+            "       wropasi --diagnose  |  wropasi --version\n"
+            "       wropasi --test <scenario-id>  |  wropasi --test list",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    target_path = sys.argv[1]
-    if target_path.startswith("-"):
-        print(
-            f"error: unrecognized option '{target_path}'\n"
-            "run 'wropasi --help' for usage.",
-            file=sys.stderr,
-        )
-        sys.exit(1)
+    if sys.argv[1] == "--":
+        if len(sys.argv) < 3:
+            print("error: missing file path after '--'", file=sys.stderr)
+            sys.exit(1)
+        raw_target = sys.argv[2]
+    else:
+        raw_target = sys.argv[1]
+        if raw_target.startswith("-"):
+            print(
+                f"error: unrecognized option '{raw_target}'\n"
+                "run 'wropasi --help' for usage.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
+    target_path = _resolve_cli_target(raw_target)
 
     if not os.path.exists(target_path):
         print(f"error: file not found '{target_path}'", file=sys.stderr)

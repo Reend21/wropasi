@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wropasi 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:54+0300\n"
-"PO-Revision-Date: 2026-11-22 01:46+0300\n"
+"POT-Creation-Date: 2026-12-10 21:26+0300\n"
+"PO-Revision-Date: 2026-12-10 21:27+0300\n"
 "Last-Translator: Akın Birdal <reend21@protonmail.com>\n"
 "Language-Team: Turkish <tr@li.org>\n"
 "Language: tr\n"
@@ -16,132 +16,130 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: app/src/wropasi/app.py:132 app/src/wropasi/app.py:388
+#: app/src/wropasi/app.py:135 app/src/wropasi/app.py:399
 msgid "System Information"
 msgstr "Sistem Bilgisi"
 
-#: app/src/wropasi/app.py:133
+#: app/src/wropasi/app.py:136
 msgid "About wropasi"
 msgstr "wropasi Hakkında"
 
-#: app/src/wropasi/app.py:138
+#: app/src/wropasi/app.py:141
 msgid "Main Menu"
 msgstr "Ana Menü"
 
-#: app/src/wropasi/app.py:209
+#: app/src/wropasi/app.py:212
 msgid "Command copied to clipboard"
 msgstr "Komut panoya kopyalandı"
 
-#: app/src/wropasi/app.py:240 app/src/wropasi/app.py:394
-#: app/src/wropasi/app.py:395
+#: app/src/wropasi/app.py:247 app/src/wropasi/app.py:405
+#: app/src/wropasi/app.py:406
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: app/src/wropasi/app.py:272
+#: app/src/wropasi/app.py:283
 msgid "What can you do?"
 msgstr "Ne yapabilirsiniz?"
 
-#: app/src/wropasi/app.py:277 app/src/wropasi/handlers/appimage.py:81
+#: app/src/wropasi/app.py:288 app/src/wropasi/handlers/appimage.py:84
 msgid "Close"
 msgstr "Kapat"
 
-#: app/src/wropasi/app.py:359
+#: app/src/wropasi/app.py:370
 msgid "⚠ Not recommended"
 msgstr "⚠ Önerilmez"
 
-#: app/src/wropasi/app.py:374 app/src/wropasi/app.py:810
+#: app/src/wropasi/app.py:385 app/src/wropasi/app.py:826
 msgid "Copy Command"
 msgstr "Komutu Kopyala"
 
-#: app/src/wropasi/app.py:391
+#: app/src/wropasi/app.py:402
 msgid "Operating System"
 msgstr "İşletim Sistemi"
 
-#: app/src/wropasi/app.py:398
+#: app/src/wropasi/app.py:409
 msgid "Distribution"
 msgstr "Dağıtım"
 
-#: app/src/wropasi/app.py:399
+#: app/src/wropasi/app.py:410
 msgid "Native Package Manager"
 msgstr "Yerel Paket Yöneticisi"
 
-#: app/src/wropasi/app.py:400
+#: app/src/wropasi/app.py:411
 msgid "CPU Architecture"
 msgstr "İşlemci Mimarisi"
 
-#: app/src/wropasi/app.py:409
+#: app/src/wropasi/app.py:420
 msgid "Detected Package Managers"
 msgstr "Tespit Edilen Paket Yöneticileri"
 
-#: app/src/wropasi/app.py:417
+#: app/src/wropasi/app.py:428
 msgid "Runtimes & Tools"
 msgstr "Çalışma Ortamları ve Araçlar"
 
-#: app/src/wropasi/app.py:430
+#: app/src/wropasi/app.py:441
 msgid "Installed"
 msgstr "Kurulu"
 
-#: app/src/wropasi/app.py:430
+#: app/src/wropasi/app.py:441
 msgid "Not installed"
 msgstr "Kurulu değil"
 
-#: app/src/wropasi/app.py:453
+#: app/src/wropasi/app.py:464
 msgid "Wrong Package Silly! Helps you handle unfamiliar Linux package formats."
 msgstr ""
 "Yanlış Paket Şapşik! Tanımadığınız Linux paket formatlarını yönetmenize "
 "yardımcı olur."
 
-#: app/src/wropasi/app.py:464 app/src/wropasi/app.py:797
+#: app/src/wropasi/app.py:475 app/src/wropasi/app.py:813
 msgid "No Terminal Found"
 msgstr "Terminal Bulunamadı"
 
-#: app/src/wropasi/app.py:465 app/src/wropasi/app.py:798
+#: app/src/wropasi/app.py:476 app/src/wropasi/app.py:814
 msgid "Could not find a terminal emulator. Run this command manually:"
 msgstr "Terminal emülatörü bulunamadı. Bu komutu elle çalıştırın:"
 
-#: app/src/wropasi/app.py:528
+#: app/src/wropasi/app.py:539
 msgid "Package Manager Not Found"
 msgstr "Yazılım Mağazası / PackageKit Bulunamadı"
 
-#: app/src/wropasi/app.py:529
+#: app/src/wropasi/app.py:540
 msgid "You can install the package manually via terminal:"
 msgstr "Paketi terminal üzerinden kendiniz kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:561
+#: app/src/wropasi/app.py:572
 msgid "Installation"
 msgstr "Kurulum"
 
-#: app/src/wropasi/app.py:562
+#: app/src/wropasi/app.py:573
 msgid "You can install this package via terminal:"
 msgstr "Bu paketi terminal üzerinden kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:576
+#: app/src/wropasi/app.py:589
 msgid "Alien Package Converter"
 msgstr "Alien Paket Dönüştürücü"
 
-#: app/src/wropasi/app.py:577
+#: app/src/wropasi/app.py:590
 msgid "Run this in your terminal and pray to the package gods:"
 msgstr "Bunu terminalde çalıştırın ve paketleme tanrılarına dua edin:"
 
-#: app/src/wropasi/app.py:583 app/src/wropasi/handlers/__init__.py:203
-#: app/src/wropasi/handlers/__init__.py:215
-#: app/src/wropasi/handlers/__init__.py:228
-#: app/src/wropasi/handlers/base.py:212 app/src/wropasi/handlers/base.py:318
-#: app/src/wropasi/handlers/base.py:364 app/src/wropasi/handlers/flatpak.py:87
-#: app/src/wropasi/handlers/flatpak.py:152
-#: app/src/wropasi/handlers/flatpak.py:245
-#: app/src/wropasi/handlers/flatpak.py:309 app/src/wropasi/handlers/snap.py:71
-#: app/src/wropasi/handlers/snap.py:137 app/src/wropasi/handlers/pacman.py:239
-#: app/src/wropasi/handlers/pacman.py:301 app/src/wropasi/handlers/pisi.py:162
-#: app/src/wropasi/handlers/xbps.py:140
+#: app/src/wropasi/app.py:596 app/src/wropasi/handlers/__init__.py:215
+#: app/src/wropasi/handlers/__init__.py:227
+#: app/src/wropasi/handlers/__init__.py:240
+#: app/src/wropasi/handlers/base.py:287 app/src/wropasi/handlers/base.py:357
+#: app/src/wropasi/handlers/base.py:404 app/src/wropasi/handlers/flatpak.py:70
+#: app/src/wropasi/handlers/flatpak.py:115 app/src/wropasi/handlers/snap.py:73
+#: app/src/wropasi/handlers/snap.py:122 app/src/wropasi/handlers/pacman.py:249
+#: app/src/wropasi/handlers/pacman.py:276 app/src/wropasi/handlers/pisi.py:166
+#: app/src/wropasi/handlers/xbps.py:149
 msgid "OK"
 msgstr "Peki"
 
-#: app/src/wropasi/app.py:592
+#: app/src/wropasi/app.py:605
 msgid "Run AppImage?"
 msgstr "AppImage Çalıştırılsın mı?"
 
-#: app/src/wropasi/app.py:594
+#: app/src/wropasi/app.py:607
 #, python-brace-format
 msgid ""
 "wropasi will grant executable permission to <b>{name}</b> (if needed) and "
@@ -150,11 +148,11 @@ msgstr ""
 "wropasi, gerekiyorsa <b>{name}</b> dosyasına çalıştırma izni verecek ve "
 "doğrudan başlatacaktır."
 
-#: app/src/wropasi/app.py:604
+#: app/src/wropasi/app.py:617
 msgid "Remember my choice for this AppImage"
 msgstr "Bu AppImage için seçimimi hatırla"
 
-#: app/src/wropasi/app.py:610
+#: app/src/wropasi/app.py:623
 msgid ""
 "Next time you open this file, it will launch directly without showing "
 "wropasi."
@@ -162,32 +160,32 @@ msgstr ""
 "Bu dosyayı bir sonraki açışınızda wropasi penceresi gösterilmeden doğrudan "
 "başlatılır."
 
-#: app/src/wropasi/app.py:621 app/src/wropasi/app.py:700
+#: app/src/wropasi/app.py:634 app/src/wropasi/app.py:713
 msgid "Cancel"
 msgstr "İptal"
 
-#: app/src/wropasi/app.py:622
+#: app/src/wropasi/app.py:635
 msgid "Run"
 msgstr "Çalıştır"
 
-#: app/src/wropasi/app.py:632 app/src/wropasi/app.py:662
+#: app/src/wropasi/app.py:645 app/src/wropasi/app.py:675
 msgid "File Not Found"
 msgstr "Dosya Bulunamadı"
 
-#: app/src/wropasi/app.py:633 app/src/wropasi/app.py:663
+#: app/src/wropasi/app.py:646 app/src/wropasi/app.py:676
 msgid "The AppImage file could not be found on disk."
 msgstr "AppImage dosyası diskte bulunamadı."
 
-#: app/src/wropasi/app.py:643
+#: app/src/wropasi/app.py:656
 msgid "Launch Failed"
 msgstr "Başlatma Başarısız"
 
-#: app/src/wropasi/app.py:644
+#: app/src/wropasi/app.py:657
 #, python-brace-format
 msgid "Could not run the AppImage: {error}"
 msgstr "AppImage çalıştırılamadı: {error}"
 
-#: app/src/wropasi/app.py:682
+#: app/src/wropasi/app.py:695
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -201,7 +199,7 @@ msgstr ""
 "Sisteminizde kurulu değil; ancak Flathub üzerinden Flatpak ile indirip "
 "kurabilirsiniz."
 
-#: app/src/wropasi/app.py:689
+#: app/src/wropasi/app.py:702
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -215,39 +213,36 @@ msgstr ""
 "Flathub üzerinden Flatpak ile kurulabilir, ancak sisteminizde henüz Flatpak "
 "kurulu değil."
 
-#: app/src/wropasi/app.py:696
+#: app/src/wropasi/app.py:709
 msgid "Gear Lever is Not Installed"
 msgstr "Gear Lever Kurulu Değil"
 
-#: app/src/wropasi/app.py:701
+#: app/src/wropasi/app.py:714
 msgid "View on Flathub"
 msgstr "Flathub'da Görüntüle"
 
-#: app/src/wropasi/app.py:703
+#: app/src/wropasi/app.py:716
 msgid "Install via Flatpak"
 msgstr "Flatpak ile Kur"
 
-#: app/src/wropasi/app.py:707 app/src/wropasi/app.py:722
-#: app/src/wropasi/handlers/flatpak.py:102
-#: app/src/wropasi/handlers/flatpak.py:259
+#: app/src/wropasi/app.py:720 app/src/wropasi/app.py:735
+#: app/src/wropasi/handlers/flatpak.py:83
 msgid "Install Flatpak"
 msgstr "Flatpak'i Kur"
 
-#: app/src/wropasi/app.py:716
+#: app/src/wropasi/app.py:729
 msgid "Install Gear Lever via Flatpak"
 msgstr "Gear Lever'ı Flatpak ile Kur"
 
-#: app/src/wropasi/app.py:717
+#: app/src/wropasi/app.py:730
 msgid "Run this command in your terminal to install Gear Lever:"
 msgstr "Gear Lever'ı kurmak için terminalinizde bu komutu çalıştırın:"
 
-#: app/src/wropasi/app.py:727 app/src/wropasi/handlers/flatpak.py:107
-#: app/src/wropasi/handlers/flatpak.py:264
+#: app/src/wropasi/app.py:740 app/src/wropasi/handlers/flatpak.py:88
 msgid "Flatpak Installation"
 msgstr "Flatpak Kurulumu"
 
-#: app/src/wropasi/app.py:729 app/src/wropasi/handlers/flatpak.py:109
-#: app/src/wropasi/handlers/flatpak.py:266
+#: app/src/wropasi/app.py:742 app/src/wropasi/handlers/flatpak.py:90
 msgid ""
 "No graphical software store or PackageKit service was found.\n"
 "You can install Flatpak via terminal with this command:"
@@ -255,15 +250,15 @@ msgstr ""
 "Grafiksel yazılım mağazası veya PackageKit servisi bulunamadı.\n"
 "Flatpak paketini terminal üzerinden şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:744
+#: app/src/wropasi/app.py:759
 msgid "Press Enter to close..."
 msgstr "Kapatmak için Enter tuşuna basın..."
 
-#: app/src/wropasi/app.py:811
+#: app/src/wropasi/app.py:827
 msgid "Got it"
 msgstr "Anladım"
 
-#: app/src/wropasi/handlers/__init__.py:184
+#: app/src/wropasi/handlers/__init__.py:190
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is an RPM source package meant for building packages from "
@@ -272,7 +267,7 @@ msgstr ""
 "<b>{ext}</b>, doğrudan masaüstüne kurulum için değil, kaynak koddan paket "
 "derlemek için kullanılan bir RPM kaynak paketidir."
 
-#: app/src/wropasi/handlers/__init__.py:190
+#: app/src/wropasi/handlers/__init__.py:196
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system "
@@ -281,19 +276,29 @@ msgstr ""
 "<b>{ext}</b>, normal kullanıcı sistemleri için değil, Debian kurulum aracı "
 "için hazırlanmış bir mikro pakettir (udeb)."
 
-#: app/src/wropasi/handlers/__init__.py:200
+#: app/src/wropasi/handlers/__init__.py:202
+#, python-brace-format
+msgid ""
+"<b>{ext}</b> is a Flatpak repository configuration file, not an application "
+"package. Add it with <b>flatpak remote-add</b> or your software center."
+msgstr ""
+"<b>{ext}</b> bir uygulama paketi değil, Flatpak depo yapılandırma "
+"dosyasıdır. <b>flatpak remote-add</b> komutuyla veya yazılım merkezinizle "
+"ekleyebilirsiniz."
+
+#: app/src/wropasi/handlers/__init__.py:212
 msgid "Unsupported Package Variant"
 msgstr "Desteklenmeyen Paket Türü"
 
-#: app/src/wropasi/handlers/__init__.py:217
+#: app/src/wropasi/handlers/__init__.py:229
 msgid "(no extension)"
 msgstr "(uzantısız)"
 
-#: app/src/wropasi/handlers/__init__.py:222
+#: app/src/wropasi/handlers/__init__.py:234
 msgid "What on earth is this?"
 msgstr "Bu ne be?"
 
-#: app/src/wropasi/handlers/__init__.py:224
+#: app/src/wropasi/handlers/__init__.py:236
 #, python-brace-format
 msgid ""
 "We don't recognize the <b>{ext}</b> format. If this is our blunder, our "
@@ -303,24 +308,44 @@ msgstr ""
 "<b>{ext}</b> formatını tanıyamadık. Bu bizim eşekliğimizse affola; ancak bu "
 "paketleme sistemi ya aşırı niş ya da düpedüz uydurma."
 
-#: app/src/wropasi/handlers/base.py:178 app/src/wropasi/handlers/flatpak.py:53
-#: app/src/wropasi/handlers/flatpak.py:210
+#: app/src/wropasi/handlers/base.py:96
+msgid "Search on Flathub"
+msgstr "Flathub'da Ara"
+
+#: app/src/wropasi/handlers/base.py:97
+msgid "Check the universal sandbox emporium for this app"
+msgstr "Evrensel yazılım pazarında paketinizi arayın"
+
+#: app/src/wropasi/handlers/base.py:107
+msgid "Search on Snap Store"
+msgstr "Snap Store'da Ara"
+
+#: app/src/wropasi/handlers/base.py:108
+msgid "Search Canonical's walled-ish garden for this app"
+msgstr "Canonical'ın standart yazılım mağazasında paketinizi arayın"
+
+#: app/src/wropasi/handlers/base.py:123
+msgid "Search the Web Manually"
+msgstr "Web'de Manuel Ara"
+
+#: app/src/wropasi/handlers/base.py:124
+msgid "Hunt for a compatible installer across the wild internet"
+msgstr "Genel ağ üzerinden sisteminize uygun yükleyiciyi manuel arayın"
+
+#: app/src/wropasi/handlers/base.py:253 app/src/wropasi/handlers/flatpak.py:39
 msgid "Open with Software Center"
 msgstr "Yazılım Mağazası ile Aç"
 
-#: app/src/wropasi/handlers/base.py:179 app/src/wropasi/handlers/flatpak.py:54
-#: app/src/wropasi/handlers/flatpak.py:211
+#: app/src/wropasi/handlers/base.py:254 app/src/wropasi/handlers/flatpak.py:40
 msgid "Hand the file over to your GUI software center or PackageKit"
 msgstr ""
 "Dosyayı sistemdeki yazılım mağazasına veya PackageKit arayüzüne devredin"
 
-#: app/src/wropasi/handlers/base.py:183 app/src/wropasi/handlers/flatpak.py:58
-#: app/src/wropasi/handlers/flatpak.py:215
+#: app/src/wropasi/handlers/base.py:258 app/src/wropasi/handlers/flatpak.py:44
 msgid "Software Center Vanished"
 msgstr "Yazılım Mağazası / PackageKit Açılamadı"
 
-#: app/src/wropasi/handlers/base.py:185 app/src/wropasi/handlers/flatpak.py:60
-#: app/src/wropasi/handlers/flatpak.py:217
+#: app/src/wropasi/handlers/base.py:260 app/src/wropasi/handlers/flatpak.py:46
 msgid ""
 "Neither PackageKit session bus nor any graphical software store wanted to "
 "talk to us.\n"
@@ -330,25 +355,24 @@ msgstr ""
 "olmak istedi.\n"
 "Dosyayı terminalden doğrudan şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/handlers/base.py:191
+#: app/src/wropasi/handlers/base.py:266
 msgid "Install via Terminal"
 msgstr "Terminal ile Kur"
 
-#: app/src/wropasi/handlers/base.py:196 app/src/wropasi/handlers/flatpak.py:71
-#: app/src/wropasi/handlers/flatpak.py:228 app/src/wropasi/handlers/snap.py:50
+#: app/src/wropasi/handlers/base.py:271 app/src/wropasi/handlers/flatpak.py:57
+#: app/src/wropasi/handlers/snap.py:52
 msgid "Terminal Installation"
 msgstr "Terminal ile Kurulum"
 
-#: app/src/wropasi/handlers/base.py:197 app/src/wropasi/handlers/flatpak.py:72
-#: app/src/wropasi/handlers/flatpak.py:229
+#: app/src/wropasi/handlers/base.py:272 app/src/wropasi/handlers/flatpak.py:58
 msgid "Run this command in your terminal to install the package:"
 msgstr "Terminalde şu komutu çalıştırarak paketi doğrudan kurabilirsiniz:"
 
-#: app/src/wropasi/handlers/base.py:205
+#: app/src/wropasi/handlers/base.py:280
 msgid "Miracle! This package actually works on your system."
-msgstr ""
+msgstr "Mucize! Bu paket gerçekten sisteminizde çalışıyor."
 
-#: app/src/wropasi/handlers/base.py:207
+#: app/src/wropasi/handlers/base.py:282
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is completely compatible with your system. Go ahead and "
@@ -357,54 +381,21 @@ msgstr ""
 "<b>{name}</b> paketi sisteminizle tamamen uyumludur. Fikrinizi değiştirmeden "
 "önce kurun gitsin."
 
-#: app/src/wropasi/handlers/base.py:230 app/src/wropasi/handlers/snap.py:103
-#: app/src/wropasi/handlers/pacman.py:257
-msgid "Search on Flathub"
-msgstr "Flathub'da Ara"
-
-#: app/src/wropasi/handlers/base.py:231 app/src/wropasi/handlers/snap.py:104
-#: app/src/wropasi/handlers/pacman.py:258
-msgid "Check the universal sandbox emporium for this app"
-msgstr "Evrensel yazılım pazarında paketinizi arayın"
-
-#: app/src/wropasi/handlers/base.py:241 app/src/wropasi/handlers/flatpak.py:119
-#: app/src/wropasi/handlers/flatpak.py:276
-#: app/src/wropasi/handlers/pacman.py:268
-msgid "Search on Snap Store"
-msgstr "Snap Store'da Ara"
-
-#: app/src/wropasi/handlers/base.py:242 app/src/wropasi/handlers/flatpak.py:120
-#: app/src/wropasi/handlers/flatpak.py:277
-#: app/src/wropasi/handlers/pacman.py:269
-msgid "Search Canonical's walled-ish garden for this app"
-msgstr "Canonical'ın standart yazılım mağazasında paketinizi arayın"
-
-#: app/src/wropasi/handlers/base.py:260
+#: app/src/wropasi/handlers/base.py:318
 msgid "Convert with alien (Desperate times only)"
 msgstr "alien ile Dönüştür (Sadece son çare)"
 
-#: app/src/wropasi/handlers/base.py:262
+#: app/src/wropasi/handlers/base.py:320
 #, python-brace-format
 msgid "Mutate the package to {target} format (May work, may summon demons)"
 msgstr ""
+"Paketi {target} formatına dönüştür (Çalışabilir de, ortalığı da karıştırabilir)"
 
-#: app/src/wropasi/handlers/base.py:279 app/src/wropasi/handlers/flatpak.py:130
-#: app/src/wropasi/handlers/flatpak.py:287 app/src/wropasi/handlers/snap.py:114
-#: app/src/wropasi/handlers/pacman.py:278
-msgid "Search the Web Manually"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:280 app/src/wropasi/handlers/flatpak.py:131
-#: app/src/wropasi/handlers/flatpak.py:288 app/src/wropasi/handlers/snap.py:115
-#: app/src/wropasi/handlers/pacman.py:279
-msgid "Hunt for a compatible installer across the wild internet"
-msgstr "Genel ağ üzerinden sisteminize uygun yükleyiciyi manuel arayın"
-
-#: app/src/wropasi/handlers/base.py:307
+#: app/src/wropasi/handlers/base.py:346
 msgid "Wrong Architecture!"
-msgstr ""
+msgstr "Yanlış Mimari!"
 
-#: app/src/wropasi/handlers/base.py:309
+#: app/src/wropasi/handlers/base.py:348
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses "
@@ -417,12 +408,12 @@ msgstr ""
 "Paket formatı sisteminizle uyumlu olsa bile bu işlemci mimarisinde doğrudan "
 "çalıştırılamaz."
 
-#: app/src/wropasi/handlers/base.py:332 app/src/wropasi/handlers/pisi.py:127
-#: app/src/wropasi/handlers/xbps.py:113
+#: app/src/wropasi/handlers/base.py:372 app/src/wropasi/handlers/pisi.py:131
+#: app/src/wropasi/handlers/xbps.py:122
 msgid "unknown"
 msgstr "bilinmiyor"
 
-#: app/src/wropasi/handlers/base.py:341
+#: app/src/wropasi/handlers/base.py:381
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks "
@@ -433,8 +424,8 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla sokmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/base.py:350 app/src/wropasi/handlers/pisi.py:148
-#: app/src/wropasi/handlers/xbps.py:126
+#: app/src/wropasi/handlers/base.py:390 app/src/wropasi/handlers/pisi.py:152
+#: app/src/wropasi/handlers/xbps.py:135
 #, python-brace-format
 msgid ""
 "Also, this package is built for <b>{pkg_arch}</b>, whereas your device uses "
@@ -443,35 +434,35 @@ msgstr ""
 "Ayrıca bu paket <b>{pkg_arch}</b> mimarisi için derlenmiştir; cihazınız ise "
 "<b>{sys_arch}</b> kullanmaktadır."
 
-#: app/src/wropasi/handlers/base.py:360 app/src/wropasi/handlers/pacman.py:293
+#: app/src/wropasi/handlers/base.py:400 app/src/wropasi/handlers/pacman.py:268
 msgid "Wrong Package, Silly!"
 msgstr "Yanlış Paket, Şapşal!"
 
-#: app/src/wropasi/handlers/appimage.py:39
+#: app/src/wropasi/handlers/appimage.py:42
 msgid "Integrate this AppImage into your desktop like a native app"
 msgstr "Bu AppImage'i sistem uygulaması gibi masaüstünüze entegre edin"
 
-#: app/src/wropasi/handlers/appimage.py:41
+#: app/src/wropasi/handlers/appimage.py:44
 msgid "Manage and integrate AppImages into your app menu"
 msgstr "AppImage paketlerini yönetin ve uygulama menünüze entegre edin"
 
-#: app/src/wropasi/handlers/appimage.py:46
+#: app/src/wropasi/handlers/appimage.py:49
 msgid "Run AppImage Directly"
 msgstr "AppImage'i Doğrudan Çalıştır"
 
-#: app/src/wropasi/handlers/appimage.py:47
+#: app/src/wropasi/handlers/appimage.py:50
 msgid "Grant executable permission if needed and launch it"
 msgstr "Gerekirse çalıştırma izni verin ve doğrudan başlatın"
 
-#: app/src/wropasi/handlers/appimage.py:53
+#: app/src/wropasi/handlers/appimage.py:56
 msgid "Install with Gear Lever"
 msgstr "Gear Lever ile Kur"
 
-#: app/src/wropasi/handlers/appimage.py:65
+#: app/src/wropasi/handlers/appimage.py:68
 msgid "Surprise! This actually runs everywhere."
 msgstr "Belki şaşıracaksın ama, bu her yerde çalışır!"
 
-#: app/src/wropasi/handlers/appimage.py:67
+#: app/src/wropasi/handlers/appimage.py:70
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an AppImage. Believe it or not, these portable bundles work "
@@ -484,16 +475,23 @@ msgstr ""
 "çalıştırabilir ya da <b>Gear Lever</b> kullanarak normal bir sistem "
 "uygulaması gibi masaüstünüze entegre edebilirsiniz."
 
-#: app/src/wropasi/handlers/flatpak.py:66
-#: app/src/wropasi/handlers/flatpak.py:223
+#: app/src/wropasi/handlers/flatpak.py:52
 msgid "Install via Terminal (flatpak install)"
 msgstr "Terminal ile Kur (flatpak install)"
 
-#: app/src/wropasi/handlers/flatpak.py:80
+#: app/src/wropasi/handlers/flatpak.py:84
+msgid "Install the Flatpak runtime through your software center"
+msgstr "Yazılım merkeziniz aracılığıyla Flatpak çalışma zamanını kurun"
+
+#: app/src/wropasi/handlers/flatpak.py:111
+msgid "Flatpak is Missing"
+msgstr "Flatpak Kurulu Değil"
+
+#: app/src/wropasi/handlers/flatpak.py:130
 msgid "Flatpak Bundle Ready to Deploy"
 msgstr "Flatpak Paketi Kurulabilir"
 
-#: app/src/wropasi/handlers/flatpak.py:82
+#: app/src/wropasi/handlers/flatpak.py:132
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an offline Flatpak bundle (.flatpak).\n"
@@ -502,17 +500,7 @@ msgstr ""
 "<b>{name}</b> çevrimdışı bir Flatpak uygulama paketidir (.flatpak).\n"
 "Sisteminizde Flatpak hazır, doğrudan kurabilirsiniz."
 
-#: app/src/wropasi/handlers/flatpak.py:103
-#: app/src/wropasi/handlers/flatpak.py:260
-msgid "Install the Flatpak runtime through your software center"
-msgstr "Yazılım merkeziniz aracılığıyla Flatpak çalışma zamanını kurun"
-
-#: app/src/wropasi/handlers/flatpak.py:145
-#: app/src/wropasi/handlers/flatpak.py:302
-msgid "Flatpak is Missing"
-msgstr "Flatpak Kurulu Değil"
-
-#: app/src/wropasi/handlers/flatpak.py:147
+#: app/src/wropasi/handlers/flatpak.py:140
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak bundle (.flatpak).\n"
@@ -521,11 +509,11 @@ msgstr ""
 "<b>{name}</b> bir Flatpak paketidir (.flatpak).\n"
 "Linux'un gözdesi evrensel paket yöneticisi Flatpak sisteminizde kurulu değil."
 
-#: app/src/wropasi/handlers/flatpak.py:237
+#: app/src/wropasi/handlers/flatpak.py:182
 msgid "Flatpak Reference Ready to Install"
 msgstr "Flatpak Referansı Kuruluma Hazır"
 
-#: app/src/wropasi/handlers/flatpak.py:239
+#: app/src/wropasi/handlers/flatpak.py:184
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
@@ -536,7 +524,7 @@ msgstr ""
 "Sisteminizde Flatpak kurulu — bu dosya çevrimiçi bir kaynağa işaret ediyor "
 "ve doğrudan kurulabilir."
 
-#: app/src/wropasi/handlers/flatpak.py:304
+#: app/src/wropasi/handlers/flatpak.py:193
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
@@ -545,11 +533,11 @@ msgstr ""
 "<b>{name}</b> bir Flatpak referans dosyasıdır (.flatpakref).\n"
 "Linux'un gözdesi evrensel paket yöneticisi Flatpak sisteminizde kurulu değil."
 
-#: app/src/wropasi/handlers/snap.py:45
+#: app/src/wropasi/handlers/snap.py:47
 msgid "Install via Terminal (snap install)"
 msgstr "Terminal ile Kur (snap install)"
 
-#: app/src/wropasi/handlers/snap.py:52
+#: app/src/wropasi/handlers/snap.py:54
 msgid ""
 "Snap local packages require the --dangerous flag since they are not\n"
 "verified by the Snap Store. Run this command in your terminal:"
@@ -557,11 +545,11 @@ msgstr ""
 "Yerel Snap paketleri Snap Store tarafından doğrulanmadığı için --dangerous\n"
 "bayrağını gerektirir. Bu komutu terminalinizde çalıştırın:"
 
-#: app/src/wropasi/handlers/snap.py:62
+#: app/src/wropasi/handlers/snap.py:64
 msgid "Snap Package Ready"
 msgstr "Snap Paketi Kurulabilir"
 
-#: app/src/wropasi/handlers/snap.py:64
+#: app/src/wropasi/handlers/snap.py:66
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Snap package (.snap).\n"
@@ -595,11 +583,11 @@ msgstr ""
 "Grafiksel yazılım mağazası veya PackageKit servisi bulunamadı.\n"
 "Snap paket yöneticisini terminal üzerinden şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/handlers/snap.py:129
+#: app/src/wropasi/handlers/snap.py:114
 msgid "Snap is Not Installed"
 msgstr "Snap Kurulu Değil"
 
-#: app/src/wropasi/handlers/snap.py:131
+#: app/src/wropasi/handlers/snap.py:116
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Snap package (.snap).\n"
@@ -612,11 +600,11 @@ msgstr ""
 "Snap, Canonical'ın birçok Linux dağıtımında çalışan evrensel paket "
 "formatıdır."
 
-#: app/src/wropasi/handlers/pacman.py:219
+#: app/src/wropasi/handlers/pacman.py:229
 msgid "PKGBUILD Detected — Arch Territory"
 msgstr "PKGBUILD Tespit Edildi — Arch Bölgesi"
 
-#: app/src/wropasi/handlers/pacman.py:221
+#: app/src/wropasi/handlers/pacman.py:231
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe.\n"
@@ -627,19 +615,19 @@ msgstr ""
 "Sisteminizde makepkg mevcut, bu paketi doğrudan burada derleyip "
 "kurabilirsiniz."
 
-#: app/src/wropasi/handlers/pacman.py:228
+#: app/src/wropasi/handlers/pacman.py:238
 msgid "Build & Install via Terminal (makepkg -si)"
 msgstr "Terminal ile Derle ve Kur (makepkg -si)"
 
-#: app/src/wropasi/handlers/pacman.py:233
+#: app/src/wropasi/handlers/pacman.py:243
 msgid "Build & Install"
 msgstr "Derle ve Kur"
 
-#: app/src/wropasi/handlers/pacman.py:235
+#: app/src/wropasi/handlers/pacman.py:245
 msgid "Run this command in your terminal to build and install the package:"
 msgstr "Paketi derleyip kurmak için bu komutu terminalinizde çalıştırın:"
 
-#: app/src/wropasi/handlers/pacman.py:295
+#: app/src/wropasi/handlers/pacman.py:270
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe, but your system does "
@@ -650,7 +638,7 @@ msgstr ""
 "Pacman veya makepkg kullanmıyor.\n"
 "Bu tarif yalnızca Arch tabanlı bir sistemde derlenebilir."
 
-#: app/src/wropasi/handlers/pisi.py:132
+#: app/src/wropasi/handlers/pisi.py:136
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Solus</b> package (.pisi), but your system speaks "
@@ -661,7 +649,7 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/pisi.py:137
+#: app/src/wropasi/handlers/pisi.py:141
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Pisi Linux</b> package (.pisi), but your system speaks "
@@ -672,11 +660,11 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/pisi.py:158
+#: app/src/wropasi/handlers/pisi.py:162
 msgid "You don't go \"pspsps\" at a black cat."
 msgstr "Kara kediye \"pisi pisi\" yapılmaz."
 
-#: app/src/wropasi/handlers/xbps.py:117
+#: app/src/wropasi/handlers/xbps.py:126
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Void Linux</b> package (.xbps), but your system speaks "
@@ -687,6 +675,6 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/xbps.py:136
+#: app/src/wropasi/handlers/xbps.py:145
 msgid "You're swimming in dark waters!"
 msgstr "Kara sularda yüzüyorsun!"

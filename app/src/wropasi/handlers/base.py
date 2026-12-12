@@ -59,6 +59,79 @@ class FormatResult:
     actions: list[Action] = field(default_factory=list)
     close_label: str = ""
     close_suggested: bool = False
+    pkg_arch: str | None = None
+
+
+def clean_package_name(filepath: str, *, split_underscore: bool = False) -> str:
+    """Extract a clean package/app name from a package filename."""
+    base = os.path.basename(filepath)
+    name, _ = os.path.splitext(base)
+    cleaned = re.sub(
+        r"[-._](x86_64|amd64|aarch64|arm64|armv7hl|armv7h|armhf|i[3-6]86|noarch|all|any|ppc64le|ppc64el|s390x|riscv64|x64)$",
+        "",
+        name,
+        flags=re.I,
+    )
+    if split_underscore and "_" in cleaned:
+        return cleaned.split("_", 1)[0] or base
+    parts = re.split(r"-(?=\d)", cleaned)
+    return parts[0] or base
+
+
+def build_store_search_actions(
+    name: str,
+    native_pm: str | None,
+    system_info: dict,
+    *,
+    include_flatpak: bool = True,
+    include_snap: bool = True,
+    search_arch: str | None = None,
+) -> list[Action]:
+    """Build standard Flathub, Snap Store, and manual web search fallback actions."""
+    actions: list[Action] = []
+
+    if include_flatpak and system_info.get("has_flatpak"):
+        actions.append(
+            Action(
+                title=_("Search on Flathub"),
+                subtitle=_("Check the universal sandbox emporium for this app"),
+                icon_name="edit-find-symbolic",
+                action_type="url",
+                payload=f"https://flathub.org/apps/search?q={urllib.parse.quote(name)}",
+            )
+        )
+
+    if include_snap and system_info.get("has_snap"):
+        actions.append(
+            Action(
+                title=_("Search on Snap Store"),
+                subtitle=_("Search Canonical's walled-ish garden for this app"),
+                icon_name="edit-find-symbolic",
+                action_type="url",
+                payload=f"https://snapcraft.io/search?q={urllib.parse.quote(name)}",
+            )
+        )
+
+    query_parts = [name]
+    if search_arch:
+        query_parts.append(search_arch)
+    query_parts.append(native_pm or "linux")
+    query_parts.append("download")
+
+    actions.append(
+        Action(
+            title=_("Search the Web Manually"),
+            subtitle=_("Hunt for a compatible installer across the wild internet"),
+            icon_name="web-browser-symbolic",
+            action_type="url",
+            payload=(
+                "https://duckduckgo.com/?q="
+                + urllib.parse.quote(" ".join(query_parts))
+            ),
+        )
+    )
+
+    return actions
 
 
 # Abstract base class that all format handlers must implement
@@ -95,6 +168,7 @@ _ARCH_TOKEN_RE = re.compile(
 # Base handler for packages tied to a native package manager (deb, rpm, etc.)
 class NativeFormatHandler(BaseFormatHandler):
     compatible_pms: tuple[str, ...] = ()
+    split_underscore_name: bool = False
 
     def is_compatible(self, native_pm: str | None) -> bool:
         if not native_pm:
@@ -104,18 +178,9 @@ class NativeFormatHandler(BaseFormatHandler):
         return native_pm == self.required_pm
 
     def extract_name(self, filepath: str) -> str:
-        base = os.path.basename(filepath)
-        name, _ = os.path.splitext(base)
-        cleaned = re.sub(
-            r"[-.](x86_64|aarch64|armv7hl|armhf|i686|noarch|ppc64le|s390x|x64)$",
-            "",
-            name,
-            flags=re.I,
+        return clean_package_name(
+            filepath, split_underscore=self.split_underscore_name
         )
-        if "_" in cleaned:
-            return cleaned.split("_")[0]
-        parts = re.split(r"-(?=\d)", cleaned)
-        return parts[0]
 
     def extract_arch(self, filepath: str) -> str | None:
         """Extract target CPU architecture from the package filename."""
@@ -123,9 +188,14 @@ class NativeFormatHandler(BaseFormatHandler):
         match = _ARCH_TOKEN_RE.search(base)
         return match.group(1) if match else None
 
+    def _extract_meta(self, filepath: str) -> tuple[str | None, str | None]:
+        """Optional hook for subclasses to read (name, arch) in a single pass."""
+        return None, None
+
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
-        name = self.extract_name(filepath)
-        pkg_arch = self.extract_arch(filepath)
+        meta_name, meta_arch = self._extract_meta(filepath)
+        name = meta_name or self.extract_name(filepath)
+        pkg_arch = meta_arch or self.extract_arch(filepath)
         sys_arch = system_info.get("arch") or platform.machine()
         arch_ok = is_arch_compatible(pkg_arch, sys_arch)
         native_pm = system_info.get("native_pm")
@@ -135,7 +205,9 @@ class NativeFormatHandler(BaseFormatHandler):
                 return self._build_arch_mismatch(
                     name, pkg_arch, sys_arch, native_pm, system_info
                 )
-            return self._build_compatible(name, filepath, native_pm, system_info)
+            return self._build_compatible(
+                name, filepath, native_pm, system_info, pkg_arch=pkg_arch
+            )
 
         return self._build_incompatible(
             name,
@@ -153,8 +225,11 @@ class NativeFormatHandler(BaseFormatHandler):
         filepath: str,
         native_pm: str | None,
         system_info: dict,
+        *,
+        pkg_arch: str | None = None,
     ) -> FormatResult:
-        q_path = shlex.quote(filepath)
+        abs_path = os.path.abspath(filepath)
+        q_path = shlex.quote(abs_path)
         if native_pm in ("dpkg", "apt"):
             fallback_cmd = f"sudo apt install {q_path}"
         elif native_pm == "dnf":
@@ -168,7 +243,7 @@ class NativeFormatHandler(BaseFormatHandler):
         elif native_pm in ("pisi", "eopkg"):
             fallback_cmd = f"sudo {native_pm} it {q_path}"
         elif native_pm == "xbps":
-            repo_dir = shlex.quote(os.path.dirname(os.path.abspath(filepath)))
+            repo_dir = shlex.quote(os.path.dirname(abs_path))
             fallback_cmd = f"sudo xbps-install -R {repo_dir} {shlex.quote(name)}"
         else:
             fallback_cmd = f"pkcon install-local {q_path}"
@@ -179,7 +254,7 @@ class NativeFormatHandler(BaseFormatHandler):
                 subtitle=_("Hand the file over to your GUI software center or PackageKit"),
                 icon_name="system-software-install-symbolic",
                 action_type="packagekit_file",
-                payload=filepath,
+                payload=abs_path,
                 dialog_heading=_("Software Center Vanished"),
                 dialog_body=_(
                     "Neither PackageKit session bus nor any graphical software store wanted to talk to us.\n"
@@ -211,6 +286,7 @@ class NativeFormatHandler(BaseFormatHandler):
             actions=actions,
             close_label=_("OK"),
             close_suggested=False,
+            pkg_arch=pkg_arch,
         )
 
     def _build_alternative_actions(
@@ -222,29 +298,9 @@ class NativeFormatHandler(BaseFormatHandler):
         alien_filepath: str | None = None,
         search_arch: str | None = None,
     ) -> list[Action]:
-        actions: list[Action] = []
-
-        if system_info.get("has_flatpak"):
-            actions.append(
-                Action(
-                    title=_("Search on Flathub"),
-                    subtitle=_("Check the universal sandbox emporium for this app"),
-                    icon_name="edit-find-symbolic",
-                    action_type="url",
-                    payload=f"https://flathub.org/apps/search?q={urllib.parse.quote(name)}",
-                )
-            )
-
-        if system_info.get("has_snap"):
-            actions.append(
-                Action(
-                    title=_("Search on Snap Store"),
-                    subtitle=_("Search Canonical's walled-ish garden for this app"),
-                    icon_name="edit-find-symbolic",
-                    action_type="url",
-                    payload=f"https://snapcraft.io/search?q={urllib.parse.quote(name)}",
-                )
-            )
+        actions = build_store_search_actions(
+            name, native_pm, system_info, search_arch=search_arch
+        )
 
         if alien_filepath is not None:
             ext = os.path.splitext(alien_filepath)[1].lower()
@@ -255,7 +311,9 @@ class NativeFormatHandler(BaseFormatHandler):
             )
             if can_alien:
                 target_str = "DEB" if native_pm in ("dpkg", "apt") else "RPM"
-                actions.append(
+                # Insert alien action right before the final manual web search
+                actions.insert(
+                    max(0, len(actions) - 1),
                     Action(
                         title=_("Convert with alien (Desperate times only)"),
                         subtitle=_(
@@ -265,27 +323,8 @@ class NativeFormatHandler(BaseFormatHandler):
                         action_type="alien",
                         payload=alien_filepath,
                         danger=True,
-                    )
+                    ),
                 )
-
-        query_parts = [name]
-        if search_arch:
-            query_parts.append(search_arch)
-        query_parts.append(native_pm or "linux")
-        query_parts.append("download")
-
-        actions.append(
-            Action(
-                title=_("Search the Web Manually"),
-                subtitle=_("Hunt for a compatible installer across the wild internet"),
-                icon_name="web-browser-symbolic",
-                action_type="url",
-                payload=(
-                    "https://duckduckgo.com/?q="
-                    + urllib.parse.quote(" ".join(query_parts))
-                ),
-            )
-        )
 
         return actions
 
@@ -316,6 +355,7 @@ class NativeFormatHandler(BaseFormatHandler):
             ),
             actions=actions,
             close_label=_("OK"),
+            pkg_arch=pkg_arch,
         )
 
     def _build_incompatible(
@@ -362,4 +402,5 @@ class NativeFormatHandler(BaseFormatHandler):
             ),
             actions=actions,
             close_label=_("OK"),
+            pkg_arch=pkg_arch,
         )

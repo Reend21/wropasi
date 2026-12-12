@@ -13,6 +13,7 @@ from .base import (
     Action,
     FormatResult,
     StatusInfo,
+    build_store_search_actions,
     escape_markup,
 )
 from ..system import get_native_install_cmd
@@ -38,7 +39,8 @@ class SnapHandler(BaseFormatHandler):
         return self._no_snap(name, filepath, system_info)
 
     def _has_snap(self, name: str, filepath: str) -> FormatResult:
-        fallback_cmd = f"sudo snap install --dangerous {shlex.quote(filepath)}"
+        abs_path = os.path.abspath(filepath)
+        fallback_cmd = f"sudo snap install --dangerous {shlex.quote(abs_path)}"
 
         actions = [
             Action(
@@ -78,10 +80,8 @@ class SnapHandler(BaseFormatHandler):
         filepath: str,
         system_info: dict,
     ) -> FormatResult:
-        actions: list[Action] = []
-
-        snap_install_cmd = get_native_install_cmd("snapd")
-        actions.append(
+        snap_install_cmd = get_native_install_cmd("snapd", system_info=system_info)
+        actions: list[Action] = [
             Action(
                 title=_("Install Snap"),
                 subtitle=_("Add Snap package manager support to your system via Software Center"),
@@ -95,30 +95,15 @@ class SnapHandler(BaseFormatHandler):
                 ),
                 fallback_command=snap_install_cmd,
             )
-        )
+        ]
 
-        if system_info.get("has_flatpak"):
-            actions.append(
-                Action(
-                    title=_("Search on Flathub"),
-                    subtitle=_("Check the universal sandbox emporium for this app"),
-                    icon_name="edit-find-symbolic",
-                    action_type="url",
-                    payload=f"https://flathub.org/apps/search?q={urllib.parse.quote(name)}",
-                )
-            )
-
-        native_pm = system_info.get("native_pm")
-        actions.append(
-            Action(
-                title=_("Search the Web Manually"),
-                subtitle=_("Hunt for a compatible installer across the wild internet"),
-                icon_name="web-browser-symbolic",
-                action_type="url",
-                payload=(
-                    "https://duckduckgo.com/?q="
-                    + urllib.parse.quote(f"{name} {native_pm or 'linux'} download")
-                ),
+        actions.extend(
+            build_store_search_actions(
+                name,
+                system_info.get("native_pm"),
+                system_info,
+                include_flatpak=True,
+                include_snap=False,
             )
         )
 

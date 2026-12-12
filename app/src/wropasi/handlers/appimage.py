@@ -26,7 +26,10 @@ class AppImageHandler(BaseFormatHandler):
         base = os.path.basename(filepath)
         cleaned = re.sub(r"\.appimage$", "", base, flags=re.I)
         cleaned = re.sub(
-            r"-(x86_64|aarch64|armhf|i686|x64)$", "", cleaned, flags=re.I
+            r"[-._](x86_64|x86-64|amd64|aarch64|arm64|armhf|i[3-6]86|x64)$",
+            "",
+            cleaned,
+            flags=re.I,
         )
         parts = re.split(r"-(?=\d)", cleaned)
         return parts[0]

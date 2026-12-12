@@ -8,10 +8,15 @@
     <glob pattern="*.flatpak"/>
   </mime-type>
 
-  <mime-type type="application/vnd.flatpakref">
-    <comment>Flatpak Reference</comment>
-    <comment xml:lang="tr">Flatpak Referans Dosyası</comment>
+  <mime-type type="application/vnd.flatpak.ref">
+    <comment>Flatpak Repository Reference</comment>
+    <comment xml:lang="tr">Flatpak Depo Referansı</comment>
     <acronym>Flatpak</acronym>
+    <sub-class-of type="text/plain"/>
+    <alias type="application/vnd.flatpakref"/>
+    <magic>
+      <match type="string" value="[Flatpak Ref]" offset="0:256"/>
+    </magic>
     <glob pattern="*.flatpakref"/>
   </mime-type>
 
@@ -22,6 +27,7 @@
     <comment>AppImage Application Bundle</comment>
     <comment xml:lang="tr">AppImage Uygulama Paketi</comment>
     <acronym>AppImage</acronym>
+    <sub-class-of type="application/x-executable"/>
     <glob pattern="*.AppImage"/>
     <glob pattern="*.appimage"/>
     <magic priority="60">

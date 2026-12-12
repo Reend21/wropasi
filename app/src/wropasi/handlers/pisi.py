@@ -54,11 +54,12 @@ class PisiHandler(NativeFormatHandler):
             try:
                 with zipfile.ZipFile(filepath, "r") as zf:
                     meta_member = next(
-                        (m for m in zf.namelist() if m.lower() == "metadata.xml"),
+                        (m for m in zf.namelist() if m.lstrip("./").lower() == "metadata.xml"),
                         None,
                     )
                     if meta_member:
-                        raw_xml = zf.read(meta_member)
+                        with zf.open(meta_member, "r") as mf:
+                            raw_xml = mf.read(2 * 1024 * 1024)
                         root = ET.fromstring(raw_xml)
                         pkg_el = root.find("Package")
                         src_el = root.find("Source")
@@ -82,11 +83,8 @@ class PisiHandler(NativeFormatHandler):
         origin = self._detect_origin_from_strings(distro, email, filepath)
         return pkg_name, pkg_arch, origin
 
-    def extract_name(self, filepath: str) -> str:
-        pkg_name, _arch, _origin = self._read_pisi_meta(filepath)
-        if pkg_name:
-            return pkg_name
-
+    @staticmethod
+    def _extract_name_from_filename(filepath: str) -> str:
         base = os.path.basename(filepath)
         name = re.sub(r"\.(pisi|eopkg)$", "", base, flags=re.I)
         name = re.sub(
@@ -98,6 +96,10 @@ class PisiHandler(NativeFormatHandler):
         parts = re.split(r"-(?=\d)", name)
         return parts[0] or base
 
+    def extract_name(self, filepath: str) -> str:
+        pkg_name, _arch, _origin = self._read_pisi_meta(filepath)
+        return pkg_name or self._extract_name_from_filename(filepath)
+
     def extract_arch(self, filepath: str) -> str | None:
         _name, pkg_arch, _origin = self._read_pisi_meta(filepath)
         if pkg_arch:
@@ -106,7 +108,7 @@ class PisiHandler(NativeFormatHandler):
 
     def analyze(self, filepath: str, system_info: dict) -> FormatResult:
         meta_name, meta_arch, origin = self._read_pisi_meta(filepath)
-        name = meta_name or self.extract_name(filepath)
+        name = meta_name or self._extract_name_from_filename(filepath)
         pkg_arch = meta_arch or super().extract_arch(filepath)
         sys_arch = system_info.get("arch") or platform.machine()
         arch_ok = is_arch_compatible(pkg_arch, sys_arch)
@@ -122,7 +124,9 @@ class PisiHandler(NativeFormatHandler):
                 return self._build_arch_mismatch(
                     name, pkg_arch, sys_arch, native_pm, system_info
                 )
-            return self._build_compatible(name, filepath, native_pm, system_info)
+            return self._build_compatible(
+                name, filepath, native_pm, system_info, pkg_arch=pkg_arch
+            )
 
         native_str = PM_DISPLAY.get(native_pm, native_pm or _("unknown"))
         actions = self._build_alternative_actions(name, native_pm, system_info)
@@ -160,4 +164,5 @@ class PisiHandler(NativeFormatHandler):
             ),
             actions=actions,
             close_label=_("OK"),
+            pkg_arch=pkg_arch,
         )

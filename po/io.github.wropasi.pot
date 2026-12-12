@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the wropasi package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: wropasi 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:54+0300\n"
+"POT-Creation-Date: 2026-12-10 21:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,172 +17,170 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app/src/wropasi/app.py:132 app/src/wropasi/app.py:388
+#: app/src/wropasi/app.py:135 app/src/wropasi/app.py:399
 msgid "System Information"
 msgstr ""
 
-#: app/src/wropasi/app.py:133
+#: app/src/wropasi/app.py:136
 msgid "About wropasi"
 msgstr ""
 
-#: app/src/wropasi/app.py:138
+#: app/src/wropasi/app.py:141
 msgid "Main Menu"
 msgstr ""
 
-#: app/src/wropasi/app.py:209
+#: app/src/wropasi/app.py:212
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: app/src/wropasi/app.py:240 app/src/wropasi/app.py:394
-#: app/src/wropasi/app.py:395
+#: app/src/wropasi/app.py:247 app/src/wropasi/app.py:405
+#: app/src/wropasi/app.py:406
 msgid "Unknown"
 msgstr ""
 
-#: app/src/wropasi/app.py:272
+#: app/src/wropasi/app.py:283
 msgid "What can you do?"
 msgstr ""
 
-#: app/src/wropasi/app.py:277 app/src/wropasi/handlers/appimage.py:81
+#: app/src/wropasi/app.py:288 app/src/wropasi/handlers/appimage.py:84
 msgid "Close"
 msgstr ""
 
-#: app/src/wropasi/app.py:359
+#: app/src/wropasi/app.py:370
 msgid "⚠ Not recommended"
 msgstr ""
 
-#: app/src/wropasi/app.py:374 app/src/wropasi/app.py:810
+#: app/src/wropasi/app.py:385 app/src/wropasi/app.py:826
 msgid "Copy Command"
 msgstr ""
 
-#: app/src/wropasi/app.py:391
+#: app/src/wropasi/app.py:402
 msgid "Operating System"
 msgstr ""
 
-#: app/src/wropasi/app.py:398
+#: app/src/wropasi/app.py:409
 msgid "Distribution"
 msgstr ""
 
-#: app/src/wropasi/app.py:399
+#: app/src/wropasi/app.py:410
 msgid "Native Package Manager"
 msgstr ""
 
-#: app/src/wropasi/app.py:400
+#: app/src/wropasi/app.py:411
 msgid "CPU Architecture"
 msgstr ""
 
-#: app/src/wropasi/app.py:409
+#: app/src/wropasi/app.py:420
 msgid "Detected Package Managers"
 msgstr ""
 
-#: app/src/wropasi/app.py:417
+#: app/src/wropasi/app.py:428
 msgid "Runtimes & Tools"
 msgstr ""
 
-#: app/src/wropasi/app.py:430
+#: app/src/wropasi/app.py:441
 msgid "Installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:430
+#: app/src/wropasi/app.py:441
 msgid "Not installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:453
+#: app/src/wropasi/app.py:464
 msgid "Wrong Package Silly! Helps you handle unfamiliar Linux package formats."
 msgstr ""
 
-#: app/src/wropasi/app.py:464 app/src/wropasi/app.py:797
+#: app/src/wropasi/app.py:475 app/src/wropasi/app.py:813
 msgid "No Terminal Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:465 app/src/wropasi/app.py:798
+#: app/src/wropasi/app.py:476 app/src/wropasi/app.py:814
 msgid "Could not find a terminal emulator. Run this command manually:"
 msgstr ""
 
-#: app/src/wropasi/app.py:528
+#: app/src/wropasi/app.py:539
 msgid "Package Manager Not Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:529
+#: app/src/wropasi/app.py:540
 msgid "You can install the package manually via terminal:"
 msgstr ""
 
-#: app/src/wropasi/app.py:561
+#: app/src/wropasi/app.py:572
 msgid "Installation"
 msgstr ""
 
-#: app/src/wropasi/app.py:562
+#: app/src/wropasi/app.py:573
 msgid "You can install this package via terminal:"
 msgstr ""
 
-#: app/src/wropasi/app.py:576
+#: app/src/wropasi/app.py:589
 msgid "Alien Package Converter"
 msgstr ""
 
-#: app/src/wropasi/app.py:577
+#: app/src/wropasi/app.py:590
 msgid "Run this in your terminal and pray to the package gods:"
 msgstr ""
 
-#: app/src/wropasi/app.py:583 app/src/wropasi/handlers/__init__.py:203
-#: app/src/wropasi/handlers/__init__.py:215
-#: app/src/wropasi/handlers/__init__.py:228
-#: app/src/wropasi/handlers/base.py:212 app/src/wropasi/handlers/base.py:318
-#: app/src/wropasi/handlers/base.py:364 app/src/wropasi/handlers/flatpak.py:87
-#: app/src/wropasi/handlers/flatpak.py:152
-#: app/src/wropasi/handlers/flatpak.py:245
-#: app/src/wropasi/handlers/flatpak.py:309 app/src/wropasi/handlers/snap.py:71
-#: app/src/wropasi/handlers/snap.py:137 app/src/wropasi/handlers/pacman.py:239
-#: app/src/wropasi/handlers/pacman.py:301 app/src/wropasi/handlers/pisi.py:162
-#: app/src/wropasi/handlers/xbps.py:140
+#: app/src/wropasi/app.py:596 app/src/wropasi/handlers/__init__.py:215
+#: app/src/wropasi/handlers/__init__.py:227
+#: app/src/wropasi/handlers/__init__.py:240
+#: app/src/wropasi/handlers/base.py:287 app/src/wropasi/handlers/base.py:357
+#: app/src/wropasi/handlers/base.py:404 app/src/wropasi/handlers/flatpak.py:70
+#: app/src/wropasi/handlers/flatpak.py:115 app/src/wropasi/handlers/snap.py:73
+#: app/src/wropasi/handlers/snap.py:122 app/src/wropasi/handlers/pacman.py:249
+#: app/src/wropasi/handlers/pacman.py:276 app/src/wropasi/handlers/pisi.py:166
+#: app/src/wropasi/handlers/xbps.py:149
 msgid "OK"
 msgstr ""
 
-#: app/src/wropasi/app.py:592
+#: app/src/wropasi/app.py:605
 msgid "Run AppImage?"
 msgstr ""
 
-#: app/src/wropasi/app.py:594
+#: app/src/wropasi/app.py:607
 #, python-brace-format
 msgid ""
 "wropasi will grant executable permission to <b>{name}</b> (if needed) and "
 "launch it directly."
 msgstr ""
 
-#: app/src/wropasi/app.py:604
+#: app/src/wropasi/app.py:617
 msgid "Remember my choice for this AppImage"
 msgstr ""
 
-#: app/src/wropasi/app.py:610
+#: app/src/wropasi/app.py:623
 msgid ""
 "Next time you open this file, it will launch directly without showing "
 "wropasi."
 msgstr ""
 
-#: app/src/wropasi/app.py:621 app/src/wropasi/app.py:700
+#: app/src/wropasi/app.py:634 app/src/wropasi/app.py:713
 msgid "Cancel"
 msgstr ""
 
-#: app/src/wropasi/app.py:622
+#: app/src/wropasi/app.py:635
 msgid "Run"
 msgstr ""
 
-#: app/src/wropasi/app.py:632 app/src/wropasi/app.py:662
+#: app/src/wropasi/app.py:645 app/src/wropasi/app.py:675
 msgid "File Not Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:633 app/src/wropasi/app.py:663
+#: app/src/wropasi/app.py:646 app/src/wropasi/app.py:676
 msgid "The AppImage file could not be found on disk."
 msgstr ""
 
-#: app/src/wropasi/app.py:643
+#: app/src/wropasi/app.py:656
 msgid "Launch Failed"
 msgstr ""
 
-#: app/src/wropasi/app.py:644
+#: app/src/wropasi/app.py:657
 #, python-brace-format
 msgid "Could not run the AppImage: {error}"
 msgstr ""
 
-#: app/src/wropasi/app.py:682
+#: app/src/wropasi/app.py:695
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -191,7 +189,7 @@ msgid ""
 "Flatpak from Flathub."
 msgstr ""
 
-#: app/src/wropasi/app.py:689
+#: app/src/wropasi/app.py:702
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -200,79 +198,83 @@ msgid ""
 "on your system yet."
 msgstr ""
 
-#: app/src/wropasi/app.py:696
+#: app/src/wropasi/app.py:709
 msgid "Gear Lever is Not Installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:701
+#: app/src/wropasi/app.py:714
 msgid "View on Flathub"
 msgstr ""
 
-#: app/src/wropasi/app.py:703
+#: app/src/wropasi/app.py:716
 msgid "Install via Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:707 app/src/wropasi/app.py:722
-#: app/src/wropasi/handlers/flatpak.py:102
-#: app/src/wropasi/handlers/flatpak.py:259
+#: app/src/wropasi/app.py:720 app/src/wropasi/app.py:735
+#: app/src/wropasi/handlers/flatpak.py:83
 msgid "Install Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:716
+#: app/src/wropasi/app.py:729
 msgid "Install Gear Lever via Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:717
+#: app/src/wropasi/app.py:730
 msgid "Run this command in your terminal to install Gear Lever:"
 msgstr ""
 
-#: app/src/wropasi/app.py:727 app/src/wropasi/handlers/flatpak.py:107
-#: app/src/wropasi/handlers/flatpak.py:264
+#: app/src/wropasi/app.py:740 app/src/wropasi/handlers/flatpak.py:88
 msgid "Flatpak Installation"
 msgstr ""
 
-#: app/src/wropasi/app.py:729 app/src/wropasi/handlers/flatpak.py:109
-#: app/src/wropasi/handlers/flatpak.py:266
+#: app/src/wropasi/app.py:742 app/src/wropasi/handlers/flatpak.py:90
 msgid ""
 "No graphical software store or PackageKit service was found.\n"
 "You can install Flatpak via terminal with this command:"
 msgstr ""
 
-#: app/src/wropasi/app.py:744
+#: app/src/wropasi/app.py:759
 msgid "Press Enter to close..."
 msgstr ""
 
-#: app/src/wropasi/app.py:811
+#: app/src/wropasi/app.py:827
 msgid "Got it"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:184
+#: app/src/wropasi/handlers/__init__.py:190
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is an RPM source package meant for building packages from "
 "source, not for direct desktop installation."
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:190
+#: app/src/wropasi/handlers/__init__.py:196
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system "
 "installers, not for regular user systems."
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:200
+#: app/src/wropasi/handlers/__init__.py:202
+#, python-brace-format
+msgid ""
+"<b>{ext}</b> is a Flatpak repository configuration file, not an application "
+"package. Add it with <b>flatpak remote-add</b> or your software center."
+msgstr ""
+
+#: app/src/wropasi/handlers/__init__.py:212
 msgid "Unsupported Package Variant"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:217
+#: app/src/wropasi/handlers/__init__.py:229
 msgid "(no extension)"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:222
+#: app/src/wropasi/handlers/__init__.py:234
 msgid "What on earth is this?"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:224
+#: app/src/wropasi/handlers/__init__.py:236
 #, python-brace-format
 msgid ""
 "We don't recognize the <b>{ext}</b> format. If this is our blunder, our "
@@ -280,102 +282,87 @@ msgid ""
 "made up."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:178 app/src/wropasi/handlers/flatpak.py:53
-#: app/src/wropasi/handlers/flatpak.py:210
+#: app/src/wropasi/handlers/base.py:96
+msgid "Search on Flathub"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:97
+msgid "Check the universal sandbox emporium for this app"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:107
+msgid "Search on Snap Store"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:108
+msgid "Search Canonical's walled-ish garden for this app"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:123
+msgid "Search the Web Manually"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:124
+msgid "Hunt for a compatible installer across the wild internet"
+msgstr ""
+
+#: app/src/wropasi/handlers/base.py:253 app/src/wropasi/handlers/flatpak.py:39
 msgid "Open with Software Center"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:179 app/src/wropasi/handlers/flatpak.py:54
-#: app/src/wropasi/handlers/flatpak.py:211
+#: app/src/wropasi/handlers/base.py:254 app/src/wropasi/handlers/flatpak.py:40
 msgid "Hand the file over to your GUI software center or PackageKit"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:183 app/src/wropasi/handlers/flatpak.py:58
-#: app/src/wropasi/handlers/flatpak.py:215
+#: app/src/wropasi/handlers/base.py:258 app/src/wropasi/handlers/flatpak.py:44
 msgid "Software Center Vanished"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:185 app/src/wropasi/handlers/flatpak.py:60
-#: app/src/wropasi/handlers/flatpak.py:217
+#: app/src/wropasi/handlers/base.py:260 app/src/wropasi/handlers/flatpak.py:46
 msgid ""
 "Neither PackageKit session bus nor any graphical software store wanted to "
 "talk to us.\n"
 "You can still install the package yourself via terminal:"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:191
+#: app/src/wropasi/handlers/base.py:266
 msgid "Install via Terminal"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:196 app/src/wropasi/handlers/flatpak.py:71
-#: app/src/wropasi/handlers/flatpak.py:228 app/src/wropasi/handlers/snap.py:50
+#: app/src/wropasi/handlers/base.py:271 app/src/wropasi/handlers/flatpak.py:57
+#: app/src/wropasi/handlers/snap.py:52
 msgid "Terminal Installation"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:197 app/src/wropasi/handlers/flatpak.py:72
-#: app/src/wropasi/handlers/flatpak.py:229
+#: app/src/wropasi/handlers/base.py:272 app/src/wropasi/handlers/flatpak.py:58
 msgid "Run this command in your terminal to install the package:"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:205
+#: app/src/wropasi/handlers/base.py:280
 msgid "Miracle! This package actually works on your system."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:207
+#: app/src/wropasi/handlers/base.py:282
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is completely compatible with your system. Go ahead and "
 "install it before you change your mind."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:230 app/src/wropasi/handlers/snap.py:103
-#: app/src/wropasi/handlers/pacman.py:257
-msgid "Search on Flathub"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:231 app/src/wropasi/handlers/snap.py:104
-#: app/src/wropasi/handlers/pacman.py:258
-msgid "Check the universal sandbox emporium for this app"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:241 app/src/wropasi/handlers/flatpak.py:119
-#: app/src/wropasi/handlers/flatpak.py:276
-#: app/src/wropasi/handlers/pacman.py:268
-msgid "Search on Snap Store"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:242 app/src/wropasi/handlers/flatpak.py:120
-#: app/src/wropasi/handlers/flatpak.py:277
-#: app/src/wropasi/handlers/pacman.py:269
-msgid "Search Canonical's walled-ish garden for this app"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:260
+#: app/src/wropasi/handlers/base.py:318
 msgid "Convert with alien (Desperate times only)"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:262
+#: app/src/wropasi/handlers/base.py:320
 #, python-brace-format
 msgid "Mutate the package to {target} format (May work, may summon demons)"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:279 app/src/wropasi/handlers/flatpak.py:130
-#: app/src/wropasi/handlers/flatpak.py:287 app/src/wropasi/handlers/snap.py:114
-#: app/src/wropasi/handlers/pacman.py:278
-msgid "Search the Web Manually"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:280 app/src/wropasi/handlers/flatpak.py:131
-#: app/src/wropasi/handlers/flatpak.py:288 app/src/wropasi/handlers/snap.py:115
-#: app/src/wropasi/handlers/pacman.py:279
-msgid "Hunt for a compatible installer across the wild internet"
-msgstr ""
-
-#: app/src/wropasi/handlers/base.py:307
+#: app/src/wropasi/handlers/base.py:346
 msgid "Wrong Architecture!"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:309
+#: app/src/wropasi/handlers/base.py:348
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses "
@@ -384,12 +371,12 @@ msgid ""
 "this CPU architecture."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:332 app/src/wropasi/handlers/pisi.py:127
-#: app/src/wropasi/handlers/xbps.py:113
+#: app/src/wropasi/handlers/base.py:372 app/src/wropasi/handlers/pisi.py:131
+#: app/src/wropasi/handlers/xbps.py:122
 msgid "unknown"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:341
+#: app/src/wropasi/handlers/base.py:381
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks "
@@ -397,43 +384,43 @@ msgid ""
 "Trying to shove this into your system won't end well."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:350 app/src/wropasi/handlers/pisi.py:148
-#: app/src/wropasi/handlers/xbps.py:126
+#: app/src/wropasi/handlers/base.py:390 app/src/wropasi/handlers/pisi.py:152
+#: app/src/wropasi/handlers/xbps.py:135
 #, python-brace-format
 msgid ""
 "Also, this package is built for <b>{pkg_arch}</b>, whereas your device uses "
 "<b>{sys_arch}</b>."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:360 app/src/wropasi/handlers/pacman.py:293
+#: app/src/wropasi/handlers/base.py:400 app/src/wropasi/handlers/pacman.py:268
 msgid "Wrong Package, Silly!"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:39
+#: app/src/wropasi/handlers/appimage.py:42
 msgid "Integrate this AppImage into your desktop like a native app"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:41
+#: app/src/wropasi/handlers/appimage.py:44
 msgid "Manage and integrate AppImages into your app menu"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:46
+#: app/src/wropasi/handlers/appimage.py:49
 msgid "Run AppImage Directly"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:47
+#: app/src/wropasi/handlers/appimage.py:50
 msgid "Grant executable permission if needed and launch it"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:53
+#: app/src/wropasi/handlers/appimage.py:56
 msgid "Install with Gear Lever"
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:65
+#: app/src/wropasi/handlers/appimage.py:68
 msgid "Surprise! This actually runs everywhere."
 msgstr ""
 
-#: app/src/wropasi/handlers/appimage.py:67
+#: app/src/wropasi/handlers/appimage.py:70
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an AppImage. Believe it or not, these portable bundles work "
@@ -442,44 +429,41 @@ msgid ""
 "regular app."
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:66
-#: app/src/wropasi/handlers/flatpak.py:223
+#: app/src/wropasi/handlers/flatpak.py:52
 msgid "Install via Terminal (flatpak install)"
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:80
+#: app/src/wropasi/handlers/flatpak.py:84
+msgid "Install the Flatpak runtime through your software center"
+msgstr ""
+
+#: app/src/wropasi/handlers/flatpak.py:111
+msgid "Flatpak is Missing"
+msgstr ""
+
+#: app/src/wropasi/handlers/flatpak.py:130
 msgid "Flatpak Bundle Ready to Deploy"
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:82
+#: app/src/wropasi/handlers/flatpak.py:132
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an offline Flatpak bundle (.flatpak).\n"
 "Flatpak is installed on your system, so you can install this right away."
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:103
-#: app/src/wropasi/handlers/flatpak.py:260
-msgid "Install the Flatpak runtime through your software center"
-msgstr ""
-
-#: app/src/wropasi/handlers/flatpak.py:145
-#: app/src/wropasi/handlers/flatpak.py:302
-msgid "Flatpak is Missing"
-msgstr ""
-
-#: app/src/wropasi/handlers/flatpak.py:147
+#: app/src/wropasi/handlers/flatpak.py:140
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak bundle (.flatpak).\n"
 "Linux's favorite universal sandbox runtime is not installed on this machine."
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:237
+#: app/src/wropasi/handlers/flatpak.py:182
 msgid "Flatpak Reference Ready to Install"
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:239
+#: app/src/wropasi/handlers/flatpak.py:184
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
@@ -487,28 +471,28 @@ msgid ""
 "and can be installed directly."
 msgstr ""
 
-#: app/src/wropasi/handlers/flatpak.py:304
+#: app/src/wropasi/handlers/flatpak.py:193
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
 "Linux's favorite universal sandbox runtime is not installed on this machine."
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:45
+#: app/src/wropasi/handlers/snap.py:47
 msgid "Install via Terminal (snap install)"
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:52
+#: app/src/wropasi/handlers/snap.py:54
 msgid ""
 "Snap local packages require the --dangerous flag since they are not\n"
 "verified by the Snap Store. Run this command in your terminal:"
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:62
+#: app/src/wropasi/handlers/snap.py:64
 msgid "Snap Package Ready"
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:64
+#: app/src/wropasi/handlers/snap.py:66
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Snap package (.snap).\n"
@@ -535,11 +519,11 @@ msgid ""
 "You can install Snap via terminal with this command:"
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:129
+#: app/src/wropasi/handlers/snap.py:114
 msgid "Snap is Not Installed"
 msgstr ""
 
-#: app/src/wropasi/handlers/snap.py:131
+#: app/src/wropasi/handlers/snap.py:116
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Snap package (.snap).\n"
@@ -548,11 +532,11 @@ msgid ""
 "distributions."
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:219
+#: app/src/wropasi/handlers/pacman.py:229
 msgid "PKGBUILD Detected — Arch Territory"
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:221
+#: app/src/wropasi/handlers/pacman.py:231
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe.\n"
@@ -560,19 +544,19 @@ msgid ""
 "here."
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:228
+#: app/src/wropasi/handlers/pacman.py:238
 msgid "Build & Install via Terminal (makepkg -si)"
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:233
+#: app/src/wropasi/handlers/pacman.py:243
 msgid "Build & Install"
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:235
+#: app/src/wropasi/handlers/pacman.py:245
 msgid "Run this command in your terminal to build and install the package:"
 msgstr ""
 
-#: app/src/wropasi/handlers/pacman.py:295
+#: app/src/wropasi/handlers/pacman.py:270
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe, but your system does "
@@ -580,7 +564,7 @@ msgid ""
 "This can only be built on an Arch-based system."
 msgstr ""
 
-#: app/src/wropasi/handlers/pisi.py:132
+#: app/src/wropasi/handlers/pisi.py:136
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Solus</b> package (.pisi), but your system speaks "
@@ -588,7 +572,7 @@ msgid ""
 "Trying to force this onto your system won't end well."
 msgstr ""
 
-#: app/src/wropasi/handlers/pisi.py:137
+#: app/src/wropasi/handlers/pisi.py:141
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Pisi Linux</b> package (.pisi), but your system speaks "
@@ -596,11 +580,11 @@ msgid ""
 "Trying to force this onto your system won't end well."
 msgstr ""
 
-#: app/src/wropasi/handlers/pisi.py:158
+#: app/src/wropasi/handlers/pisi.py:162
 msgid "You don't go \"pspsps\" at a black cat."
 msgstr ""
 
-#: app/src/wropasi/handlers/xbps.py:117
+#: app/src/wropasi/handlers/xbps.py:126
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a <b>Void Linux</b> package (.xbps), but your system speaks "
@@ -608,6 +592,6 @@ msgid ""
 "Trying to force this onto your system won't end well."
 msgstr ""
 
-#: app/src/wropasi/handlers/xbps.py:136
+#: app/src/wropasi/handlers/xbps.py:145
 msgid "You're swimming in dark waters!"
 msgstr ""
