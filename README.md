@@ -1,7 +1,7 @@
 <a href="./README/readmeTr.md">README in TR</a>
 <br>
 <p align="center">
-  <img src=".branding/wropasi.png" />
+  <img src="branding/wropasi.png" />
 </p>
 
 
