@@ -1,5 +1,5 @@
-<p align="center" width="256" height="256">
-  <img src="branding/wropasi.png" />
+<p align="center">
+  <img width="256" height="256" src="branding/wropasi.png" />
 </p>
 
 
