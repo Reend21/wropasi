@@ -99,9 +99,16 @@ Yes, i did use Large Language Models (AI) for this project. So you can call this
 ### Which AI models used?
 
 These AI models used in this project:
-From **the agy** (Antigravity CLI) interface:
-    - **Gemini 3.8 Flash**
-    - **Claude Sonnet 5.5 & Opus 5.5**
+
+- Gemini 3.8 Flash
+- Gemini 4 Hydrogen
+- Claude Sonnet & Opus 5.5
+- Deepseek Flash V4.1
+
+These AI model interfaces used in this project:
+
+- Antigravity (agy)
+- Opencode
 
 ### Which parts created by the AI models in this project?
 
