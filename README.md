@@ -10,36 +10,56 @@
 
 wropasi, is an utility that solves an UX problem for the modern and user friendly Linux distributions.
 
-## What does utility actually do?
+## What does this software actually do?
 
-Let me explain, in a regular user-friendly Linux distributions, when you install a package that doesn't compatible with your package manager (installing .rpm on Linux Mint for an example) then if you try to install it, it will open the app selection dialog that connected to your desktop enviroment or just will open your archive manager.
+Let me explain, in a regular Linux distribution, when you download a package that doesn't compatible with your package manager (installing .rpm on Linux Mint for an example) then if you try to install it, it will open the app selection dialog that connected to your desktop enviroment or just will open your archive manager.
 
-And this can be confusing for an new Linux user, because on Windows or MacOS you need to install just one package management. This is a problem because Linux has so many package maneger and package format. wropasi targets to solve this problem.
+And this can be confusing for an new Linux user, because on Windows or MacOS you just work with a single package management. This is a problem because Linux has so many package maneger and package format. wropasi targets to solve this UX problem.
 
-## How it is wropasi solves the problem?
+## How does wropasi solves the problem?
 
 wropasi, approach the problem with 2 simple method: **Inform the User** and **Guide the User**
 
-With **Inform the User** method, we first want to inform the user that installed package isn't compatible with their system. wropasi will inform the user with nice and understandable text and symbolic image. Now the user knows that their system can't install the current package. But without any **Guide**, means leaving the user in the lurch.
+### Inform the User
+We first want to inform the user that installed package isn't compatible with their system. wropasi will inform the user with nice and understandable text and symbolic image on an Adwaita dialog. Now the user knows that their system can't install the current package. But without any **Guide**, means leaving the user in the lurch.
 
-And the **Guide the User** method solves that. After the text and symbolic images, now we give a few options to the user with the package, according to their native package management and the package format that they currently trying to install. Searching the package in distributions repositories, searching on flatpak or snap, converting to .deb & .rpm with alien and a few other for other package management. With this method, now the user informed and knows what to do. Bam!
+### Guide the User
+After the inform, now we give a few options to the user with the package, according to their native package management and the package format that they currently trying to install. Searching the package in distributions repositories, searching on flatpak or snap, converting to .deb & .rpm with alien and a few other for other package management. With this method, now the user informed and knows what to do.
 
 ## Screenshots
 
 <img src="showcase.gif" alt="showcase gif" width="1366" height="768"/>
 
+## Supported Package Managers
+Wropasi supports very few package managers. Lets take a look at them.
+
+- **Debian** based package managements (DPKG/APT/DEB)
+-  **openSUSUE** based package management (ZYPPER/RPM)
+-  **Fedora** based package management (DNF/RPM)
+-  **Arch Linux** based package managements (PACMAN/.zst/PKGBUILD)
+-  **Void Linux** based package managements (XBPS/XBPS)
+-  **Flatpak** based package managements (FLATPAK)
+-  **AppImage** based package managements
+-  **Snap** based package managements (SNAP)
+-  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
+-  
+
 ## Development
 
-wropasi is currently in **alpha** state, which means the app is working but i need to finish localization integration, properly check all the both Turkish and English strings and package it to .deb and .rpm packages. Then we can talk about an stable release.
+wropasi is currently in **alpha** state, which means the app is working but i need to **finish localization integration**, **properly check all the both Turkish and English strings** and **package it to .deb and .rpm packages.** Then we can talk about an stable release.
 
-You can help me by adding new PM handlers, (located at app/src/wropasi/handlers), polish and check the existing ones, **try wropasi in your own system**, do localization for your language and creating a .deb package because i dont know how to package debs.
+You wanna contribute? I love you dude! You can check the [Contribution Guide](CONTRIBUTE.md) for that.
 
 Found a thing? If you can fix yourself own, just make an pull request properly. If you cant just create a issue.
 
 ### Testing & Local Installation
 
 #### Prerequisites
-Make sure you have Python 3.10+, GTK 4, Libadwaita, PyGObject (`python3-gobject` / `python-gobject`), and `xdg-utils` (`xdg-mime`) installed on your system.
+- Make sure you have these first:
+- Python 3.10+
+- GTK 4& Libadwaita
+- PyGObject
+- `xdg-utils` (`xdg-mime`)
 
 #### Install Locally for Testing
 You can install `wropasi` into `~/.local` to test real desktop & file manager integration:
