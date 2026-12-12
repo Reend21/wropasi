@@ -1,7 +1,9 @@
 <a href="./README/readmeTr.md">README in TR</a>
 <br>
-<img src="./branding/wropasi.svg" alt="wropasilogo" width="256" height="256"/>
-<br>
+<p align="center">
+  <img src=".branding/wropasi.png" />
+</p>
+
 
 # wropasi (wrong package silly)
 
