@@ -49,21 +49,22 @@ cd wropasi
 PYTHONPATH=app/src python3 -m wropasi --install
 ```
 
-Make sure `~/.local/bin` is in your `PATH`. Once installed, double-clicking supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`) in your file manager will open `wropasi`, or you can invoke it from the terminal:
+Make sure `~/.local/bin` is in your `PATH`. Once installed, running supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`) in your file manager will open `wropasi`, or you can run the packages via terminal with:
 
 ```bash
 wropasi /path/to/package.deb
 ```
 
-#### Built-in Test Scenarios (No Installation Required)
+#### running test scenarios
 To preview all UI dialogs and compatibility states without installing or creating package files:
 
 ```bash
 PYTHONPATH=app/src python3 -m wropasi --test list
 PYTHONPATH=app/src python3 -m wropasi --test <scenario-id>
 ```
+(if you already installed wropasi, just use wropasi --test <>)
 
-#### Uninstall
+#### uninstall
 To remove all locally installed files, MIME associations, and user data:
 
 ```bash
@@ -102,5 +103,5 @@ From **the agy** (Antigravity CLI) interface:
 and thats it.
 
 ## License
-
-wropasi, licensed with GPL-3.0 License. Check the LICENSE file for more information.
+This software absolutely gives no warranty.
+wropasi is licensed under GPL-3.0 License. Check the LICENSE file for more information.
