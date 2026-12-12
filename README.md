@@ -1,7 +1,7 @@
 <p align="center">
   <img width="256" height="256" src="branding/wropasi.png" />
   <h1 align="center">wropasi (Wrong Package Silly!)</h1>
-  ![License](https://img.shields.io/github/license/Reend21/wropasi)
+![GitHub Stars](https://img.shields.io/github/stars/Reend21/wropasi?style=for-the-badge)
 </p>
 
 > wropasi is currently in alpha state. Which means still got a long way for stable release. Contributes will be appreciated.
