@@ -1,6 +1,6 @@
 <p align="center">
   <img width="256" height="256" src="branding/wropasi.png" />
-  # wropasi (wrong package silly)
+  <p align="center">wropasi (Wrong Package Silly!)</p>
 </p>
 
 > wropasi is currently in alpha state. Which means still got a long way for stable release. Contributes will be appreciated.
