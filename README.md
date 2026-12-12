@@ -43,7 +43,6 @@ Wropasi supports very few package managers. Lets take a look at them.
 -  **Snap** based package managements (SNAP)
 -  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
 -  
-
 ## Development
 
 wropasi is currently in **alpha** state, which means the app is working but i need to **finish localization integration**, **properly check all the both Turkish and English strings** and **package it to .deb and .rpm packages.** Then we can talk about an stable release.
