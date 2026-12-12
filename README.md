@@ -25,7 +25,6 @@ And the **Guide the User** method solves that. After the text and symbolic image
 
 ## Screenshots
 
-<img src="example.gif" alt="prototype" width="1366" height="768"/>
 
 ## Development
 
