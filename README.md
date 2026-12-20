@@ -42,7 +42,7 @@ Wropasi supports very few package managers. Lets take a look at them.
 -  **AppImage** based package managements
 -  **Snap** based package managements (SNAP)
 -  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
--  
+  
 ## Development
 
 wropasi is currently in **alpha** state, which means the app is working but i need to **finish localization integration**, **properly check all the both Turkish and English strings** and **package it to .deb and .rpm packages.** Then we can talk about an stable release.
@@ -58,7 +58,7 @@ Found a thing? If you can fix yourself own, just make an pull request properly. 
 - Python 3.10+
 - GTK 4& Libadwaita
 - PyGObject
-- `xdg-utils` (`xdg-mime`)
+- xdg-utils (`xdg-mime`)
 
 #### Install Locally for Testing
 You can install `wropasi` into `~/.local` to test real desktop & file manager integration:
