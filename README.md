@@ -31,19 +31,18 @@ After informing the user, we give a few options based on their native package ma
 <img src="showcase.gif" alt="showcase gif" width="1366" height="768"/>
 
 ## Supported Package Managers
-Let's take a look at the package managers and formats wropasi supports:
+Wropasi supports very few package managers. Lets take a look at them.
 
-- **Debian** based package managers (DPKG/APT/DEB)
-- **openSUSE** based package manager (ZYPPER/RPM)
-- **Fedora** based package manager (DNF/RPM)
-- **Arch Linux** based package managers (PACMAN/.pkg.tar.*/PKGBUILD)
-- **Void Linux** based package manager (XBPS/.xbps)
-- **Alpine Linux** based package manager (APK/.apk)
-- **Flatpak** (`.flatpak` / `.flatpakref`)
-- **AppImage** (`.AppImage`)
-- **Snap** (`.snap`)
-- **Solus and Pisi Linux** based package managers (EOPKG/PISI)
-
+- **Debian** based package managements (DPKG/APT/DEB)
+-  **openSUSUE** based package management (ZYPPER/RPM)
+-  **Fedora** based package management (DNF/RPM)
+-  **Arch Linux** based package managements (PACMAN/.zst/PKGBUILD)
+-  **Void Linux** based package managements (XBPS/XBPS)
+-  **Flatpak** based package managements (FLATPAK)
+-  **AppImage** based package managements
+-  **Snap** based package managements (SNAP)
+-  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
+  
 ## Development
 
 wropasi is currently in **alpha** state, which means the app is working, but I need to **finish localization integration**, **properly review all Turkish and English strings**, and **package it as `.deb` and `.rpm` packages**. After that, we can talk about a stable release.
@@ -59,7 +58,7 @@ Make sure you have these first:
 - Python 3.10+
 - GTK 4 & Libadwaita
 - PyGObject
-- `xdg-utils` (`xdg-mime`)
+- xdg-utils (`xdg-mime`)
 
 #### Install Locally for Testing
 You can install `wropasi` into `~/.local` to test real desktop & file manager integration:
