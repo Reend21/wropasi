@@ -11,7 +11,7 @@ import tarfile
 
 from ..i18n import _
 from ..system import PM_DISPLAY, is_arch_compatible
-from .base import FormatResult, NativeFormatHandler, StatusInfo, escape_markup
+from .base import FormatResult, NativeFormatHandler, StatusInfo, escape_markup, prettify_package_name
 
 _XBPS_MUSL_ARCH_RE = re.compile(r"\.([a-z0-9_]+-musl)\.xbps$", re.I)
 
@@ -126,7 +126,7 @@ class XbpsHandler(NativeFormatHandler):
             "<b>{name}</b> is a <b>Void Linux</b> package (.xbps), but your system speaks <b>{native}</b>.\n"
             "Trying to force this onto your system won't end well."
         ).format(
-            name=escape_markup(name),
+            name=escape_markup(prettify_package_name(name)),
             native=escape_markup(native_str),
         )
 

@@ -20,6 +20,8 @@ from .appimage import AppImageHandler
 from .pacman import PkgTarHandler, PKGBUILDHandler
 from .pisi import PisiHandler
 from .xbps import XbpsHandler
+from .eopkg import EopkgHandler
+from .apk import AlpineApkHandler, is_android_apk
 
 _HANDLERS: list[BaseFormatHandler] = [
     DebHandler(),
@@ -32,6 +34,8 @@ _HANDLERS: list[BaseFormatHandler] = [
     PKGBUILDHandler(),
     PisiHandler(),
     XbpsHandler(),
+    EopkgHandler(),
+    AlpineApkHandler(),
 ]
 
 _PKGBUILD_HANDLER = next(
@@ -48,6 +52,14 @@ _PISI_HANDLER = next(
 
 _XBPS_HANDLER = next(
     handler for handler in _HANDLERS if isinstance(handler, XbpsHandler)
+)
+
+_EOPKG_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, EopkgHandler)
+)
+
+_APK_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, AlpineApkHandler)
 )
 
 _ARCH_PKG_PATTERN = re.compile(r"\.pkg\.tar(\.[a-z0-9]+)?$", re.I)
@@ -168,6 +180,16 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     if basename.lower().endswith(".xbps"):
         return _XBPS_HANDLER
 
+    # Solus packages (.eopkg) are ZIP archives whose MIME type may not be registered yet
+    if basename.lower().endswith(".eopkg"):
+        return _EOPKG_HANDLER
+
+    # Alpine Linux packages (.apk) are gzip/tar archives; reject Android APKs (ZIP + AndroidManifest.xml)
+    if basename.lower().endswith(".apk"):
+        if is_android_apk(filepath_or_mime):
+            return None
+        return _APK_HANDLER
+
     # These formats share a MIME type with a supported handler or are distinct
     # non-installable variants; reject them instead of routing to the wrong handler.
     lower_name = basename.lower()
@@ -181,9 +203,28 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
     return _REGISTRY.get(mime_type.lower())
 
 
-# Generate fallback result for recognized formats not yet supported (e.g. .udeb, .src.rpm, .flatpakrepo).
+_WINDOWS_EXTS = (".exe", ".msi", ".msix", ".appx", ".msu", ".cab", ".dll")
+
+
+# Generate fallback result for recognized formats not yet supported (e.g. .udeb, .src.rpm, .flatpakrepo, Windows).
 def get_unsupported_result(filepath: str) -> FormatResult | None:
     lower_name = os.path.basename(filepath).lower()
+    if lower_name.endswith(_WINDOWS_EXTS):
+        ext = os.path.splitext(lower_name)[1] or ".exe"
+        return FormatResult(
+            status=StatusInfo(
+                "dialog-information-symbolic",
+                "warning",
+                _("Windows Package Support In Development"),
+                _(
+                    "<b>{ext}</b> is a Windows file or installer, not a native Linux package.\n"
+                    "Dedicated dialogs and compatibility guidance for Windows packages are currently "
+                    "in development and will arrive in a future release."
+                ).format(ext=escape_markup(ext)),
+            ),
+            close_label=_("OK"),
+            close_suggested=True,
+        )
     if lower_name.endswith((".src.rpm", ".nosrc.rpm", ".spm")):
         fmt_label = ".spm" if lower_name.endswith(".spm") else ".src.rpm"
         detail = _(
@@ -201,6 +242,12 @@ def get_unsupported_result(filepath: str) -> FormatResult | None:
         detail = _(
             "<b>{ext}</b> is a Flatpak repository configuration file, not an application package. "
             "Add it with <b>flatpak remote-add</b> or your software center."
+        )
+    elif lower_name.endswith(".apk") and is_android_apk(filepath):
+        fmt_label = ".apk (Android)"
+        detail = _(
+            "<b>{ext}</b> is an Android application package, not a native Linux package. "
+            "Support for Android APKs is planned for a future release."
         )
     else:
         return None

@@ -7,6 +7,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import threading
 import urllib.parse
 import urllib.request
 
@@ -20,16 +21,24 @@ from .constants import APP_ID, APP_VERSION
 from .i18n import _
 from .system import (
     PM_DISPLAY,
+    SEARCH_ENGINE_URLS,
     get_system_info,
     desktop_install,
     desktop_uninstall,
     diagnose_mime_integration,
     detect_gearlever_cmd,
     get_native_install_cmd,
+    get_native_search_cmd,
     is_appimage_remembered,
+    launch_in_terminal,
+    load_settings,
     remember_appimage,
     launch_appimage,
+    search_local_repo,
+    write_log,
 )
+from .dashboard import WropasiDashboardWindow
+from .tray import StatusNotifierTray
 from .handlers import get_handler, get_unknown_result, get_unsupported_result
 from .handlers.base import Action, FormatResult, NativeFormatHandler, StatusInfo
 
@@ -66,6 +75,22 @@ class WropasiApp(Adw.Application):
             win.destroy()
             self.quit()
             return
+
+        # Silent compatible mode: hand off directly to Software Center / PackageKit
+        if (
+            self.test_system_info is None
+            and win.settings.get("silent_compatible_mode", False)
+            and win.result.status.css_class == "success"
+        ):
+            pk_action = next(
+                (a for a in win.result.actions if a.action_type == "packagekit_file"),
+                None,
+            )
+            if pk_action is not None:
+                win.present()
+                win._exec_packagekit_file(pk_action)
+                return
+
         win.present()
 
 
@@ -77,7 +102,11 @@ class WropasiWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.filepath = filepath
         self.system_info = override_system_info if override_system_info is not None else get_system_info()
+        self.settings = load_settings()
         self.handler = get_handler(filepath)
+        self._closed = False
+        self.connect("close-request", self._on_window_closed)
+        self.connect("destroy", self._on_window_closed)
 
         # Resolve format handler for this filepath / extension
         if self.handler is not None:
@@ -101,6 +130,11 @@ class WropasiWindow(Adw.ApplicationWindow):
         if self.result is None:
             return
 
+        write_log(
+            f"Analyze file='{self.filepath}' handler={type(self.handler).__name__ if self.handler else 'None'} "
+            f"pm={self.system_info.get('native_pm')} status={self.result.status.css_class}"
+        )
+
         self.set_title("wropasi")
         self.set_icon_name(APP_ID)
         self.set_default_size(520, -1)
@@ -110,17 +144,40 @@ class WropasiWindow(Adw.ApplicationWindow):
         self._build_ui()
 
     def _setup_actions(self):
-        act_sysinfo = Gio.SimpleAction.new("system-info", None)
-        act_sysinfo.connect("activate", lambda *_: self._show_system_info_dialog())
-        self.add_action(act_sysinfo)
-
-        act_about = Gio.SimpleAction.new("about", None)
-        act_about.connect("activate", lambda *_: self._show_about_dialog())
-        self.add_action(act_about)
-
         key_ctrl = Gtk.EventControllerKey()
         key_ctrl.connect("key-pressed", self._on_key_pressed)
         self.add_controller(key_ctrl)
+
+    def _open_bug_report(self) -> None:
+        ext = os.path.splitext(self.filepath)[1].lower() or os.path.basename(self.filepath)
+        handler_name = type(self.handler).__name__ if self.handler else "None"
+        os_name = self.system_info.get("os_name") or "Linux"
+        native_pm = self.system_info.get("native_pm") or "unknown"
+        arch = self.system_info.get("arch") or "unknown"
+        status = self.result.status.css_class if self.result else "none"
+
+        title = f"Bug report: {ext} on {native_pm} ({arch})"
+        body = (
+            "### Environment\n"
+            f"- wropasi version: `{APP_VERSION}`\n"
+            f"- OS: `{os_name}`\n"
+            f"- Native PM: `{native_pm}`\n"
+            f"- Architecture: `{arch}`\n"
+            f"- File type: `{ext}`\n"
+            f"- Handler: `{handler_name}`\n"
+            f"- Dialog status: `{status}`\n\n"
+            "### What happened?\n"
+            "Describe the issue here.\n"
+        )
+        url = (
+            "https://github.com/Reend21/wropasi/issues/new?"
+            + urllib.parse.urlencode({"title": title, "body": body})
+        )
+        self._xdg_open(url)
+
+    def _on_window_closed(self, *_args) -> bool:
+        self._closed = True
+        return False
 
     def _on_key_pressed(self, _ctrl, keyval, _keycode, _state):
         if keyval == Gdk.KEY_Escape:
@@ -132,16 +189,12 @@ class WropasiWindow(Adw.ApplicationWindow):
         self._ensure_css()
 
         header = Adw.HeaderBar()
-        menu = Gio.Menu()
-        menu.append(_("System Information"), "win.system-info")
-        menu.append(_("About wropasi"), "win.about")
-
-        menu_btn = Gtk.MenuButton(
-            icon_name="open-menu-symbolic",
-            menu_model=menu,
-            tooltip_text=_("Main Menu"),
+        bug_btn = Gtk.Button(
+            icon_name="flag-outline-symbolic",
+            tooltip_text=_("Report a Bug"),
         )
-        header.pack_end(menu_btn)
+        bug_btn.connect("clicked", lambda *_: self._open_bug_report())
+        header.pack_end(bug_btn)
 
         tv = Adw.ToolbarView()
         tv.add_top_bar(header)
@@ -271,23 +324,102 @@ class WropasiWindow(Adw.ApplicationWindow):
             flow.append(child)
         return flow
 
+    def _neutralize_title(self, title: str) -> str:
+        """Map playful status titles to straightforward wording in serious mode."""
+        mapping = {
+            _("Wrong Package, Silly!"): _("Incompatible Package"),
+            _("Miracle! This package actually works on your system."): _("Compatible Package"),
+            _("Surprise! This actually runs everywhere."): _("Portable Application (AppImage)"),
+            _("You don't go \"pspsps\" at a black cat."): _("Incompatible Package"),
+            _("You're swimming in dark waters!"): _("Incompatible Package"),
+            _("What on earth is this?"): _("Unrecognized Format"),
+            _("PKGBUILD Detected — Arch Territory"): _("PKGBUILD Detected"),
+            _("Flatpak Bundle Ready to Deploy"): _("Flatpak Bundle Ready"),
+        }
+        return mapping.get(title, title)
+
+    def _apply_search_preferences(self, actions: list[Action]) -> list[Action]:
+        """Reorder store actions by store_priority and rewrite web search URL."""
+        result = list(actions)
+
+        # Rewrite manual web search URL according to selected search engine
+        engine = self.settings.get("search_engine", "duckduckgo")
+        template = SEARCH_ENGINE_URLS.get(engine, SEARCH_ENGINE_URLS["duckduckgo"])
+        rewritten: list[Action] = []
+        for action in result:
+            if action.action_type == "url" and "duckduckgo.com/?q=" in action.payload:
+                parsed = urllib.parse.urlparse(action.payload)
+                params = urllib.parse.parse_qs(parsed.query)
+                query = params.get("q", [""])[0]
+                if query:
+                    new_url = template.format(q=urllib.parse.quote(query))
+                    action = Action(
+                        title=action.title,
+                        subtitle=action.subtitle,
+                        icon_name=action.icon_name,
+                        action_type=action.action_type,
+                        payload=new_url,
+                        dialog_heading=action.dialog_heading,
+                        dialog_body=action.dialog_body,
+                        fallback_command=action.fallback_command,
+                        danger=action.danger,
+                        matched_arch=action.matched_arch,
+                    )
+            rewritten.append(action)
+
+        # Reorder Flathub / Snap Store if Snap is preferred
+        if self.settings.get("store_priority", "flatpak") == "snap":
+            flathub_idx = next(
+                (i for i, a in enumerate(rewritten) if "flathub.org/apps/search" in a.payload),
+                None,
+            )
+            snap_idx = next(
+                (i for i, a in enumerate(rewritten) if "snapcraft.io/search" in a.payload),
+                None,
+            )
+            if flathub_idx is not None and snap_idx is not None and flathub_idx < snap_idx:
+                rewritten[flathub_idx], rewritten[snap_idx] = (
+                    rewritten[snap_idx],
+                    rewritten[flathub_idx],
+                )
+
+        return rewritten
+
     def _render_result(self, box: Gtk.Box, result: FormatResult):
         # Header banner with icon, title, body description, and context chips
-        self._status(box, result.status)
+        status = result.status
+        if self.settings.get("serious_mode", False):
+            status = StatusInfo(
+                icon_name=status.icon_name,
+                css_class=status.css_class,
+                title=self._neutralize_title(status.title),
+                body=status.body,
+                alt_icon_names=status.alt_icon_names,
+                fallback_icon_path=status.fallback_icon_path,
+                badge_icon_name=status.badge_icon_name,
+            )
+        self._status(box, status)
 
-        chips = self._build_context_chips()
-        if chips is not None:
-            box.append(chips)
+        if self.settings.get("show_context_chips", True):
+            chips = self._build_context_chips()
+            if chips is not None:
+                box.append(chips)
 
         # Action list guiding the user via Adw.PreferencesGroup
-        if result.actions:
+        visible_actions = [
+            a
+            for a in result.actions
+            if not (a.action_type == "alien" and not self.settings.get("allow_alien_suggestions", True))
+        ]
+        visible_actions = self._apply_search_preferences(visible_actions)
+        if visible_actions:
             group = Adw.PreferencesGroup(title=_("What can you do?"))
-            for action in result.actions:
+            for action in visible_actions:
                 group.add(self._action_row(action))
             box.append(group)
 
         close_text = result.close_label or _("Close")
-        should_suggest = result.close_suggested or not result.actions
+        should_suggest = result.close_suggested or not visible_actions
         self._close_btn(box, close_text, suggested=should_suggest)
 
     def _build_status_icon(self, status: StatusInfo) -> Gtk.Widget:
@@ -354,6 +486,9 @@ class WropasiWindow(Adw.ApplicationWindow):
         box.append(btn)
 
     def _action_row(self, action: Action) -> Adw.ActionRow:
+        if action.action_type == "repo_search":
+            return self._build_repo_search_row(action)
+
         row = Adw.ActionRow(
             title=action.title,
             subtitle=action.subtitle,
@@ -396,77 +531,208 @@ class WropasiWindow(Adw.ApplicationWindow):
         row.connect("activated", lambda _: self._execute_action(action))
         return row
 
-    def _show_system_info_dialog(self):
-        dlg = Adw.PreferencesDialog(title=_("System Information"))
-        page = Adw.PreferencesPage()
+    def _build_repo_search_row(self, action: Action) -> Adw.ActionRow:
+        pkg_name = action.payload
+        matched_arch = action.matched_arch
+        auto_search = bool(self.settings.get("auto_repo_search", True))
 
-        os_group = Adw.PreferencesGroup(title=_("Operating System"))
-        os_name = self.system_info.get("os_name") or "Linux"
-        native_pm = self.system_info.get("native_pm")
-        pm_label = PM_DISPLAY.get(native_pm, native_pm or _("Unknown"))
-        arch = self.system_info.get("arch") or _("Unknown")
-
-        for label, value in (
-            (_("Distribution"), os_name),
-            (_("Native Package Manager"), pm_label),
-            (_("CPU Architecture"), arch),
-        ):
-            r = Adw.ActionRow(title=label, subtitle=str(value), use_markup=False)
-            r.add_css_class("property")
-            os_group.add(r)
-
-        available_pms = self.system_info.get("available_pms") or []
-        if available_pms:
-            r_pms = Adw.ActionRow(
-                title=_("Detected Package Managers"),
-                subtitle=", ".join(available_pms),
-                use_markup=False,
-            )
-            r_pms.add_css_class("property")
-            os_group.add(r_pms)
-        page.add(os_group)
-
-        tools_group = Adw.PreferencesGroup(title=_("Runtimes & Tools"))
-        for label, key in (
-            ("Flatpak", "has_flatpak"),
-            ("Snap", "has_snap"),
-            ("Gear Lever", "has_gearlever"),
-            ("Alien", "has_alien"),
-            ("makepkg", "has_makepkg"),
-            ("Distrobox", "has_distrobox"),
-            ("Toolbx", "has_toolbox"),
-        ):
-            installed = bool(self.system_info.get(key))
-            r = Adw.ActionRow(
-                title=label,
-                subtitle=_("Installed") if installed else _("Not installed"),
-                use_markup=False,
-            )
-            ico = Gtk.Image.new_from_icon_name(
-                "emblem-ok-symbolic" if installed else "window-close-symbolic"
-            )
-            ico.add_css_class("success" if installed else "dim-label")
-            r.add_suffix(ico)
-            tools_group.add(r)
-
-        page.add(tools_group)
-        dlg.add(page)
-        dlg.present(self)
-
-    def _show_about_dialog(self):
-        about = Adw.AboutDialog(
-            application_name="wropasi",
-            application_icon=APP_ID,
-            version=APP_VERSION,
-            developer_name="Reend (Akın Birdal)",
-            license_type=Gtk.License.GPL_3_0,
-            website="https://github.com/Reend21/wropasi",
-            issue_url="https://github.com/Reend21/wropasi/issues",
-            comments=_("Wrong Package Silly! Helps you handle unfamiliar Linux package formats."),
+        row = Adw.ActionRow(
+            title=_("Searching local repositories…") if auto_search else _("Search in Software Center"),
+            subtitle=(
+                _("Checking if {name} is available in your system repositories").format(name=pkg_name)
+                if auto_search
+                else _("Search for {name} in your graphical software center").format(name=pkg_name)
+            ),
+            activatable=not auto_search,
+            use_markup=False,
         )
-        about.present(self)
+
+        # Animated prefix icon stack
+        icon_stack = Gtk.Stack(
+            transition_type=Gtk.StackTransitionType.CROSSFADE,
+            transition_duration=280,
+            valign=Gtk.Align.CENTER,
+        )
+
+        spinner = Gtk.Spinner(spinning=auto_search)
+        spinner.set_size_request(24, 24)
+        icon_stack.add_named(spinner, "loading")
+
+        ico_found = Gtk.Image.new_from_icon_name("emblem-ok-symbolic")
+        ico_found.set_pixel_size(24)
+        ico_found.add_css_class("success")
+        icon_stack.add_named(ico_found, "found")
+
+        ico_install = Gtk.Image.new_from_icon_name("system-software-install-symbolic")
+        ico_install.set_pixel_size(24)
+        ico_install.add_css_class("success")
+        icon_stack.add_named(ico_install, "install")
+
+        ico_search = Gtk.Image.new_from_icon_name("system-search-symbolic")
+        ico_search.set_pixel_size(24)
+        icon_stack.add_named(ico_search, "search")
+
+        row.add_prefix(icon_stack)
+
+        # Animated suffix stack
+        suffix_stack = Gtk.Stack(
+            transition_type=Gtk.StackTransitionType.CROSSFADE,
+            transition_duration=280,
+            valign=Gtk.Align.CENTER,
+        )
+        suffix_stack.add_named(Gtk.Box(), "empty")
+
+        chevron_search = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        chevron_search.add_css_class("dim-label")
+        suffix_stack.add_named(chevron_search, "chevron")
+
+        install_cmd = get_native_install_cmd(pkg_name, system_info=self.system_info)
+        install_suffix = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
+        copy_btn = Gtk.Button(
+            icon_name="edit-copy-symbolic",
+            valign=Gtk.Align.CENTER,
+            tooltip_text=_("Copy Command"),
+        )
+        copy_btn.add_css_class("flat")
+        copy_btn.connect("clicked", lambda _, c=install_cmd: self._copy_to_clipboard(c))
+        install_suffix.append(copy_btn)
+        chevron_install = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        chevron_install.add_css_class("dim-label")
+        install_suffix.append(chevron_install)
+        suffix_stack.add_named(install_suffix, "install")
+
+        row.add_suffix(suffix_stack)
+
+        state: dict[str, str | None] = {
+            "mode": "loading" if auto_search else "search",
+            "found_pkg": None,
+        }
+
+        if auto_search:
+            icon_stack.set_visible_child_name("loading")
+            suffix_stack.set_visible_child_name("empty")
+        else:
+            icon_stack.set_visible_child_name("search")
+            suffix_stack.set_visible_child_name("chevron")
+
+        def on_activated(_row):
+            mode = state["mode"]
+            if mode == "install" and state["found_pkg"]:
+                found = state["found_pkg"]
+                self._exec_packagekit_install(
+                    Action(
+                        title=_("Download Package from Repository"),
+                        subtitle=install_cmd,
+                        icon_name="system-software-install-symbolic",
+                        action_type="packagekit_install",
+                        payload=found,
+                        dialog_heading=_("Repository Installation"),
+                        dialog_body=_(
+                            "No graphical software store or PackageKit service was found.\n"
+                            "You can install this package via terminal:"
+                        ),
+                        fallback_command=install_cmd,
+                    )
+                )
+            elif mode == "search":
+                self._exec_store_search(
+                    pkg_name,
+                    action.fallback_command or get_native_search_cmd(pkg_name, system_info=self.system_info),
+                )
+
+        row.connect("activated", on_activated)
+
+        if auto_search:
+            def transition_to_install(found_pkg: str) -> bool:
+                if self._closed:
+                    return GLib.SOURCE_REMOVE
+                state["mode"] = "install"
+                state["found_pkg"] = found_pkg
+                icon_stack.set_visible_child_name("install")
+                suffix_stack.set_visible_child_name("install")
+                row.set_title(_("Download Package from Repository"))
+                if matched_arch:
+                    row.set_subtitle(
+                        _("{name} ({arch}) matches your system architecture — click to install").format(
+                            name=found_pkg, arch=matched_arch
+                        )
+                    )
+                else:
+                    row.set_subtitle(
+                        _("{name} is available — click to install").format(name=found_pkg)
+                    )
+                row.set_activatable(True)
+                return GLib.SOURCE_REMOVE
+
+            def on_result(found_pkg: str | None) -> bool:
+                if self._closed:
+                    return GLib.SOURCE_REMOVE
+                spinner.set_spinning(False)
+                if found_pkg:
+                    state["mode"] = "found"
+                    state["found_pkg"] = found_pkg
+                    icon_stack.set_visible_child_name("found")
+                    row.set_title(_("Found in local repository!"))
+                    if matched_arch:
+                        row.set_subtitle(
+                            _("{name} matches your {arch} architecture — preparing install option…").format(
+                                name=found_pkg, arch=matched_arch
+                            )
+                        )
+                    else:
+                        row.set_subtitle(
+                            _("Preparing install option for {name}…").format(name=found_pkg)
+                        )
+                    GLib.timeout_add(650, transition_to_install, found_pkg)
+                else:
+                    state["mode"] = "search"
+                    icon_stack.set_visible_child_name("search")
+                    suffix_stack.set_visible_child_name("chevron")
+                    row.set_title(_("Search in Software Center"))
+                    row.set_subtitle(
+                        _("Not found by exact name in local repos — search graphically")
+                    )
+                    row.set_activatable(True)
+                return GLib.SOURCE_REMOVE
+
+            def worker() -> None:
+                timeout_s = float(self.settings.get("repo_search_timeout", 3))
+                found = search_local_repo(
+                    pkg_name,
+                    system_info=self.system_info,
+                    timeout=timeout_s,
+                )
+                GLib.idle_add(on_result, found)
+
+            threading.Thread(target=worker, daemon=True).start()
+
+        return row
+
+    def _exec_store_search(self, pkg_name: str, fallback_cmd: str) -> None:
+        stores: list[tuple[str, list[str]]] = [
+            ("gnome-software", ["gnome-software", f"--search={pkg_name}"]),
+            ("plasma-discover", ["plasma-discover", "--mode", "search", pkg_name]),
+            ("io.elementary.appcenter", ["io.elementary.appcenter", "--search", pkg_name]),
+            ("pamac-manager", ["pamac-manager", "--search", pkg_name]),
+            ("bauh", ["bauh", pkg_name]),
+        ]
+        if self._launch_first_available_store(stores):
+            return
+
+        try:
+            subprocess.Popen(["xdg-open", f"appstream://{pkg_name}"], start_new_session=True)
+            return
+        except OSError:
+            pass
+
+        self._show_command_dialog(
+            _("Search in System Repositories"),
+            _("No graphical software store was found. You can search via terminal:"),
+            fallback_cmd,
+        )
 
     def _execute_action(self, action: Action):
+        write_log(f"Action type={action.action_type} payload={action.payload!r}")
         match action.action_type:
             case "url":
                 self._xdg_open(action.payload)
@@ -779,57 +1045,13 @@ class WropasiWindow(Adw.ApplicationWindow):
     # Try to open a terminal emulator and run the command inside it.
     # Falls back to a copy-command dialog if no terminal is found.
     def _exec_in_terminal(self, command: str, fallback_heading: str = "", fallback_body: str = ""):
-        prompt = shlex.quote(_("Press Enter to close..."))
-        shell_bin = "bash" if shutil.which("bash") else "sh"
-        shell_cmd = f"{command}; echo; printf '%s' {prompt}; read -r _"
-        q = shlex.quote(shell_cmd)
-
-        env_term = os.environ.get("TERMINAL", "").strip()
-
-        # Build ordered list of (binary, args) attempts.
-        # Terminals that accept `-- <shell> -c CMD` pass CMD as a single arg;
-        # terminals using -e expect a quoted shell string or argv list.
-        attempts: list[list[str]] = []
-        if env_term:
-            env_parts = shlex.split(env_term)
-            if env_parts:
-                bin_name = os.path.basename(env_parts[0])
-                if bin_name in ("gnome-terminal", "kgx", "ptyxis"):
-                    attempts.append([*env_parts, "--", shell_bin, "-c", shell_cmd])
-                elif bin_name in ("kitty", "foot"):
-                    attempts.append([*env_parts, shell_bin, "-c", shell_cmd])
-                elif bin_name == "wezterm":
-                    attempts.append([*env_parts, "start", "--", shell_bin, "-c", shell_cmd])
-                elif bin_name in ("xfce4-terminal", "mate-terminal", "tilix"):
-                    attempts.append([*env_parts, "-e", f"{shell_bin} -c {q}"])
-                else:
-                    attempts.append([*env_parts, "-e", shell_bin, "-c", shell_cmd])
-
-        attempts += [
-            ["xdg-terminal-exec", shell_bin, "-c", shell_cmd],
-            ["ptyxis",            "--",   shell_bin, "-c", shell_cmd],
-            ["gnome-terminal",    "--",   shell_bin, "-c", shell_cmd],
-            ["kgx",               "--",   shell_bin, "-c", shell_cmd],
-            ["konsole",           "-e",   shell_bin, "-c", shell_cmd],
-            ["ghostty",           "-e",   shell_bin, "-c", shell_cmd],
-            ["cosmic-term",       "-e",   shell_bin, "-c", shell_cmd],
-            ["alacritty",         "-e",   shell_bin, "-c", shell_cmd],
-            ["kitty",                     shell_bin, "-c", shell_cmd],
-            ["foot",                      shell_bin, "-c", shell_cmd],
-            ["wezterm", "start",  "--",   shell_bin, "-c", shell_cmd],
-            ["xfce4-terminal",    "-e",   f"{shell_bin} -c {q}"],
-            ["mate-terminal",     "-e",   f"{shell_bin} -c {q}"],
-            ["tilix",             "-e",   f"{shell_bin} -c {q}"],
-            ["xterm",             "-e",   shell_bin, "-c", shell_cmd],
-        ]
-
-        for args in attempts:
-            if shutil.which(args[0]):
-                try:
-                    subprocess.Popen(args, start_new_session=True)
-                    return
-                except OSError:
-                    continue
+        preferred = str(self.settings.get("preferred_terminal", "") or "")
+        if launch_in_terminal(
+            command,
+            _("Press Enter to close..."),
+            preferred_terminal=preferred,
+        ):
+            return
 
         # No terminal found — fall back to copy dialog
         self._show_command_dialog(
@@ -993,7 +1215,32 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
         "/tmp/test-pkg-1.0_1.x86_64.xbps",
         {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
     ),
-    # unknown extension ❌
+    # .eopkg (Solus) – eopkg system → compatible ✅
+    "eopkg-compatible": (
+        "/tmp/test-pkg-1.0-1-x86_64.eopkg",
+        {"native_pm": "eopkg", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .eopkg (Solus) – APT system → incompatible ⚠️
+    "eopkg-incompatible": (
+        "/tmp/test-pkg-1.0-1-x86_64.eopkg",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # .apk (Alpine Linux) – APK system → compatible ✅
+    "apk-compatible": (
+        "/tmp/test-pkg-1.0.0-r0.apk",
+        {"native_pm": "apk", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .apk (Alpine Linux) – APT system → incompatible ⚠️
+    "apk-incompatible": (
+        "/tmp/test-pkg-1.0.0-r0.apk",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # Windows installer (in development)
+    "windows-exe": (
+        "/tmp/installer-setup.exe",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # unknown
     "unknown": (
         "/tmp/test-pkg.xyz",
         {"native_pm": "apt", "has_flatpak": True,  "has_snap": True,  "has_alien": False},
@@ -1033,12 +1280,111 @@ def _print_diagnostics() -> None:
         print(f"  conflicts detected: {len(diag['conflicts'])}")
 
 
+# Persistent dashboard + system tray application
+class WropasiDashboardApp(Adw.Application):
+    def __init__(self, *, start_hidden: bool = False, initial_page: str = "info"):
+        super().__init__(
+            application_id=f"{APP_ID}.dashboard",
+            flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
+        )
+        self._start_hidden = start_hidden
+        self._initial_page = initial_page
+        self._window: WropasiDashboardWindow | None = None
+        self._tray: StatusNotifierTray | None = None
+        self._quitting = False
+        self._tray_active = False
+        self._held = False
+        self.connect("activate", self._on_activate)
+        self.connect("shutdown", self._on_shutdown)
+
+    def _ensure_window(self) -> WropasiDashboardWindow:
+        if self._window is None:
+            self._window = WropasiDashboardWindow(
+                application=self,
+                initial_page=self._initial_page,
+                on_tray_toggled=self._on_tray_toggled,
+                on_quit_requested=self._quit_completely,
+            )
+            self._window.connect("close-request", self._on_window_close_request)
+        return self._window
+
+    def _open_page(self, page_name: str | None = None) -> bool:
+        win = self._ensure_window()
+        if page_name:
+            win.select_page(page_name)
+        win.present()
+        return GLib.SOURCE_REMOVE
+
+    def _start_tray(self) -> None:
+        if self._tray is not None:
+            return
+        self._tray = StatusNotifierTray(
+            on_open=self._open_page,
+            on_quit=self._quit_completely,
+        )
+
+        def on_ready(ok: bool):
+            self._tray_active = ok
+            # If started with --tray but no tray watcher exists, reveal the window
+            if self._start_hidden and not ok and not self._quitting:
+                self._start_hidden = False
+                self._open_page(self._initial_page)
+
+        self._tray.start(on_ready=on_ready)
+
+    def _stop_tray(self) -> None:
+        if self._tray is not None:
+            self._tray.stop()
+            self._tray = None
+        self._tray_active = False
+
+    def _on_tray_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self._start_tray()
+        else:
+            self._stop_tray()
+
+    def _on_window_close_request(self, _win) -> bool:
+        if not self._quitting and self._tray_active:
+            _win.set_visible(False)
+            return True  # keep running only when explicitly started with --tray
+        self._quit_completely()
+        return False
+
+    def _quit_completely(self) -> None:
+        self._quitting = True
+        self._stop_tray()
+        if self._held:
+            self._held = False
+            self.release()
+        self.quit()
+
+    def _on_activate(self, _app) -> None:
+        if self._start_hidden:
+            self._start_tray()
+            if not self._held:
+                self._held = True
+                self.hold()
+            return
+
+        win = self._ensure_window()
+        win.present()
+
+    def _on_shutdown(self, _app) -> None:
+        self._stop_tray()
+
+
 # CLI entry point
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] in ("--help", "-h"):
         print(
-            "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
-            "       wropasi --diagnose  |  wropasi --version\n"
+            "usage: wropasi [options] [app-path]\n"
+            "       wropasi                    (open dashboard & system tray)\n"
+            "       wropasi --dashboard        (open dashboard window)\n"
+            "       wropasi --tray             (start minimized in system tray)\n"
+            "       wropasi <app-path>         (analyze a package file)\n"
+            "       wropasi --install  |  wropasi --uninstall\n"
+            "       wropasi --diagnose |  wropasi --version\n"
             "       wropasi --test <scenario-id>  |  wropasi --test list"
         )
         sys.exit(0)
@@ -1053,7 +1399,7 @@ def main():
         sys.exit(0)
 
     if len(sys.argv) >= 2 and sys.argv[1] == "--uninstall":
-        print("removing wropasi <")
+        print("> removing wropasi")
         desktop_uninstall()
         sys.exit(0)
 
@@ -1085,14 +1431,13 @@ def main():
         app = WropasiApp(filepath=fake_path, test_system_info=fake_sinfo)
         sys.exit(app.run(sys.argv[:1]))
 
-    if len(sys.argv) < 2:
-        print(
-            "usage: wropasi <app-path>  |  wropasi --install  |  wropasi --uninstall\n"
-            "       wropasi --diagnose  |  wropasi --version\n"
-            "       wropasi --test <scenario-id>  |  wropasi --test list",
-            file=sys.stderr,
-        )
-        sys.exit(1)
+    if len(sys.argv) < 2 or sys.argv[1] == "--dashboard":
+        app = WropasiDashboardApp(start_hidden=False)
+        sys.exit(app.run(sys.argv[:1]))
+
+    if sys.argv[1] == "--tray":
+        app = WropasiDashboardApp(start_hidden=True)
+        sys.exit(app.run(sys.argv[:1]))
 
     if sys.argv[1] == "--":
         if len(sys.argv) < 3:

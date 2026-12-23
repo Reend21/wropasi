@@ -12,7 +12,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
 from ..i18n import _
-from ..system import PM_DISPLAY, is_arch_compatible
+from ..system import PM_DISPLAY, get_native_search_cmd, is_arch_compatible, is_package_installed
 
 
 def escape_markup(text: str) -> str:
@@ -50,6 +50,7 @@ class Action:
     dialog_body: str = ""
     fallback_command: str = ""
     danger: bool = False   # marks action as risky / not recommended
+    matched_arch: str = "" # set on arch-mismatch repo searches
 
 
 # Analysis result of a format handler
@@ -60,6 +61,64 @@ class FormatResult:
     close_label: str = ""
     close_suggested: bool = False
     pkg_arch: str | None = None
+
+
+_REVERSE_DNS_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+){2,}$", re.I)
+_REVERSE_DNS_TLDS = frozenset({
+    "com", "org", "net", "io", "dev", "app", "me", "co", "de", "fr", "uk", "ru",
+    "jp", "nl", "ch", "se", "no", "fi", "it", "es", "pl", "be", "at", "eu", "info",
+    "edu", "gov", "xyz", "tv", "cc", "im", "sh", "page", "site", "tech", "online",
+})
+_TRAILING_HASH_RE = re.compile(r"[-._](?:[0-9a-f]{7,40}|git[0-9a-f]*|r\d+)$", re.I)
+_TRAILING_PLATFORM_RE = re.compile(
+    r"[-._](?:linux|gnu|desktop|portable|appimage|bin|release|stable|nightly|beta|alpha|setup|installer)$",
+    re.I,
+)
+
+
+def prettify_package_name(raw_name: str) -> str:
+    """Return a clean human-readable display name for a package dialog.
+
+    For reverse-DNS identifiers (e.g. ``com.spotify.Client`` or
+    ``io.github.wropasi.App``), drops the leading TLD, replaces dots with
+    spaces, and capitalizes each word while preserving intentional casing
+    like ``VSCodium`` or ``VLC``. Also strips trailing random hex/build hashes.
+    """
+    text = (raw_name or "").strip()
+    if not text:
+        return text
+
+    def _cap(word: str) -> str:
+        # Preserve mixed-case / uppercase tokens like VSCodium, VLC, AppImage
+        if word.islower():
+            return word[0].upper() + word[1:]
+        return word
+
+    # Reverse-DNS identifiers: com.spotify.Client -> Spotify Client
+    if _REVERSE_DNS_RE.match(text):
+        segments = text.split(".")
+        if segments[0].lower() in _REVERSE_DNS_TLDS and len(segments) > 1:
+            segments = segments[1:]
+        words: list[str] = []
+        for seg in segments:
+            words.extend(p for p in re.split(r"[-_]+", seg) if p)
+        if words:
+            return " ".join(_cap(w) for w in words)
+
+    # Strip repeated trailing random hashes / build tags / platform markers
+    for _ in range(3):
+        cleaned = _TRAILING_HASH_RE.sub("", text)
+        cleaned = _TRAILING_PLATFORM_RE.sub("", cleaned)
+        if cleaned == text or not cleaned:
+            break
+        text = cleaned
+
+    # Replace underscores / hyphens with spaces for cleaner display
+    parts = [p for p in re.split(r"[-_]+", text) if p]
+    if not parts:
+        return raw_name.strip()
+
+    return " ".join(_cap(p) for p in parts)
 
 
 def clean_package_name(filepath: str, *, split_underscore: bool = False) -> str:
@@ -83,12 +142,27 @@ def build_store_search_actions(
     native_pm: str | None,
     system_info: dict,
     *,
+    include_repo_search: bool = True,
     include_flatpak: bool = True,
     include_snap: bool = True,
     search_arch: str | None = None,
+    matched_arch: str = "",
 ) -> list[Action]:
-    """Build standard Flathub, Snap Store, and manual web search fallback actions."""
+    """Build standard local repo search, Flathub, Snap Store, and web search actions."""
     actions: list[Action] = []
+
+    if include_repo_search and native_pm:
+        actions.append(
+            Action(
+                title=_("Search in System Repositories"),
+                subtitle=_("Look up this package in your distribution's local repositories"),
+                icon_name="system-search-symbolic",
+                action_type="repo_search",
+                payload=name,
+                fallback_command=get_native_search_cmd(name, system_info=system_info),
+                matched_arch=matched_arch,
+            )
+        )
 
     if include_flatpak and system_info.get("has_flatpak"):
         actions.append(
@@ -245,6 +319,8 @@ class NativeFormatHandler(BaseFormatHandler):
         elif native_pm == "xbps":
             repo_dir = shlex.quote(os.path.dirname(abs_path))
             fallback_cmd = f"sudo xbps-install -R {repo_dir} {shlex.quote(name)}"
+        elif native_pm == "apk":
+            fallback_cmd = f"sudo apk add --allow-untrusted {q_path}"
         else:
             fallback_cmd = f"pkcon install-local {q_path}"
 
@@ -273,15 +349,23 @@ class NativeFormatHandler(BaseFormatHandler):
             ),
         ]
 
+        already_installed = is_package_installed(name, system_info=system_info)
+        body = _(
+            "<b>{name}</b> is completely compatible with your system. "
+            "Go ahead and install it before you change your mind."
+        ).format(name=escape_markup(prettify_package_name(name)))
+        if already_installed:
+            body += "\n\n" + _(
+                "Note: <b>{name}</b> appears to already be installed on your system. "
+                "Installing it again may reinstall or update the existing package."
+            ).format(name=escape_markup(prettify_package_name(name)))
+
         return FormatResult(
             status=StatusInfo(
-                "emblem-ok-symbolic",
-                "success",
-                _("Miracle! This package actually works on your system."),
-                _(
-                    "<b>{name}</b> is completely compatible with your system. "
-                    "Go ahead and install it before you change your mind."
-                ).format(name=escape_markup(name)),
+                "dialog-information-symbolic" if already_installed else "emblem-ok-symbolic",
+                "warning" if already_installed else "success",
+                _("Already Installed on Your System") if already_installed else _("Miracle! This package actually works on your system."),
+                body,
             ),
             actions=actions,
             close_label=_("OK"),
@@ -297,9 +381,14 @@ class NativeFormatHandler(BaseFormatHandler):
         *,
         alien_filepath: str | None = None,
         search_arch: str | None = None,
+        matched_arch: str = "",
     ) -> list[Action]:
         actions = build_store_search_actions(
-            name, native_pm, system_info, search_arch=search_arch
+            name,
+            native_pm,
+            system_info,
+            search_arch=search_arch,
+            matched_arch=matched_arch,
         )
 
         if alien_filepath is not None:
@@ -337,7 +426,11 @@ class NativeFormatHandler(BaseFormatHandler):
         system_info: dict,
     ) -> FormatResult:
         actions = self._build_alternative_actions(
-            name, native_pm, system_info, search_arch=sys_arch
+            name,
+            native_pm,
+            system_info,
+            search_arch=sys_arch,
+            matched_arch=sys_arch,
         )
         return FormatResult(
             status=StatusInfo(
@@ -348,7 +441,7 @@ class NativeFormatHandler(BaseFormatHandler):
                     "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses <b>{sys_arch}</b>.\n"
                     "Although the package format matches your system, it cannot run natively on this CPU architecture."
                 ).format(
-                    name=escape_markup(name),
+                    name=escape_markup(prettify_package_name(name)),
                     pkg_arch=escape_markup(pkg_arch),
                     sys_arch=escape_markup(sys_arch),
                 ),
@@ -381,7 +474,7 @@ class NativeFormatHandler(BaseFormatHandler):
             "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks <b>{native}</b>.\n"
             "Trying to shove this into your system won't end well."
         ).format(
-            name=escape_markup(name),
+            name=escape_markup(prettify_package_name(name)),
             format=escape_markup(self.display_name),
             native=escape_markup(native_str),
         )

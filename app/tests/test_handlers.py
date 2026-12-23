@@ -17,8 +17,10 @@ from wropasi.handlers import (
     get_unknown_result,
     get_unsupported_result,
 )
+from wropasi.handlers.apk import AlpineApkHandler
 from wropasi.handlers.appimage import AppImageHandler
 from wropasi.handlers.deb import DebHandler
+from wropasi.handlers.eopkg import EopkgHandler
 from wropasi.handlers.flatpak import FlatpakBundleHandler, FlatpakRefHandler
 from wropasi.handlers.pacman import PKGBUILDHandler, PkgTarHandler
 from wropasi.handlers.pisi import PisiHandler
@@ -40,6 +42,8 @@ class HandlerResolutionTests(unittest.TestCase):
         self.assertIsInstance(get_handler("application/x-archlinux-pkgbuild"), PKGBUILDHandler)
         self.assertIsInstance(get_handler("application/x-pisi"), PisiHandler)
         self.assertIsInstance(get_handler("application/x-xbps"), XbpsHandler)
+        self.assertIsInstance(get_handler("application/x-eopkg"), EopkgHandler)
+        self.assertIsInstance(get_handler("application/x-alpine-apk"), AlpineApkHandler)
 
     def test_real_files_with_magic_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,7 +126,7 @@ class MetadataAndRegressionTests(unittest.TestCase):
             handler = XbpsHandler()
             res = handler.analyze(str(xbps_path), {"native_pm": "xbps", "arch": "x86_64"})
             self.assertEqual(res.pkg_arch, "aarch64")
-            self.assertIn("real-xbps-name", res.status.body)
+            self.assertIn("Real Xbps Name", res.status.body)
             self.assertEqual(res.status.css_class, "warning")  # arch mismatch
 
     def test_pkgtar_reads_dot_slash_pkginfo(self):
@@ -137,7 +141,7 @@ class MetadataAndRegressionTests(unittest.TestCase):
             handler = PkgTarHandler()
             res = handler.analyze(str(pkg_path), {"native_pm": "pacman", "arch": "x86_64"})
             self.assertEqual(res.pkg_arch, "any")
-            self.assertIn("real-arch-pkg", res.status.body)
+            self.assertIn("Real Arch Pkg", res.status.body)
             self.assertEqual(res.status.css_class, "success")
 
     def test_pisi_distinguishes_pisi_linux_and_solus(self):
@@ -157,6 +161,57 @@ class MetadataAndRegressionTests(unittest.TestCase):
 
             res_on_eopkg = handler.analyze(str(solus_pisi), {"native_pm": "eopkg", "arch": "x86_64"})
             self.assertEqual(res_on_eopkg.status.css_class, "success")
+
+    def test_eopkg_reads_metadata_xml(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            eopkg_path = Path(tmp) / "demo-1.0-1-x86_64.eopkg"
+            xml_data = (
+                "<PISI><Source><Name>real-solus-pkg</Name></Source>"
+                "<Package><Name>real-solus-pkg</Name><Architecture>x86_64</Architecture></Package></PISI>"
+            )
+            with zipfile.ZipFile(eopkg_path, "w") as zf:
+                zf.writestr("metadata.xml", xml_data)
+
+            self.assertIsInstance(get_handler(str(eopkg_path)), EopkgHandler)
+            handler = EopkgHandler()
+            res_ok = handler.analyze(str(eopkg_path), {"native_pm": "eopkg", "arch": "x86_64"})
+            self.assertEqual(res_ok.status.css_class, "success")
+            self.assertIn("Real Solus Pkg", res_ok.status.body)
+
+            res_bad = handler.analyze(str(eopkg_path), {"native_pm": "apt", "arch": "x86_64"})
+            self.assertEqual(res_bad.status.css_class, "warning")
+            self.assertIn("Solus", res_bad.status.body)
+
+    def test_alpine_apk_reads_pkginfo_and_rejects_android_apk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            alpine_path = Path(tmp) / "curl-8.5.0-r0.apk"
+            info_bytes = b"pkgname = real-alpine-pkg\narch = x86_64\n"
+            with tarfile.open(alpine_path, "w:gz") as tf:
+                ti = tarfile.TarInfo(".PKGINFO")
+                ti.size = len(info_bytes)
+                tf.addfile(ti, io.BytesIO(info_bytes))
+
+            self.assertIsInstance(get_handler(str(alpine_path)), AlpineApkHandler)
+            handler = AlpineApkHandler()
+            res_ok = handler.analyze(str(alpine_path), {"native_pm": "apk", "arch": "x86_64"})
+            self.assertEqual(res_ok.status.css_class, "success")
+            self.assertIn("Real Alpine Pkg", res_ok.status.body)
+
+            cmd_action = next(a for a in res_ok.actions if a.action_type == "command")
+            self.assertIn("sudo apk add --allow-untrusted", cmd_action.payload)
+
+            res_bad = handler.analyze(str(alpine_path), {"native_pm": "dnf", "arch": "x86_64"})
+            self.assertEqual(res_bad.status.css_class, "warning")
+            self.assertIn("Alpine Linux", res_bad.status.body)
+
+            # Android APK (ZIP with AndroidManifest.xml) must NOT route to Alpine handler
+            android_path = Path(tmp) / "sample-app.apk"
+            with zipfile.ZipFile(android_path, "w") as zf:
+                zf.writestr("AndroidManifest.xml", b"manifest")
+            self.assertIsNone(get_handler(str(android_path)))
+            unsupported = get_unsupported_result(str(android_path))
+            self.assertIsNotNone(unsupported)
+            self.assertIn("Android", unsupported.status.body)
 
     def test_pkgbuild_incompatible_respects_mock_system_info(self):
         with mock.patch("shutil.which", return_value="/usr/bin/makepkg"):

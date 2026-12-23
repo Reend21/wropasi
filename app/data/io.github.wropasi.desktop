@@ -1,11 +1,13 @@
 [Desktop Entry]
 Name=wropasi
-Comment=Wrong Package Silly! wropasi solves an UX problem about package management in modern distros
+Comment=Wrong Package Silly! wropasi solves a UX problem about package management in modern distros
 Exec=/usr/bin/wropasi %f
 Icon=io.github.wropasi
 Terminal=false
-NoDisplay=true
 Type=Application
-Categories=Settings;PackageManager;
-Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;paket;
-MimeType=application/vnd.debian.binary-package;application/x-rpm;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpakref;application/vnd.flatpak.ref;application/vnd.appimage;application/x-archlinux-package;application/x-archlinux-pkgbuild;application/x-pisi;application/x-xbps;
+NoDisplay=false
+StartupNotify=true
+StartupWMClass=io.github.wropasi.dashboard
+Categories=System;PackageManager;
+Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;paket;
+MimeType=application/vnd.debian.binary-package;application/x-rpm;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpakref;application/vnd.flatpak.ref;application/vnd.appimage;application/x-archlinux-package;application/x-archlinux-pkgbuild;application/x-pisi;application/x-xbps;application/x-eopkg;application/x-alpine-apk;

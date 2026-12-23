@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import re
 import shlex
-import urllib.parse
 
 from ..i18n import _
 from .base import (
@@ -15,6 +14,7 @@ from .base import (
     StatusInfo,
     build_store_search_actions,
     escape_markup,
+    prettify_package_name,
 )
 from ..system import get_native_install_cmd
 
@@ -67,7 +67,7 @@ class SnapHandler(BaseFormatHandler):
                     "Snap is installed on your system, so you can install this right away.\n"
                     "Note: local Snap packages need the <b>--dangerous</b> flag because they are "
                     "not verified by the Snap Store."
-                ).format(name=escape_markup(name)),
+                ).format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=actions,
             close_label=_("OK"),
@@ -116,7 +116,7 @@ class SnapHandler(BaseFormatHandler):
                     "<b>{name}</b> is a Snap package (.snap).\n"
                     "Your system does not have Snap installed to run it.\n"
                     "Snap is Canonical's universal package format that works across many Linux distributions."
-                ).format(name=escape_markup(name)),
+                ).format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=actions,
             close_label=_("OK"),
