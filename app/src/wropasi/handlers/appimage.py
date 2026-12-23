@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from ..i18n import _
-from .base import Action, BaseFormatHandler, FormatResult, StatusInfo, escape_markup
+from .base import Action, BaseFormatHandler, FormatResult, StatusInfo, escape_markup, prettify_package_name
 
 _APPIMAGE_LOGO = str(
     Path(__file__).resolve().parent.parent / "assets" / "appimage-logo.svg"
@@ -71,7 +71,7 @@ class AppImageHandler(BaseFormatHandler):
                     "work on virtually any Linux distro without throwing a tantrum. "
                     "You can run it directly or use <b>Gear Lever</b> to integrate it into "
                     "your desktop like a regular app."
-                ).format(name=escape_markup(name)),
+                ).format(name=escape_markup(prettify_package_name(name))),
                 alt_icon_names=(
                     "application-vnd.appimage",
                     "application-x-iso9660-appimage",

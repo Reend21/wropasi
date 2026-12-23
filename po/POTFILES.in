@@ -1,4 +1,6 @@
 app/src/wropasi/app.py
+app/src/wropasi/dashboard.py
+app/src/wropasi/tray.py
 app/src/wropasi/handlers/__init__.py
 app/src/wropasi/handlers/base.py
 app/src/wropasi/handlers/deb.py
@@ -9,3 +11,5 @@ app/src/wropasi/handlers/snap.py
 app/src/wropasi/handlers/pacman.py
 app/src/wropasi/handlers/pisi.py
 app/src/wropasi/handlers/xbps.py
+app/src/wropasi/handlers/eopkg.py
+app/src/wropasi/handlers/apk.py

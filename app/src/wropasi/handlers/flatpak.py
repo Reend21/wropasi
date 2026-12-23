@@ -14,6 +14,7 @@ from .base import (
     build_store_search_actions,
     clean_package_name,
     escape_markup,
+    prettify_package_name,
 )
 from ..system import get_native_install_cmd
 
@@ -64,7 +65,7 @@ class _FlatpakBaseHandler(BaseFormatHandler):
                 "emblem-ok-symbolic",
                 "success",
                 title,
-                body_template.format(name=escape_markup(name)),
+                body_template.format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=actions,
             close_label=_("OK"),
@@ -109,7 +110,7 @@ class _FlatpakBaseHandler(BaseFormatHandler):
                 "dialog-warning-symbolic",
                 "warning",
                 _("Flatpak is Missing"),
-                body_template.format(name=escape_markup(name)),
+                body_template.format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=actions,
             close_label=_("OK"),

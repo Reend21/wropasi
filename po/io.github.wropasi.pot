@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the wropasi package.
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: wropasi 0.1.0\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 21:26+0300\n"
+"POT-Creation-Date: 2026-12-19 23:12+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,170 +17,176 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app/src/wropasi/app.py:135 app/src/wropasi/app.py:399
+#: app/src/wropasi/app.py:139 app/src/wropasi/app.py:403
 msgid "System Information"
 msgstr ""
 
-#: app/src/wropasi/app.py:136
+#: app/src/wropasi/app.py:140 app/src/wropasi/tray.py:173
 msgid "About wropasi"
 msgstr ""
 
-#: app/src/wropasi/app.py:141
+#: app/src/wropasi/app.py:145
 msgid "Main Menu"
 msgstr ""
 
-#: app/src/wropasi/app.py:212
+#: app/src/wropasi/app.py:216
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: app/src/wropasi/app.py:247 app/src/wropasi/app.py:405
-#: app/src/wropasi/app.py:406
+#: app/src/wropasi/app.py:251 app/src/wropasi/app.py:409
+#: app/src/wropasi/app.py:410 app/src/wropasi/dashboard.py:502
+#: app/src/wropasi/dashboard.py:503
 msgid "Unknown"
 msgstr ""
 
-#: app/src/wropasi/app.py:283
+#: app/src/wropasi/app.py:287
 msgid "What can you do?"
 msgstr ""
 
-#: app/src/wropasi/app.py:288 app/src/wropasi/handlers/appimage.py:84
+#: app/src/wropasi/app.py:292 app/src/wropasi/handlers/appimage.py:84
 msgid "Close"
 msgstr ""
 
-#: app/src/wropasi/app.py:370
+#: app/src/wropasi/app.py:374
 msgid "⚠ Not recommended"
 msgstr ""
 
-#: app/src/wropasi/app.py:385 app/src/wropasi/app.py:826
+#: app/src/wropasi/app.py:389 app/src/wropasi/app.py:852
+#: app/src/wropasi/dashboard.py:1127
 msgid "Copy Command"
 msgstr ""
 
-#: app/src/wropasi/app.py:402
+#: app/src/wropasi/app.py:406
 msgid "Operating System"
 msgstr ""
 
-#: app/src/wropasi/app.py:409
+#: app/src/wropasi/app.py:413
 msgid "Distribution"
 msgstr ""
 
-#: app/src/wropasi/app.py:410
+#: app/src/wropasi/app.py:414 app/src/wropasi/dashboard.py:508
 msgid "Native Package Manager"
 msgstr ""
 
-#: app/src/wropasi/app.py:411
+#: app/src/wropasi/app.py:415 app/src/wropasi/dashboard.py:516
 msgid "CPU Architecture"
 msgstr ""
 
-#: app/src/wropasi/app.py:420
+#: app/src/wropasi/app.py:424
 msgid "Detected Package Managers"
 msgstr ""
 
-#: app/src/wropasi/app.py:428
+#: app/src/wropasi/app.py:432
 msgid "Runtimes & Tools"
 msgstr ""
 
-#: app/src/wropasi/app.py:441
+#: app/src/wropasi/app.py:445 app/src/wropasi/dashboard.py:536
+#: app/src/wropasi/dashboard.py:542 app/src/wropasi/dashboard.py:548
+#: app/src/wropasi/dashboard.py:690
 msgid "Installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:441
+#: app/src/wropasi/app.py:445
 msgid "Not installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:464
+#: app/src/wropasi/app.py:468
 msgid "Wrong Package Silly! Helps you handle unfamiliar Linux package formats."
 msgstr ""
 
-#: app/src/wropasi/app.py:475 app/src/wropasi/app.py:813
+#: app/src/wropasi/app.py:479 app/src/wropasi/app.py:839
 msgid "No Terminal Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:476 app/src/wropasi/app.py:814
+#: app/src/wropasi/app.py:480 app/src/wropasi/app.py:840
 msgid "Could not find a terminal emulator. Run this command manually:"
 msgstr ""
 
-#: app/src/wropasi/app.py:539
+#: app/src/wropasi/app.py:569
 msgid "Package Manager Not Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:540
+#: app/src/wropasi/app.py:570
 msgid "You can install the package manually via terminal:"
 msgstr ""
 
-#: app/src/wropasi/app.py:572
+#: app/src/wropasi/app.py:598
 msgid "Installation"
 msgstr ""
 
-#: app/src/wropasi/app.py:573
+#: app/src/wropasi/app.py:599
 msgid "You can install this package via terminal:"
 msgstr ""
 
-#: app/src/wropasi/app.py:589
+#: app/src/wropasi/app.py:615
 msgid "Alien Package Converter"
 msgstr ""
 
-#: app/src/wropasi/app.py:590
+#: app/src/wropasi/app.py:616
 msgid "Run this in your terminal and pray to the package gods:"
 msgstr ""
 
-#: app/src/wropasi/app.py:596 app/src/wropasi/handlers/__init__.py:215
-#: app/src/wropasi/handlers/__init__.py:227
-#: app/src/wropasi/handlers/__init__.py:240
-#: app/src/wropasi/handlers/base.py:287 app/src/wropasi/handlers/base.py:357
-#: app/src/wropasi/handlers/base.py:404 app/src/wropasi/handlers/flatpak.py:70
+#: app/src/wropasi/app.py:622 app/src/wropasi/dashboard.py:1128
+#: app/src/wropasi/handlers/__init__.py:243
+#: app/src/wropasi/handlers/__init__.py:255
+#: app/src/wropasi/handlers/__init__.py:268
+#: app/src/wropasi/handlers/base.py:289 app/src/wropasi/handlers/base.py:359
+#: app/src/wropasi/handlers/base.py:406 app/src/wropasi/handlers/flatpak.py:70
 #: app/src/wropasi/handlers/flatpak.py:115 app/src/wropasi/handlers/snap.py:73
 #: app/src/wropasi/handlers/snap.py:122 app/src/wropasi/handlers/pacman.py:249
 #: app/src/wropasi/handlers/pacman.py:276 app/src/wropasi/handlers/pisi.py:166
-#: app/src/wropasi/handlers/xbps.py:149
+#: app/src/wropasi/handlers/xbps.py:149 app/src/wropasi/handlers/eopkg.py:122
+#: app/src/wropasi/handlers/apk.py:142
 msgid "OK"
 msgstr ""
 
-#: app/src/wropasi/app.py:605
+#: app/src/wropasi/app.py:631
 msgid "Run AppImage?"
 msgstr ""
 
-#: app/src/wropasi/app.py:607
+#: app/src/wropasi/app.py:633
 #, python-brace-format
 msgid ""
 "wropasi will grant executable permission to <b>{name}</b> (if needed) and "
 "launch it directly."
 msgstr ""
 
-#: app/src/wropasi/app.py:617
+#: app/src/wropasi/app.py:643
 msgid "Remember my choice for this AppImage"
 msgstr ""
 
-#: app/src/wropasi/app.py:623
+#: app/src/wropasi/app.py:649
 msgid ""
 "Next time you open this file, it will launch directly without showing "
 "wropasi."
 msgstr ""
 
-#: app/src/wropasi/app.py:634 app/src/wropasi/app.py:713
+#: app/src/wropasi/app.py:660 app/src/wropasi/app.py:739
 msgid "Cancel"
 msgstr ""
 
-#: app/src/wropasi/app.py:635
+#: app/src/wropasi/app.py:661
 msgid "Run"
 msgstr ""
 
-#: app/src/wropasi/app.py:645 app/src/wropasi/app.py:675
+#: app/src/wropasi/app.py:671 app/src/wropasi/app.py:701
 msgid "File Not Found"
 msgstr ""
 
-#: app/src/wropasi/app.py:646 app/src/wropasi/app.py:676
+#: app/src/wropasi/app.py:672 app/src/wropasi/app.py:702
 msgid "The AppImage file could not be found on disk."
 msgstr ""
 
-#: app/src/wropasi/app.py:656
+#: app/src/wropasi/app.py:682
 msgid "Launch Failed"
 msgstr ""
 
-#: app/src/wropasi/app.py:657
+#: app/src/wropasi/app.py:683
 #, python-brace-format
 msgid "Could not run the AppImage: {error}"
 msgstr ""
 
-#: app/src/wropasi/app.py:695
+#: app/src/wropasi/app.py:721
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -189,7 +195,7 @@ msgid ""
 "Flatpak from Flathub."
 msgstr ""
 
-#: app/src/wropasi/app.py:702
+#: app/src/wropasi/app.py:728
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -198,83 +204,729 @@ msgid ""
 "on your system yet."
 msgstr ""
 
-#: app/src/wropasi/app.py:709
+#: app/src/wropasi/app.py:735
 msgid "Gear Lever is Not Installed"
 msgstr ""
 
-#: app/src/wropasi/app.py:714
+#: app/src/wropasi/app.py:740
 msgid "View on Flathub"
 msgstr ""
 
-#: app/src/wropasi/app.py:716
+#: app/src/wropasi/app.py:742
 msgid "Install via Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:720 app/src/wropasi/app.py:735
+#: app/src/wropasi/app.py:746 app/src/wropasi/app.py:761
 #: app/src/wropasi/handlers/flatpak.py:83
 msgid "Install Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:729
+#: app/src/wropasi/app.py:755
 msgid "Install Gear Lever via Flatpak"
 msgstr ""
 
-#: app/src/wropasi/app.py:730
+#: app/src/wropasi/app.py:756
 msgid "Run this command in your terminal to install Gear Lever:"
 msgstr ""
 
-#: app/src/wropasi/app.py:740 app/src/wropasi/handlers/flatpak.py:88
+#: app/src/wropasi/app.py:766 app/src/wropasi/handlers/flatpak.py:88
 msgid "Flatpak Installation"
 msgstr ""
 
-#: app/src/wropasi/app.py:742 app/src/wropasi/handlers/flatpak.py:90
+#: app/src/wropasi/app.py:768 app/src/wropasi/handlers/flatpak.py:90
 msgid ""
 "No graphical software store or PackageKit service was found.\n"
 "You can install Flatpak via terminal with this command:"
 msgstr ""
 
-#: app/src/wropasi/app.py:759
+#: app/src/wropasi/app.py:785 app/src/wropasi/dashboard.py:1096
 msgid "Press Enter to close..."
 msgstr ""
 
-#: app/src/wropasi/app.py:827
+#: app/src/wropasi/app.py:853
 msgid "Got it"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:190
+#: app/src/wropasi/dashboard.py:45
+msgid ""
+"The .deb format is the native binary package format of Debian and its many "
+"derivatives, including Ubuntu, Linux Mint, Pop!_OS, elementary OS, Zorin OS, "
+"Kali Linux, and Raspberry Pi OS. Inside a .deb archive are control metadata "
+"(dependencies, maintainer scripts, architecture) and the filesystem payload "
+"installed via dpkg and managed through APT. On compatible systems, wropasi "
+"hands the package directly to your software center or gives you the exact "
+"apt command. On non-Debian distributions, wropasi checks CPU architecture, "
+"warns you before anything breaks, and guides you toward Flathub, Snap Store, "
+"or alien conversion when available."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:62
+msgid ""
+"RPM (RPM Package Manager) is the native package format used across Fedora, "
+"Red Hat Enterprise Linux, CentOS Stream, Rocky Linux, AlmaLinux, Nobara, and "
+"the openSUSE family (Tumbleweed, Leap, Slowroll). RPM packages embed "
+"cryptographic headers, dependency specs, and architecture metadata that DNF "
+"or Zypper resolves against system repositories. When opened on a matching "
+"system, wropasi offers GUI or terminal installation; on incompatible systems "
+"it explains the mismatch, guards against source RPM (.src.rpm) confusion, "
+"and suggests universal alternatives or alien conversion."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:79
+msgid ""
+"Flatpak is a distribution-independent sandboxing framework designed to run "
+"the same desktop application on almost any Linux system with consistent "
+"runtimes and permission isolation. wropasi handles both offline bundles "
+"(.flatpak) and remote installation references (.flatpakref). If Flatpak is "
+"already installed, it opens your software center or provides the exact "
+"flatpak install command. If Flatpak is missing, wropasi offers to install it "
+"for you via PackageKit or your native package manager."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:95
+msgid ""
+"Snap is Canonical's universal self-contained package format backed by the "
+"snapd daemon. Each .snap file is a read-only SquashFS image bundled with its "
+"dependencies and confinement policy, allowing it to work across Ubuntu and "
+"other distributions where snapd is enabled. wropasi detects whether snapd is "
+"present on your device: when available, it guides you to install the local "
+"snap with the appropriate flags; when missing, it explains how to enable "
+"snapd or find the app elsewhere."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:111
+msgid ""
+"AppImage is a portable single-file application format that requires no root "
+"permissions or system-wide installation—you simply mark the file executable "
+"and run it. Because new users often double-click an AppImage expecting a "
+"wizard, wropasi explains what it is, lets you launch it directly (setting "
+"only the safe user execute bit), optionally remembers trusted files using "
+"SHA-256 tamper verification, and integrates smoothly with Gear Lever for "
+"desktop menu management."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:126
+msgid ""
+"Arch Linux and its derivatives—Manjaro, EndeavourOS, CachyOS, Garuda, Artix, "
+"and BlackArch—use compressed tar archives ending in .pkg.tar.zst (or "
+"legacy .xz/.gz/.bz2) containing a .PKGINFO manifest. Pacman manages these "
+"packages directly with rolling-release dependencies. wropasi inspects the "
+"package metadata (even inside zstd archives), validates CPU architecture, "
+"and offers sudo pacman -U on Arch-based systems or clear alternatives "
+"everywhere else."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:141
+msgid ""
+"A PKGBUILD is not a precompiled binary package—it is a shell build recipe "
+"used by makepkg and the Arch User Repository (AUR) to download source code, "
+"verify checksums, compile software, and produce a pacman-installable "
+"archive. wropasi warns users to always inspect PKGBUILD files before running "
+"them, shows the makepkg -si workflow on Arch systems, and explains why these "
+"scripts cannot be installed on other distros."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:155
+msgid ""
+"The .pisi format is a ZIP-based package containing a metadata.xml descriptor "
+"and payload files, originally created for Pardus and actively used by Pisi "
+"Linux as well as older Solus releases. wropasi reads metadata.xml to "
+"distinguish whether a .pisi archive belongs to Pisi Linux or Solus, ensuring "
+"you never accidentally receive a compatible badge for the wrong ecosystem."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:169
+msgid ""
+"eopkg is the modern evolution of the PiSi package format used exclusively by "
+"Solus Linux. Like .pisi, an .eopkg file is a structured archive containing "
+"XML metadata (name, release, architecture, and dependencies). On Solus, "
+"wropasi provides the sudo eopkg it installation path and software center "
+"handoff; on other systems it clearly explains the incompatibility and points "
+"to universal alternatives."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:183
+msgid ""
+"XBPS (X Binary Package System) is the fast, independent package manager "
+"designed for Void Linux on both glibc and musl architectures. An .xbps file "
+"is a compressed tar archive containing a props.plist metadata file. wropasi "
+"parses props.plist (supporting zstd archives as well), handles musl "
+"architecture tokens, and prepares the proper local-repository xbps-install "
+"-R command on Void."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:197
+msgid ""
+"Alpine Linux uses lightweight .apk archives (concatenated gzip/tar streams "
+"with a .PKGINFO manifest) tailored for minimal, security-oriented, and "
+"container-based systems powered by musl libc and BusyBox. Because Android "
+"also uses the .apk extension, wropasi inspects the archive contents to "
+"reliably separate Alpine packages from Android APKs (ZIP archives containing "
+"AndroidManifest.xml)."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:210
+msgid ""
+"Flatpak is the most widely adopted universal desktop packaging system on "
+"Linux. Installing Flatpak enables access to Flathub, where thousands of "
+"modern apps are shipped in isolated sandboxes with up-to-date dependencies. "
+"Whenever a downloaded .deb, .rpm, or other native package does not match "
+"your distribution, Flatpak is usually the safest and easiest alternative."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:216
+msgid ""
+"Snapd is the background service required to install and run Snap packages "
+"from the Snap Store. Many commercial and open-source Linux applications "
+"publish official Snap builds that auto-update in the background across "
+"distributions. Installing snapd lets you handle .snap files and search the "
+"Snap Store directly when no native or Flatpak build is available."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:222
+msgid ""
+"Alien is a command-line converter that attempts to translate binary packages "
+"between .deb and .rpm formats. It is intended as a last-resort fallback when "
+"neither a native package, Flatpak, Snap, nor AppImage exists. Because "
+"library names and maintainer scripts differ across distributions, converted "
+"packages may need manual adjustments and should always be used with caution."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:228
+msgid ""
+"Distrobox lets you run almost any Linux distribution inside a tightly "
+"integrated container using Podman or Docker. Unlike isolated VMs, apps "
+"installed inside a Distrobox container can share your home directory, "
+"display, audio, and even export launchers straight to your desktop menu. It "
+"is the cleanest way to run an incompatible .deb, .rpm, or Arch package "
+"without modifying your host system."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:234
+msgid ""
+"Toolbx creates interactive container environments designed especially for "
+"Fedora Silverblue and other immutable Linux desktops, though it works on "
+"traditional distributions too. It lets you install CLI tools and development "
+"packages in a separate user-space container while keeping your base "
+"operating system clean and reproducible."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:239
+msgid ""
+"PackageKit provides a unified D-Bus service and the pkcon command-line "
+"utility that sit on top of your distribution's native package manager (APT, "
+"DNF, Zypper, Pacman, and more). Graphical software centers and wropasi "
+"itself rely on PackageKit to query, install, and manage packages "
+"consistently without needing distribution-specific GUI frontends."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:245
+msgid ""
+"GNOME Software is a user-friendly graphical app store that supports "
+"PackageKit native repositories, local .deb/.rpm files, Flatpak, and (with "
+"plugins) Snap. Installing it gives you a complete visual interface that "
+"wropasi can hand compatible packages and companion tool installations over "
+"to."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:250
+msgid ""
+"Gear Lever is a dedicated utility for managing AppImage files. It moves "
+"AppImages into a single folder, sets executable permissions safely, extracts "
+"icons, creates desktop menu entries, and supports in-place updates. It is "
+"installed from Flathub via Flatpak and integrates directly with wropasi's "
+"AppImage dialog."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:363
+msgid "Refresh System Information"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:370 app/src/wropasi/tray.py:189
+msgid "Quit wropasi"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:384 app/src/wropasi/dashboard.py:452
+msgid "System"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:390 app/src/wropasi/dashboard.py:453
+msgid "Tools"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:396 app/src/wropasi/dashboard.py:454
+#: app/src/wropasi/tray.py:164
+msgid "Settings"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:402
+msgid "About"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:456
+msgid "System information refreshed"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:473
+msgid "Your System & Supported Package Formats"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:480
+msgid ""
+"wropasi inspects your Linux environment in real time without relying on "
+"stale caches. Below you can see the native package manager detected on this "
+"device, available universal ecosystems, and a complete breakdown of every "
+"package format wropasi understands—along with how each one interacts with "
+"your system."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:495
+msgid "Detected System Environment"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:497
+msgid ""
+"These values are probed dynamically each time you open wropasi so that newly "
+"installed tools like Flatpak, Snap, Alien, or Gear Lever are recognized "
+"immediately."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:510
+msgid ""
+"Primary package management system detected from /etc/os-release and "
+"available binaries."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:518
+msgid ""
+"Used to verify that downloaded .deb, .rpm, .pkg.tar.*, .xbps, .pisi, .eopkg, "
+"and .apk packages match your processor before installation."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:525
+msgid "PackageKit Service"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:527
+msgid ""
+"Allows wropasi and graphical app stores to install packages and companion "
+"tools cleanly over D-Bus without hardcoding a single distribution frontend."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:530
+msgid "Available"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:530
+msgid "Not detected"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:534
+msgid "Flatpak Support"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:535
+msgid ""
+"Enables installing sandboxed desktop applications from Flathub "
+"and .flatpak/.flatpakref files."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:536 app/src/wropasi/dashboard.py:542
+#: app/src/wropasi/dashboard.py:548
+msgid "Missing"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:540
+msgid "Snap Support"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:541
+msgid ""
+"Enables opening local .snap images and searching the Snap Store when snapd "
+"is installed."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:546
+msgid "Alien Converter"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:547
+msgid ""
+"Optional command-line utility for converting between .deb and .rpm packages "
+"in desperate situations."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:563
+msgid "Supported Package Managers & Formats"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:565
+msgid ""
+"Click any format below to read a detailed explanation of which Linux "
+"distributions use it, what is inside the package file, and how wropasi "
+"handles it on your system."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:574
+msgid "Universal"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:577
+msgid "Tool Missing"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:580
+msgid "Compatible"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:583
+msgid "Foreign Format"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:626
+msgid "Companion Package Management Tools"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:633
+msgid ""
+"Linux offers several complementary ecosystems beyond your distribution's "
+"default package manager. When you download a package built for another "
+"distro, having tools like Flatpak, Snapd, Distrobox, Toolbx, Alien, or "
+"PackageKit ready allows wropasi to guide you to a working solution "
+"immediately.\n"
+"\n"
+"Use the buttons below to download and install these tools through PackageKit "
+"(with automatic fallback to your graphical software center or terminal if "
+"PackageKit is not currently running)."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:648
+#, python-brace-format
+msgid "Install Missing Tools via PackageKit ({count})"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:659
+msgid "Install Companion Tools"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:665
+msgid ""
+"All recommended PackageKit companion tools are already installed on your "
+"system."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:675
+msgid "Available Tools"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:677
+msgid ""
+"Each entry explains what the tool does, why it matters for cross-distro "
+"package compatibility, and lets you install it directly with PackageKit."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:685
+#, python-brace-format
+msgid "Package: {pkg}"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:692
+msgid "Install"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:692
+msgid "Install (Flatpak)"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:700 app/src/wropasi/dashboard.py:708
+#, python-brace-format
+msgid "Install {name}"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:710
+msgid ""
+"Gear Lever is installed from Flathub via Flatpak. Run this command in your "
+"terminal to install it:"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:746
+msgid "Copy terminal command"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:771
+msgid "System Tray & Startup Behavior"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:773
+msgid ""
+"Control how wropasi stays accessible in the background so you can inspect "
+"your system, install missing package tools, or adjust desktop associations "
+"at any time."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:779
+msgid "Keep running in the system tray"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:781
+msgid ""
+"When enabled, closing this window hides wropasi to your desktop panel's "
+"system tray instead of exiting completely. You can always quit from the tray "
+"menu or the header bar button."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:791
+msgid "Start automatically in the system tray on login"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:793
+msgid ""
+"Creates a lightweight XDG autostart entry (~/.config/autostart/"
+"io.github.wropasi.tray.desktop) so wropasi starts minimized in the tray "
+"every time you sign in to your desktop session."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:810
+msgid "Desktop & MIME Type Integration"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:812
+msgid ""
+"wropasi registers custom MIME types and default handlers so double-"
+"clicking .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, "
+"PKGBUILD, .pisi, .eopkg, .xbps, and .apk files in your file manager opens "
+"wropasi automatically."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:819
+msgid "Registered Package Associations"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:821
+#, python-brace-format
+msgid ""
+"{ok} of {total} supported MIME types currently point to wropasi. Desktop "
+"entry: {desktop}. MIME database XML: {mime}."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:826 app/src/wropasi/dashboard.py:827
+msgid "installed"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:826 app/src/wropasi/dashboard.py:827
+msgid "missing"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:832
+msgid "Register / Repair"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:843
+msgid "Trusted AppImage Files"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:845
+msgid ""
+"When you choose 'Remember my choice' for an AppImage, wropasi stores both "
+"its path and its SHA-256 checksum. If the file is ever modified or replaced, "
+"trust is automatically revoked for your security."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:851
+msgid "Remembered AppImages"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:852
+#, python-brace-format
+msgid "Currently trusting {count} AppImage file(s)."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:855
+msgid "Clear List"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:874
+msgid "System tray enabled"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:874
+msgid "System tray disabled"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:884
+msgid "Autostart on login enabled"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:884
+msgid "Autostart on login disabled"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:887
+#, python-brace-format
+msgid "Failed to update autostart: {err}"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:893
+msgid "Desktop and MIME integration updated"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:895
+#, python-brace-format
+msgid "Integration update failed: {err}"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:901
+#, python-brace-format
+msgid "Cleared {count} trusted AppImage entry/entries"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:927
+#, python-brace-format
+msgid "Version {ver} • GPL-3.0 License"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:935
+msgid ""
+"wropasi solves one of the most confusing UX problems for modern Linux "
+"desktops: accidentally downloading a package built for a different "
+"distribution. Instead of silently opening an archive manager or a generic "
+"'Open With' chooser, wropasi explains clearly what went wrong and guides you "
+"toward a real, working way to get the software you want."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:948
+msgid "How wropasi Works"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:951
+msgid "1. Inform the User"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:953
+msgid ""
+"First, wropasi identifies the package format and checks both your native "
+"package manager and CPU architecture. If the file is incompatible, it "
+"explains the mismatch clearly with friendly language and visual indicators "
+"so you immediately understand why it cannot be installed directly."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:963
+msgid "2. Guide the User"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:965
+msgid ""
+"Next, instead of leaving you stranded, wropasi offers tailored next steps: "
+"searching Flathub or Snap Store, running compatible packages via PackageKit "
+"or your software center, converting .deb/.rpm files with alien when "
+"appropriate, safely launching AppImages (or Gear Lever), and searching the "
+"web for a matching installer."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:976
+msgid "Project & Links"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:978
+msgid "GitHub Repository"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:990
+msgid "Report a Bug or Suggest a Feature"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1002
+msgid "License & Full Credits"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1003
+msgid ""
+"Open the standard Adwaita About dialog with version, license, and project "
+"details."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1023
+msgid ""
+"Wrong Package Silly! Solves a UX problem about package management on modern "
+"Linux distributions."
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1052
+#, python-brace-format
+msgid "Opened software center for {pkg}"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1061
+msgid ""
+"PackageKit session bus did not respond. You can install the selected "
+"package(s) using this command in your terminal:"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1075
+msgid "PackageKit installation request sent"
+msgstr ""
+
+#: app/src/wropasi/dashboard.py:1137
+msgid "Copied to clipboard"
+msgstr ""
+
+#: app/src/wropasi/tray.py:137
+msgid "Open wropasi"
+msgstr ""
+
+#: app/src/wropasi/tray.py:146
+msgid "System & Supported Formats"
+msgstr ""
+
+#: app/src/wropasi/tray.py:155
+msgid "Package Management Tools"
+msgstr ""
+
+#: app/src/wropasi/tray.py:309
+msgid "Linux package compatibility assistant — click to open"
+msgstr ""
+
+#: app/src/wropasi/handlers/__init__.py:212
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is an RPM source package meant for building packages from "
 "source, not for direct desktop installation."
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:196
+#: app/src/wropasi/handlers/__init__.py:218
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system "
 "installers, not for regular user systems."
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:202
+#: app/src/wropasi/handlers/__init__.py:224
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is a Flatpak repository configuration file, not an application "
 "package. Add it with <b>flatpak remote-add</b> or your software center."
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:212
+#: app/src/wropasi/handlers/__init__.py:230
+#, python-brace-format
+msgid ""
+"<b>{ext}</b> is an Android application package, not a native Linux package. "
+"Support for Android APKs is planned for a future release."
+msgstr ""
+
+#: app/src/wropasi/handlers/__init__.py:240
 msgid "Unsupported Package Variant"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:229
+#: app/src/wropasi/handlers/__init__.py:257
 msgid "(no extension)"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:234
+#: app/src/wropasi/handlers/__init__.py:262
 msgid "What on earth is this?"
 msgstr ""
 
-#: app/src/wropasi/handlers/__init__.py:236
+#: app/src/wropasi/handlers/__init__.py:264
 #, python-brace-format
 msgid ""
 "We don't recognize the <b>{ext}</b> format. If this is our blunder, our "
@@ -306,63 +958,63 @@ msgstr ""
 msgid "Hunt for a compatible installer across the wild internet"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:253 app/src/wropasi/handlers/flatpak.py:39
+#: app/src/wropasi/handlers/base.py:255 app/src/wropasi/handlers/flatpak.py:39
 msgid "Open with Software Center"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:254 app/src/wropasi/handlers/flatpak.py:40
+#: app/src/wropasi/handlers/base.py:256 app/src/wropasi/handlers/flatpak.py:40
 msgid "Hand the file over to your GUI software center or PackageKit"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:258 app/src/wropasi/handlers/flatpak.py:44
+#: app/src/wropasi/handlers/base.py:260 app/src/wropasi/handlers/flatpak.py:44
 msgid "Software Center Vanished"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:260 app/src/wropasi/handlers/flatpak.py:46
+#: app/src/wropasi/handlers/base.py:262 app/src/wropasi/handlers/flatpak.py:46
 msgid ""
 "Neither PackageKit session bus nor any graphical software store wanted to "
 "talk to us.\n"
 "You can still install the package yourself via terminal:"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:266
+#: app/src/wropasi/handlers/base.py:268
 msgid "Install via Terminal"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:271 app/src/wropasi/handlers/flatpak.py:57
+#: app/src/wropasi/handlers/base.py:273 app/src/wropasi/handlers/flatpak.py:57
 #: app/src/wropasi/handlers/snap.py:52
 msgid "Terminal Installation"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:272 app/src/wropasi/handlers/flatpak.py:58
+#: app/src/wropasi/handlers/base.py:274 app/src/wropasi/handlers/flatpak.py:58
 msgid "Run this command in your terminal to install the package:"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:280
+#: app/src/wropasi/handlers/base.py:282
 msgid "Miracle! This package actually works on your system."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:282
+#: app/src/wropasi/handlers/base.py:284
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is completely compatible with your system. Go ahead and "
 "install it before you change your mind."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:318
+#: app/src/wropasi/handlers/base.py:320
 msgid "Convert with alien (Desperate times only)"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:320
+#: app/src/wropasi/handlers/base.py:322
 #, python-brace-format
 msgid "Mutate the package to {target} format (May work, may summon demons)"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:346
+#: app/src/wropasi/handlers/base.py:348
 msgid "Wrong Architecture!"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:348
+#: app/src/wropasi/handlers/base.py:350
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses "
@@ -371,12 +1023,13 @@ msgid ""
 "this CPU architecture."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:372 app/src/wropasi/handlers/pisi.py:131
-#: app/src/wropasi/handlers/xbps.py:122
+#: app/src/wropasi/handlers/base.py:374 app/src/wropasi/handlers/pisi.py:131
+#: app/src/wropasi/handlers/xbps.py:122 app/src/wropasi/handlers/eopkg.py:95
+#: app/src/wropasi/handlers/apk.py:115
 msgid "unknown"
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:381
+#: app/src/wropasi/handlers/base.py:383
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks "
@@ -384,15 +1037,17 @@ msgid ""
 "Trying to shove this into your system won't end well."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:390 app/src/wropasi/handlers/pisi.py:152
-#: app/src/wropasi/handlers/xbps.py:135
+#: app/src/wropasi/handlers/base.py:392 app/src/wropasi/handlers/pisi.py:152
+#: app/src/wropasi/handlers/xbps.py:135 app/src/wropasi/handlers/eopkg.py:108
+#: app/src/wropasi/handlers/apk.py:128
 #, python-brace-format
 msgid ""
 "Also, this package is built for <b>{pkg_arch}</b>, whereas your device uses "
 "<b>{sys_arch}</b>."
 msgstr ""
 
-#: app/src/wropasi/handlers/base.py:400 app/src/wropasi/handlers/pacman.py:268
+#: app/src/wropasi/handlers/base.py:402 app/src/wropasi/handlers/pacman.py:268
+#: app/src/wropasi/handlers/eopkg.py:118 app/src/wropasi/handlers/apk.py:138
 msgid "Wrong Package, Silly!"
 msgstr ""
 
@@ -594,4 +1249,20 @@ msgstr ""
 
 #: app/src/wropasi/handlers/xbps.py:145
 msgid "You're swimming in dark waters!"
+msgstr ""
+
+#: app/src/wropasi/handlers/eopkg.py:99
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a <b>Solus</b> package (.eopkg), but your system speaks "
+"<b>{native}</b>.\n"
+"Trying to force this onto your system won't end well."
+msgstr ""
+
+#: app/src/wropasi/handlers/apk.py:119
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is an <b>Alpine Linux</b> package (.apk), but your system "
+"speaks <b>{native}</b>.\n"
+"Trying to force this onto your system won't end well."
 msgstr ""

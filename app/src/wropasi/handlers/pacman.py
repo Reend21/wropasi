@@ -21,6 +21,7 @@ from .base import (
     StatusInfo,
     build_store_search_actions,
     escape_markup,
+    prettify_package_name,
 )
 
 
@@ -231,7 +232,7 @@ class PKGBUILDHandler(BaseFormatHandler):
                     "<b>{name}</b> is an Arch Linux PKGBUILD source recipe.\n"
                     "makepkg is available on your system, so you can build and "
                     "install it right here."
-                ).format(name=escape_markup(name)),
+                ).format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=[
                 Action(
@@ -270,7 +271,7 @@ class PKGBUILDHandler(BaseFormatHandler):
                     "<b>{name}</b> is an Arch Linux PKGBUILD source recipe, "
                     "but your system does not use Pacman or makepkg.\n"
                     "This can only be built on an Arch-based system."
-                ).format(name=escape_markup(name)),
+                ).format(name=escape_markup(prettify_package_name(name))),
             ),
             actions=actions,
             close_label=_("OK"),

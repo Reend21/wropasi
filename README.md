@@ -6,25 +6,25 @@
   <img src="https://img.shields.io/github/license/Reend21/wropasi">
 </p>
 
-> wropasi is currently in alpha state. Which means still got a long way for stable release. Contributes will be appreciated.
+> wropasi is currently in alpha state, which means it still has a long way to go before a stable release. Contributions are appreciated.
 
-wropasi, is an utility that solves an UX problem for the modern and user friendly Linux distributions.
+wropasi is a utility that solves a UX problem for modern and user-friendly Linux distributions.
 
 ## What does this software actually do?
 
-Let me explain, in a regular Linux distribution, when you download a package that doesn't compatible with your package manager (installing .rpm on Linux Mint for an example) then if you try to install it, it will open the app selection dialog that connected to your desktop enviroment or just will open your archive manager.
+Let me explain: on a regular Linux distribution, when you download a package that isn't compatible with your package manager (for example, trying to install an `.rpm` on Linux Mint), opening it either triggers the app selection dialog of your desktop environment or simply opens your archive manager.
 
-And this can be confusing for an new Linux user, because on Windows or MacOS you just work with a single package management. This is a problem because Linux has so many package maneger and package format. wropasi targets to solve this UX problem.
+This can be confusing for a new Linux user, because on Windows or macOS you usually work with a single package management system. On Linux, however, there are many package managers and package formats. wropasi aims to solve this UX problem.
 
-## How does wropasi solves the problem?
+## How does wropasi solve the problem?
 
-wropasi, approach the problem with 2 simple method: **Inform the User** and **Guide the User**
+wropasi approaches the problem with 2 simple methods: **Inform the User** and **Guide the User**.
 
 ### Inform the User
-We first want to inform the user that installed package isn't compatible with their system. wropasi will inform the user with nice and understandable text and symbolic image on an Adwaita dialog. Now the user knows that their system can't install the current package. But without any **Guide**, means leaving the user in the lurch.
+We first want to inform the user that the downloaded package isn't compatible with their system. wropasi informs the user with clear, friendly text and a symbolic icon on an Adwaita dialog. Now the user knows that their system can't install the current package. However, informing without **guiding** means leaving the user in the lurch.
 
 ### Guide the User
-After the inform, now we give a few options to the user with the package, according to their native package management and the package format that they currently trying to install. Searching the package in distributions repositories, searching on flatpak or snap, converting to .deb & .rpm with alien and a few other for other package management. With this method, now the user informed and knows what to do.
+After informing the user, we give a few options based on their native package manager and the package format they are trying to install: searching for the package on Flathub or the Snap Store, converting between `.deb` and `.rpm` with `alien`, searching the web for a compatible installer, and offering tailored actions for other package managers. With this method, the user is both informed and knows what to do next.
 
 ## Screenshots
 
@@ -45,18 +45,18 @@ Wropasi supports very few package managers. Lets take a look at them.
   
 ## Development
 
-wropasi is currently in **alpha** state, which means the app is working but i need to **finish localization integration**, **properly check all the both Turkish and English strings** and **package it to .deb and .rpm packages.** Then we can talk about an stable release.
+wropasi is currently in **alpha** state, which means the app is working, but I need to **finish localization integration**, **properly review all Turkish and English strings**, and **package it as `.deb` and `.rpm` packages**. After that, we can talk about a stable release.
 
-You wanna contribute? I love you dude! You can check the [Contribution Guide](CONTRIBUTE.md) for that.
+Want to contribute? Check out the [Contribution Guide](CONTRIBUTE.md).
 
-Found a thing? If you can fix yourself own, just make an pull request properly. If you cant just create a issue.
+Found a bug? If you can fix it yourself, open a pull request. If you can't, just create an issue.
 
 ### Testing & Local Installation
 
 #### Prerequisites
-- Make sure you have these first:
+Make sure you have these first:
 - Python 3.10+
-- GTK 4& Libadwaita
+- GTK 4 & Libadwaita
 - PyGObject
 - xdg-utils (`xdg-mime`)
 
@@ -69,22 +69,30 @@ cd wropasi
 PYTHONPATH=app/src python3 -m wropasi --install
 ```
 
-Make sure `~/.local/bin` is in your `PATH`. Once installed, running supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`) in your file manager will open `wropasi`, or you can run the packages via terminal with:
+Make sure `~/.local/bin` is in your `PATH`. Once installed, running supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`, `.pisi`, `.eopkg`, `.xbps`, `.apk`) in your file manager will open `wropasi`, or you can run them via terminal:
 
 ```bash
 wropasi /path/to/package.deb
 ```
 
-#### running test scenarios
+You can also open the dashboard, start in the system tray, or run diagnostics:
+
+```bash
+wropasi --dashboard
+wropasi --tray
+wropasi --diagnose
+```
+
+#### Running Test Scenarios
 To preview all UI dialogs and compatibility states without installing or creating package files:
 
 ```bash
 PYTHONPATH=app/src python3 -m wropasi --test list
 PYTHONPATH=app/src python3 -m wropasi --test <scenario-id>
 ```
-(if you already installed wropasi, just use wropasi --test <>)
+*(If you already installed wropasi, just use `wropasi --test <scenario-id>`.)*
 
-#### uninstall
+#### Uninstall
 To remove all locally installed files, MIME associations, and user data:
 
 ```bash
@@ -94,41 +102,41 @@ wropasi --uninstall
 
 ## Large Language Model (AI) Usage Disclosure
 
-Yes, i did use Large Language Models (AI) for this project. So you can call this project aislop if you want. But firstly, lets take a look that where and which AI models that we use in this software.
+Yes, I did use Large Language Models (AI) for this project. You can call this project AI slop if you want, but first let's take a look at where and which AI models were used in this software.
 
-### Which AI models used?
+### Which AI models were used?
 
-These AI models used in this project:
+These AI models were used in this project:
 
 - Gemini 3.8 Flash
 - Gemini 4 Hydrogen
 - Claude Sonnet & Opus 5.5
 - Deepseek Flash V4.1
 
-These AI model interfaces used in this project:
+These AI model interfaces were used in this project:
 
 - Antigravity (agy)
 - Opencode
 
-### Which parts created by the AI models in this project?
+### Which parts were created by the AI models in this project?
 
-    - Obviously, the source code of the software
-    - project tree
-    - Localization Integration (i18n)
-    - All thingies in **po** and **app** dirs
+- Obviously, the source code of the software
+- Project tree
+- Localization integration (i18n)
+- Files in the **po** and **app** directories
 
-### Which parts did not created by the AI models in this project?
+### Which parts were not created by the AI models in this project?
 
-    - Basic algorithm of the software (Inform and Guide)
-    - Logo
-    - This README file
-    - Javascript Prototype
-    - All strings in the project
-    - Turkish and English localization
-    - .rpm and .deb packages of the software
+- Basic algorithm of the software (Inform and Guide)
+- Logo
+- This README file
+- JavaScript prototype
+- All strings in the project
+- Turkish and English localization
+- `.rpm` and `.deb` packages of the software
 
-and thats it.
+And that's it.
 
 ## License
-This software absolutely gives no warranty.
-wropasi is licensed under GPL-3.0 License. Check the LICENSE file for more information.
+This software comes with absolutely no warranty.
+wropasi is licensed under the GPL-3.0 License. Check the [LICENSE](LICENSE) file for more information.

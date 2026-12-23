@@ -276,5 +276,250 @@ class SoftwareStoreFallbackTests(unittest.TestCase):
         fake_win._show_command_dialog.assert_called_once()
 
 
+class DashboardAndSettingsTests(unittest.TestCase):
+    def test_settings_and_autostart_roundtrip_isolated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config_home = Path(tmp) / "config"
+            data_home = Path(tmp) / "data"
+            bin_dir = Path(tmp) / "bin"
+            with mock.patch.dict(
+                os.environ,
+                {
+                    "XDG_CONFIG_HOME": str(config_home),
+                    "XDG_DATA_HOME": str(data_home),
+                    "XDG_BIN_HOME": str(bin_dir),
+                },
+            ):
+                defaults = system.load_settings()
+                self.assertTrue(defaults["auto_repo_search"])
+                self.assertEqual(defaults["repo_search_timeout"], 3)
+                self.assertTrue(defaults["show_context_chips"])
+                self.assertTrue(defaults["allow_alien_suggestions"])
+                self.assertFalse(defaults["serious_mode"])
+                self.assertFalse(defaults["silent_compatible_mode"])
+                self.assertEqual(defaults["search_engine"], "duckduckgo")
+                self.assertEqual(defaults["store_priority"], "flatpak")
+                self.assertEqual(defaults["preferred_terminal"], "")
+                self.assertFalse(defaults["enable_logging"])
+
+                system.save_settings(
+                    {
+                        "auto_repo_search": False,
+                        "repo_search_timeout": 99,  # clamped to 10
+                        "show_context_chips": False,
+                        "allow_alien_suggestions": False,
+                        "serious_mode": True,
+                        "silent_compatible_mode": True,
+                        "search_engine": "brave",
+                        "store_priority": "snap",
+                        "preferred_terminal": "kitty",
+                        "enable_logging": True,
+                    }
+                )
+                loaded = system.load_settings()
+                self.assertFalse(loaded["auto_repo_search"])
+                self.assertEqual(loaded["repo_search_timeout"], 10)
+                self.assertFalse(loaded["show_context_chips"])
+                self.assertFalse(loaded["allow_alien_suggestions"])
+                self.assertTrue(loaded["serious_mode"])
+                self.assertTrue(loaded["silent_compatible_mode"])
+                self.assertEqual(loaded["search_engine"], "brave")
+                self.assertEqual(loaded["store_priority"], "snap")
+                self.assertEqual(loaded["preferred_terminal"], "kitty")
+                self.assertTrue(loaded["enable_logging"])
+
+                self.assertFalse(system.is_autostart_enabled())
+                system.set_autostart(True)
+                self.assertTrue(system.is_autostart_enabled())
+                autostart_file = config_home / "autostart" / f"{APP_ID}.tray.desktop"
+                content = autostart_file.read_text(encoding="utf-8")
+                self.assertIn("--tray", content)
+                system.set_autostart(False)
+                self.assertFalse(system.is_autostart_enabled())
+
+    def test_clear_trusted_appimages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data_home = Path(tmp) / "data"
+            appimg = Path(tmp) / "Demo.AppImage"
+            appimg.write_bytes(b"\x7fELFdemo")
+            with mock.patch.dict(os.environ, {"XDG_DATA_HOME": str(data_home)}):
+                system.remember_appimage(str(appimg))
+                self.assertEqual(system.count_trusted_appimages(), 1)
+                removed = system.clear_trusted_appimages()
+                self.assertEqual(removed, 1)
+                self.assertEqual(system.count_trusted_appimages(), 0)
+
+    def test_package_tools_info_structure(self):
+        fake_sys = {
+            "native_pm": "zypper",
+            "arch": "x86_64",
+            "has_flatpak": True,
+            "has_snap": False,
+            "has_alien": False,
+        }
+        tools = system.get_package_tools_info(fake_sys)
+        by_id = {t["id"]: t for t in tools}
+        self.assertIn("flatpak", by_id)
+        self.assertIn("packagekit", by_id)
+        self.assertIn("gearlever", by_id)
+        self.assertTrue(by_id["flatpak"]["installed"])
+        self.assertEqual(by_id["packagekit"]["pkg_name"], "PackageKit")
+        self.assertFalse(by_id["gearlever"]["install_via_pk"])
+
+    def test_tray_module_imports_and_builds_menu(self):
+        from wropasi.tray import StatusNotifierTray
+
+        tray = StatusNotifierTray(on_open=lambda _p: None, on_quit=lambda: None)
+        node_id, root_props, children = tray._build_layout_node()
+        self.assertEqual(node_id, 0)
+        self.assertIn("children-display", root_props)
+        self.assertGreaterEqual(len(children), 6)
+
+
+class LocalRepoSearchTests(unittest.TestCase):
+    def test_get_native_search_cmd_variants(self):
+        self.assertEqual(
+            system.get_native_search_cmd("vlc", {"native_pm": "apt"}),
+            "apt-cache search vlc",
+        )
+        self.assertEqual(
+            system.get_native_search_cmd("vlc", {"native_pm": "dnf"}),
+            "dnf --cacheonly search vlc",
+        )
+        self.assertEqual(
+            system.get_native_search_cmd("vlc", {"native_pm": "pacman"}),
+            "pacman -Ss vlc",
+        )
+        self.assertEqual(
+            system.get_native_search_cmd("vlc", {"native_pm": "zypper"}),
+            "zypper --no-refresh search vlc",
+        )
+
+    def test_search_local_repo_found_and_not_found(self):
+        import subprocess
+
+        fake_ok = mock.MagicMock(returncode=0, stdout="Package: vlc\nVersion: 3.0\n")
+        fake_miss = mock.MagicMock(returncode=1, stdout="")
+
+        with (
+            mock.patch("shutil.which", return_value="/usr/bin/apt-cache"),
+            mock.patch("subprocess.run", return_value=fake_ok) as run_mock,
+        ):
+            self.assertEqual(
+                system.search_local_repo("vlc", {"native_pm": "apt"}, timeout=3.0),
+                "vlc",
+            )
+            self.assertEqual(run_mock.call_args.kwargs["timeout"], 3.0)
+
+        with (
+            mock.patch("shutil.which", return_value="/usr/bin/apt-cache"),
+            mock.patch("subprocess.run", return_value=fake_miss),
+        ):
+            self.assertIsNone(
+                system.search_local_repo("missing-pkg", {"native_pm": "apt"}, timeout=3.0)
+            )
+
+        with (
+            mock.patch("shutil.which", return_value="/usr/bin/pacman"),
+            mock.patch(
+                "subprocess.run",
+                side_effect=subprocess.TimeoutExpired(["pacman", "-Si", "vlc"], 3.0),
+            ),
+        ):
+            self.assertIsNone(
+                system.search_local_repo("vlc", {"native_pm": "pacman"}, timeout=3.0)
+            )
+
+    def test_search_local_repo_rejects_empty_and_flag_like_names(self):
+        self.assertIsNone(system.search_local_repo("", {"native_pm": "apt"}))
+        self.assertIsNone(system.search_local_repo("--all", {"native_pm": "apt"}))
+
+    def test_incompatible_handler_includes_repo_search_action_first(self):
+        from wropasi.handlers.deb import DebHandler
+
+        result = DebHandler().analyze(
+            "/tmp/vlc_3.0_amd64.deb",
+            {"native_pm": "dnf", "has_flatpak": True, "has_snap": False, "has_alien": False},
+        )
+        self.assertGreaterEqual(len(result.actions), 1)
+        self.assertEqual(result.actions[0].action_type, "repo_search")
+        self.assertEqual(result.actions[0].payload, "vlc")
+        self.assertEqual(result.actions[0].matched_arch, "")
+
+    def test_arch_mismatch_sets_matched_arch_on_repo_search(self):
+        from wropasi.handlers.deb import DebHandler
+
+        result = DebHandler().analyze(
+            "/tmp/vlc_3.0_arm64.deb",
+            {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+        )
+        self.assertGreaterEqual(len(result.actions), 1)
+        self.assertEqual(result.actions[0].action_type, "repo_search")
+        self.assertEqual(result.actions[0].matched_arch, "x86_64")
+
+    def test_prettify_package_name_cleans_display_names(self):
+        from wropasi.handlers.base import prettify_package_name
+
+        self.assertEqual(prettify_package_name("vlc"), "Vlc")
+        self.assertEqual(prettify_package_name("org.mozilla.firefox"), "Mozilla Firefox")
+        self.assertEqual(prettify_package_name("com.spotify.Client"), "Spotify Client")
+        self.assertEqual(prettify_package_name("io.github.reend.wropasi"), "Github Reend Wropasi")
+        self.assertEqual(prettify_package_name("org.videolan.VLC"), "Videolan VLC")
+        self.assertEqual(prettify_package_name("VSCodium"), "VSCodium")
+        self.assertEqual(prettify_package_name("myapp_9f8e7d6c5b4a"), "Myapp")
+        self.assertEqual(prettify_package_name("cool-app-linux-a1b2c3d4"), "Cool App")
+
+    def test_diagnostic_logging_isolated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config_home = Path(tmp) / "config"
+            state_home = Path(tmp) / "state"
+            with mock.patch.dict(
+                os.environ,
+                {"XDG_CONFIG_HOME": str(config_home), "XDG_STATE_HOME": str(state_home)},
+            ):
+                system.write_log("should not be written")
+                self.assertFalse(system.get_log_path().exists())
+
+                system.save_settings({"enable_logging": True})
+                system.write_log("test entry")
+                log_path = system.get_log_path()
+                self.assertTrue(log_path.is_file())
+                self.assertIn("test entry", log_path.read_text(encoding="utf-8"))
+
+                self.assertTrue(system.clear_log_file())
+                self.assertFalse(log_path.exists())
+
+    def test_is_package_installed_and_warning_notice(self):
+        from wropasi.handlers.deb import DebHandler
+
+        fake_ok = mock.MagicMock(returncode=0, stdout="install ok installed")
+        fake_no = mock.MagicMock(returncode=1, stdout="")
+
+        with (
+            mock.patch("shutil.which", return_value="/usr/bin/dpkg-query"),
+            mock.patch("subprocess.run", return_value=fake_ok),
+        ):
+            self.assertTrue(system.is_package_installed("vlc", {"native_pm": "apt"}))
+            res = DebHandler().analyze(
+                "/tmp/vlc_3.0_amd64.deb",
+                {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True},
+            )
+            self.assertEqual(res.status.css_class, "warning")
+
+        with (
+            mock.patch("shutil.which", return_value="/usr/bin/dpkg-query"),
+            mock.patch("subprocess.run", return_value=fake_no),
+        ):
+            self.assertFalse(system.is_package_installed("vlc", {"native_pm": "apt"}))
+
+    def test_windows_extensions_return_in_development_notice(self):
+        from wropasi.handlers import get_unsupported_result
+
+        for ext in (".exe", ".msi", ".msix", ".appx", ".msu", ".cab", ".dll"):
+            res = get_unsupported_result(f"/tmp/sample{ext}")
+            self.assertIsNotNone(res, f"Missing placeholder for {ext}")
+            self.assertIn(ext, res.status.body)
+
+
 if __name__ == "__main__":
     unittest.main()

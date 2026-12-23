@@ -19,19 +19,23 @@ MIME_TYPES = [
     "application/x-archlinux-pkgbuild",
     "application/x-pisi",
     "application/x-xbps",
+    "application/x-eopkg",
+    "application/x-alpine-apk",
 ]
 
 DESKTOP_ENTRY = dedent("""\
     [Desktop Entry]
     Name=wropasi
-    Comment=Wrong Package Silly! wropasi solves an UX problem about package management in modern distros
+    Comment=Wrong Package Silly! wropasi solves a UX problem about package management in modern distros
     Exec={exec_path} %f
     Icon={icon_name}
     Terminal=false
-    NoDisplay=true
     Type=Application
-    Categories=Settings;PackageManager;
-    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;paket;
+    NoDisplay=false
+    StartupNotify=true
+    StartupWMClass=io.github.wropasi.dashboard
+    Categories=System;PackageManager;
+    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;paket;
     MimeType={mime_types};
 """)
 
@@ -112,6 +116,22 @@ MIME_XML = dedent("""\
         <comment xml:lang="tr">Void Linux XBPS Paketi</comment>
         <acronym>XBPS</acronym>
         <glob pattern="*.xbps" weight="90"/>
+    </mime-type>
+
+    <!-- Solus package (.eopkg) -->
+    <mime-type type="application/x-eopkg">
+        <comment>Solus Package</comment>
+        <comment xml:lang="tr">Solus Paketi</comment>
+        <acronym>eopkg</acronym>
+        <glob pattern="*.eopkg" weight="90"/>
+    </mime-type>
+
+    <!-- Alpine Linux package (.apk) -->
+    <mime-type type="application/x-alpine-apk">
+        <comment>Alpine Linux Package</comment>
+        <comment xml:lang="tr">Alpine Linux Paketi</comment>
+        <acronym>APK</acronym>
+        <glob pattern="*.apk" weight="80"/>
     </mime-type>
 
     </mime-info>

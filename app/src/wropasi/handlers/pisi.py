@@ -10,7 +10,7 @@ import zipfile
 
 from ..i18n import _
 from ..system import PM_DISPLAY, is_arch_compatible
-from .base import FormatResult, NativeFormatHandler, StatusInfo, escape_markup
+from .base import FormatResult, NativeFormatHandler, StatusInfo, escape_markup, prettify_package_name
 
 
 class PisiHandler(NativeFormatHandler):
@@ -143,7 +143,7 @@ class PisiHandler(NativeFormatHandler):
             )
 
         body = body.format(
-            name=escape_markup(name),
+            name=escape_markup(prettify_package_name(name)),
             native=escape_markup(native_str),
         )
 

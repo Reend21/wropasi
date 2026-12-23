@@ -2,3 +2,19 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / prototype dependencies
+prototype/node_modules/
+
+# Editors / OS artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

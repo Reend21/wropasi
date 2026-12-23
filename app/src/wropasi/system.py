@@ -11,7 +11,9 @@ import shutil
 import stat
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 from .constants import APP_ID, DESKTOP_ENTRY, MIME_XML, MIME_TYPES
 
@@ -26,6 +28,7 @@ PM_DISPLAY: dict[str, str] = {
     "pisi":   "PiSi",
     "eopkg":  "eopkg (Solus)",
     "xbps":   "XBPS (Void)",
+    "apk":    "APK (Alpine)",
 }
 
 PM_BINARIES: dict[str, str] = {
@@ -116,6 +119,8 @@ DISTRO_PM_MAP: dict[str, str] = {
     "solus": "eopkg",
     # Void Linux
     "void": "xbps",
+    # Alpine Linux
+    "alpine": "apk",
 }
 
 
@@ -203,7 +208,7 @@ def _detect_native_pm_from_os_release() -> str | None:
 
 
 def _detect_native_pm_from_path() -> str | None:
-    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm", "xbps"):
+    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm", "xbps", "apk", "eopkg", "pisi"):
         if shutil.which(PM_BINARIES.get(pm, pm)):
             return pm
     return None
@@ -427,6 +432,8 @@ def get_native_install_cmd(pkg: str, system_info: dict | None = None) -> str:
         return f"sudo eopkg it {q_pkg}"
     elif native == "xbps":
         return f"sudo xbps-install {q_pkg}"
+    elif native == "apk":
+        return f"sudo apk add {q_pkg}"
     elif shutil.which("pkcon"):
         return f"pkcon install {q_pkg}"
 
@@ -440,6 +447,237 @@ def get_native_install_cmd(pkg: str, system_info: dict | None = None) -> str:
             return cmd
 
     return f"pkcon install {q_pkg}"
+
+
+def get_native_search_cmd(pkg: str, system_info: dict | None = None) -> str:
+    """Return the native CLI command to search for *pkg* in local repositories."""
+    info = system_info if system_info is not None else get_system_info()
+    native = info.get("native_pm")
+    q_pkg = shlex.quote(pkg)
+
+    if native == "zypper":
+        return f"zypper --no-refresh search {q_pkg}"
+    elif native == "dnf":
+        return f"dnf --cacheonly search {q_pkg}"
+    elif native in ("apt", "dpkg"):
+        return f"apt-cache search {q_pkg}"
+    elif native == "pacman":
+        return f"pacman -Ss {q_pkg}"
+    elif native == "pisi":
+        return f"pisi sr {q_pkg}"
+    elif native == "eopkg":
+        return f"eopkg sr {q_pkg}"
+    elif native == "xbps":
+        return f"xbps-query -Rs {q_pkg}"
+    elif native == "apk":
+        return f"apk search {q_pkg}"
+    elif shutil.which("pkcon"):
+        return f"pkcon search name {q_pkg}"
+
+    for pm, cmd in (
+        ("zypper", f"zypper --no-refresh search {q_pkg}"),
+        ("dnf", f"dnf --cacheonly search {q_pkg}"),
+        ("apt-cache", f"apt-cache search {q_pkg}"),
+        ("pacman", f"pacman -Ss {q_pkg}"),
+    ):
+        if shutil.which(pm):
+            return cmd
+
+    return f"pkcon search name {q_pkg}"
+
+
+def search_local_repo(
+    pkg: str,
+    system_info: dict | None = None,
+    timeout: float = 3.0,
+) -> str | None:
+    """Check whether *pkg* exists by exact name in local repository metadata.
+
+    Only queries local caches (never refreshes/syncs remotes) and aborts after
+    *timeout* seconds. Returns the matched package name or ``None``.
+    """
+    pkg = (pkg or "").strip()
+    if not pkg or pkg.startswith("-"):
+        return None
+
+    info = system_info if system_info is not None else get_system_info()
+    native = info.get("native_pm")
+
+    cmd: list[str] | None = None
+    require_stdout = False
+    reject_phrase: str | None = None
+
+    if native in ("apt", "dpkg") and shutil.which("apt-cache"):
+        cmd = ["apt-cache", "show", "--", pkg]
+        require_stdout = True
+    elif native == "dnf" and shutil.which("dnf"):
+        cmd = ["dnf", "--cacheonly", "-q", "info", "--", pkg]
+        require_stdout = True
+    elif native == "zypper" and shutil.which("zypper"):
+        cmd = ["zypper", "--no-refresh", "--non-interactive", "info", pkg]
+        require_stdout = True
+        reject_phrase = "not found"
+    elif native == "pacman" and shutil.which("pacman"):
+        cmd = ["pacman", "-Si", "--", pkg]
+        require_stdout = True
+    elif native == "xbps" and shutil.which("xbps-query"):
+        cmd = ["xbps-query", "-R", pkg]
+        require_stdout = True
+    elif native == "apk" and shutil.which("apk"):
+        cmd = ["apk", "search", "-x", pkg]
+        require_stdout = True
+    elif native == "eopkg" and shutil.which("eopkg"):
+        cmd = ["eopkg", "info", pkg]
+        require_stdout = True
+    elif native == "pisi" and shutil.which("pisi"):
+        cmd = ["pisi", "info", pkg]
+        require_stdout = True
+
+    if cmd is None:
+        return None
+
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+    if proc.returncode != 0:
+        return None
+
+    out = proc.stdout.strip()
+    if require_stdout and not out:
+        return None
+    if reject_phrase and reject_phrase in out.lower():
+        return None
+    if native in ("apt", "dpkg") and "Package:" not in out:
+        return None
+    return pkg
+
+
+def is_package_installed(
+    pkg: str,
+    system_info: dict | None = None,
+    timeout: float = 2.0,
+) -> bool:
+    """Return True if *pkg* appears to be already installed on the local system."""
+    pkg = (pkg or "").strip()
+    if not pkg or pkg.startswith("-"):
+        return False
+
+    info = system_info if system_info is not None else get_system_info()
+    native = info.get("native_pm")
+    cmd: list[str] | None = None
+
+    if native in ("apt", "dpkg") and shutil.which("dpkg-query"):
+        cmd = ["dpkg-query", "-W", "-f=${Status}", "--", pkg]
+    elif native in ("dnf", "zypper", "rpm") and shutil.which("rpm"):
+        cmd = ["rpm", "-q", "--", pkg]
+    elif native == "pacman" and shutil.which("pacman"):
+        cmd = ["pacman", "-Q", "--", pkg]
+    elif native == "xbps" and shutil.which("xbps-query"):
+        cmd = ["xbps-query", pkg]
+    elif native == "apk" and shutil.which("apk"):
+        cmd = ["apk", "info", "-e", pkg]
+    elif native in ("eopkg", "pisi") and shutil.which(native):
+        cmd = [native, "info", "-s", pkg] if native == "eopkg" else [native, "info", pkg]
+
+    if cmd is None:
+        return False
+
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+    if proc.returncode != 0:
+        return False
+
+    if native in ("apt", "dpkg"):
+        return "install ok installed" in proc.stdout.lower()
+    if native in ("eopkg", "pisi"):
+        out = proc.stdout.lower()
+        return "installed package" in out or "kurulu paket" in out
+    return True
+
+
+def launch_in_terminal(
+    command: str,
+    prompt_text: str = "Press Enter to close...",
+    preferred_terminal: str = "",
+) -> bool:
+    """Launch *command* inside the first available terminal emulator.
+
+    Respects *preferred_terminal* (from settings), then the ``TERMINAL``
+    environment variable, and falls back across common Linux terminal emulators.
+    Returns True if a terminal process was spawned.
+    """
+    prompt = shlex.quote(prompt_text)
+    shell_bin = "bash" if shutil.which("bash") else "sh"
+    shell_cmd = f"{command}; echo; printf '%s' {prompt}; read -r _"
+    q = shlex.quote(shell_cmd)
+
+    attempts: list[list[str]] = []
+
+    for candidate in (preferred_terminal.strip(), os.environ.get("TERMINAL", "").strip()):
+        if not candidate:
+            continue
+        try:
+            parts = shlex.split(candidate)
+        except ValueError:
+            parts = []
+        if not parts:
+            continue
+        bin_name = os.path.basename(parts[0])
+        if bin_name in ("gnome-terminal", "kgx", "ptyxis"):
+            attempts.append([*parts, "--", shell_bin, "-c", shell_cmd])
+        elif bin_name in ("kitty", "foot"):
+            attempts.append([*parts, shell_bin, "-c", shell_cmd])
+        elif bin_name == "wezterm":
+            attempts.append([*parts, "start", "--", shell_bin, "-c", shell_cmd])
+        elif bin_name in ("xfce4-terminal", "mate-terminal", "tilix"):
+            attempts.append([*parts, "-e", f"{shell_bin} -c {q}"])
+        else:
+            attempts.append([*parts, "-e", shell_bin, "-c", shell_cmd])
+
+    attempts += [
+        ["xdg-terminal-exec", shell_bin, "-c", shell_cmd],
+        ["ptyxis",            "--",   shell_bin, "-c", shell_cmd],
+        ["gnome-terminal",    "--",   shell_bin, "-c", shell_cmd],
+        ["kgx",               "--",   shell_bin, "-c", shell_cmd],
+        ["konsole",           "-e",   shell_bin, "-c", shell_cmd],
+        ["ghostty",           "-e",   shell_bin, "-c", shell_cmd],
+        ["cosmic-term",       "-e",   shell_bin, "-c", shell_cmd],
+        ["alacritty",         "-e",   shell_bin, "-c", shell_cmd],
+        ["kitty",                     shell_bin, "-c", shell_cmd],
+        ["foot",                      shell_bin, "-c", shell_cmd],
+        ["wezterm", "start",  "--",   shell_bin, "-c", shell_cmd],
+        ["xfce4-terminal",    "-e",   f"{shell_bin} -c {q}"],
+        ["mate-terminal",     "-e",   f"{shell_bin} -c {q}"],
+        ["tilix",             "-e",   f"{shell_bin} -c {q}"],
+        ["xterm",             "-e",   shell_bin, "-c", shell_cmd],
+    ]
+
+    for args in attempts:
+        if shutil.which(args[0]):
+            try:
+                subprocess.Popen(args, start_new_session=True)
+                return True
+            except OSError:
+                continue
+
+    return False
 
 
 def _format_desktop_exec(exec_path: str) -> str:
@@ -801,6 +1039,12 @@ def desktop_uninstall() -> None:
         else:
             print(f"not found: {p}")
 
+    # Remove autostart entry if enabled
+    autostart_file = _autostart_desktop_path()
+    if autostart_file.exists():
+        autostart_file.unlink()
+        print(f"removed: {autostart_file}")
+
     # Clean up associations from all XDG mimeapps.list files
     for mimeapps_file in _user_mimeapps_files():
         try:
@@ -835,3 +1079,262 @@ def desktop_uninstall() -> None:
     _run_quiet("update-mime-database", str(data_home / "mime"))
     _run_quiet(icon_cache_tool, "-f", "-t", str(data_home / "icons" / "hicolor"))
     print("Uninstall completed.")
+
+
+# ---------------------------------------------------------------------------
+# User settings, autostart, and trusted AppImage management
+# ---------------------------------------------------------------------------
+
+SEARCH_ENGINE_URLS: dict[str, str] = {
+    "duckduckgo": "https://duckduckgo.com/?q={q}",
+    "startpage": "https://www.startpage.com/do/search?query={q}",
+    "brave": "https://search.brave.com/search?q={q}",
+    "google": "https://www.google.com/search?q={q}",
+}
+
+_DEFAULT_SETTINGS: dict[str, Any] = {
+    "auto_repo_search": True,
+    "repo_search_timeout": 3,
+    "show_context_chips": True,
+    "allow_alien_suggestions": True,
+    "serious_mode": False,
+    "silent_compatible_mode": False,
+    "search_engine": "duckduckgo",
+    "store_priority": "flatpak",
+    "preferred_terminal": "",
+    "enable_logging": False,
+}
+
+
+def _normalize_setting(key: str, value: Any) -> Any:
+    default = _DEFAULT_SETTINGS[key]
+    if isinstance(default, bool):
+        return value if isinstance(value, bool) else default
+    if key == "repo_search_timeout":
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return max(1, min(10, int(value)))
+        return default
+    if key == "search_engine":
+        if isinstance(value, str) and value in SEARCH_ENGINE_URLS:
+            return value
+        return default
+    if key == "store_priority":
+        if isinstance(value, str) and value in ("flatpak", "snap"):
+            return value
+        return default
+    if key == "preferred_terminal":
+        return value.strip() if isinstance(value, str) else default
+    return default
+
+
+def _settings_path() -> Path:
+    return _config_home() / "wropasi" / "settings.json"
+
+
+def _state_home() -> Path:
+    val = os.environ.get("XDG_STATE_HOME", "").strip()
+    return Path(val) if val else Path.home() / ".local" / "state"
+
+
+def get_log_path() -> Path:
+    return _state_home() / "wropasi" / "wropasi.log"
+
+
+def write_log(message: str, *, force: bool = False) -> None:
+    """Append a timestamped log line when logging is enabled (or *force* is True)."""
+    if not force and not load_settings().get("enable_logging", False):
+        return
+    log_path = get_log_path()
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(log_path, "a", encoding="utf-8") as fh:
+            fh.write(f"[{ts}] {message}\n")
+    except OSError:
+        pass
+
+
+def clear_log_file() -> bool:
+    """Remove the log file if it exists. Returns True if removed."""
+    path = get_log_path()
+    if path.exists():
+        try:
+            path.unlink(missing_ok=True)
+            return True
+        except OSError:
+            return False
+    return False
+
+
+def _autostart_desktop_path() -> Path:
+    return _config_home() / "autostart" / f"{APP_ID}.tray.desktop"
+
+
+def load_settings() -> dict[str, Any]:
+    """Load persistent user preferences from XDG config."""
+    settings = dict(_DEFAULT_SETTINGS)
+    path = _settings_path()
+    if not path.is_file():
+        return settings
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            for key in _DEFAULT_SETTINGS:
+                if key in raw:
+                    settings[key] = _normalize_setting(key, raw[key])
+    except (OSError, json.JSONDecodeError):
+        pass
+    return settings
+
+
+def save_settings(settings: dict[str, Any]) -> None:
+    """Persist user preferences atomically to XDG config."""
+    merged = dict(_DEFAULT_SETTINGS)
+    for key in _DEFAULT_SETTINGS:
+        if key in settings:
+            merged[key] = _normalize_setting(key, settings[key])
+    _atomic_write_text(
+        _settings_path(),
+        json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
+    )
+
+
+def _resolve_tray_exec_command() -> str:
+    installed_bin = _bin_dir() / "wropasi"
+    if installed_bin.exists():
+        return f"{shlex.quote(str(installed_bin))} --tray"
+    found = shutil.which("wropasi")
+    if found:
+        return f"{shlex.quote(found)} --tray"
+    return "wropasi --tray"
+
+
+def is_autostart_enabled() -> bool:
+    return _autostart_desktop_path().is_file()
+
+
+def set_autostart(enabled: bool) -> None:
+    """Enable or disable launching wropasi minimized to the system tray on login."""
+    path = _autostart_desktop_path()
+    if enabled:
+        entry = (
+            "[Desktop Entry]\n"
+            "Name=wropasi Tray\n"
+            "Comment=Keep wropasi accessible in the system tray\n"
+            f"Exec={_resolve_tray_exec_command()}\n"
+            f"Icon={APP_ID}\n"
+            "Terminal=false\n"
+            "Type=Application\n"
+            "X-GNOME-Autostart-enabled=true\n"
+            "StartupNotify=false\n"
+        )
+        _atomic_write_text(path, entry, mode=0o644)
+    else:
+        path.unlink(missing_ok=True)
+
+
+def count_trusted_appimages() -> int:
+    return len(_load_trusted_appimages())
+
+
+def clear_trusted_appimages() -> int:
+    """Remove all remembered AppImage trust entries and return how many were cleared."""
+    path = _trusted_appimages_path()
+    entries = _load_trusted_appimages()
+    count = len(entries)
+    if path.exists():
+        path.unlink(missing_ok=True)
+    return count
+
+
+def get_package_tools_info(system_info: dict | None = None) -> list[dict]:
+    """Return companion package-management tools with availability and PackageKit package names."""
+    info = system_info if system_info is not None else get_system_info()
+    native = info.get("native_pm")
+    has_gearlever = detect_gearlever_cmd() is not None
+    has_pkcon = shutil.which("pkcon") is not None
+    has_distrobox = shutil.which("distrobox") is not None
+    has_toolbx = shutil.which("toolbox") is not None
+    has_gnome_software = shutil.which("gnome-software") is not None
+
+    # Distribution-specific package names when they differ
+    snap_pkg = "snapd"
+    pk_pkg = "packagekit"
+    if native == "zypper":
+        pk_pkg = "PackageKit"
+
+    tools = [
+        {
+            "id": "flatpak",
+            "pkg_name": "flatpak",
+            "name": "Flatpak",
+            "installed": bool(info.get("has_flatpak")),
+            "icon_name": "application-x-executable-symbolic",
+            "install_cmd": get_native_install_cmd("flatpak", system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "snapd",
+            "pkg_name": snap_pkg,
+            "name": "Snap (snapd)",
+            "installed": bool(info.get("has_snap")),
+            "icon_name": "package-x-generic-symbolic",
+            "install_cmd": get_native_install_cmd(snap_pkg, system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "alien",
+            "pkg_name": "alien",
+            "name": "Alien",
+            "installed": bool(info.get("has_alien")),
+            "icon_name": "emblem-important-symbolic",
+            "install_cmd": get_native_install_cmd("alien", system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "distrobox",
+            "pkg_name": "distrobox",
+            "name": "Distrobox",
+            "installed": has_distrobox,
+            "icon_name": "utilities-terminal-symbolic",
+            "install_cmd": get_native_install_cmd("distrobox", system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "toolbox",
+            "pkg_name": "toolbox",
+            "name": "Toolbx",
+            "installed": has_toolbx,
+            "icon_name": "applications-system-symbolic",
+            "install_cmd": get_native_install_cmd("toolbox", system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "packagekit",
+            "pkg_name": pk_pkg,
+            "name": "PackageKit",
+            "installed": has_pkcon,
+            "icon_name": "system-software-install-symbolic",
+            "install_cmd": get_native_install_cmd(pk_pkg, system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "gnome-software",
+            "pkg_name": "gnome-software",
+            "name": "GNOME Software",
+            "installed": has_gnome_software,
+            "icon_name": "org.gnome.Software-symbolic",
+            "install_cmd": get_native_install_cmd("gnome-software", system_info=info),
+            "install_via_pk": True,
+        },
+        {
+            "id": "gearlever",
+            "pkg_name": "it.mijorus.gearlever",
+            "name": "Gear Lever",
+            "installed": has_gearlever,
+            "icon_name": "application-x-addon-symbolic",
+            "install_cmd": "flatpak install flathub it.mijorus.gearlever",
+            "install_via_pk": False,
+        },
+    ]
+    return tools

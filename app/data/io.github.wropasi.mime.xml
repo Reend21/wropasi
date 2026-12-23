@@ -78,4 +78,20 @@
     <glob pattern="*.xbps" weight="90"/>
   </mime-type>
 
+  <!-- Solus package (.eopkg) -->
+  <mime-type type="application/x-eopkg">
+    <comment>Solus Package</comment>
+    <comment xml:lang="tr">Solus Paketi</comment>
+    <acronym>eopkg</acronym>
+    <glob pattern="*.eopkg" weight="90"/>
+  </mime-type>
+
+  <!-- Alpine Linux package (.apk) -->
+  <mime-type type="application/x-alpine-apk">
+    <comment>Alpine Linux Package</comment>
+    <comment xml:lang="tr">Alpine Linux Paketi</comment>
+    <acronym>APK</acronym>
+    <glob pattern="*.apk" weight="80"/>
+  </mime-type>
+
 </mime-info>
