@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wropasi 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 23:12+0300\n"
-"PO-Revision-Date: 2026-12-10 21:27+0300\n"
+"POT-Creation-Date: 2026-12-25 22:43+0300\n"
+"PO-Revision-Date: 2026-12-25 22:45+0300\n"
 "Last-Translator: Akın Birdal <reend21@protonmail.com>\n"
 "Language-Team: Turkish <tr@li.org>\n"
 "Language: tr\n"
@@ -16,136 +16,232 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: app/src/wropasi/app.py:139 app/src/wropasi/app.py:403
-msgid "System Information"
-msgstr "Sistem Bilgisi"
+#: app/src/wropasi/app.py:194
+msgid "Report a Bug"
+msgstr "Hata Bildir"
 
-#: app/src/wropasi/app.py:140 app/src/wropasi/tray.py:173
-msgid "About wropasi"
-msgstr "wropasi Hakkında"
-
-#: app/src/wropasi/app.py:145
-msgid "Main Menu"
-msgstr "Ana Menü"
-
-#: app/src/wropasi/app.py:216
+#: app/src/wropasi/app.py:266
 msgid "Command copied to clipboard"
 msgstr "Komut panoya kopyalandı"
 
-#: app/src/wropasi/app.py:251 app/src/wropasi/app.py:409
-#: app/src/wropasi/app.py:410 app/src/wropasi/dashboard.py:502
-#: app/src/wropasi/dashboard.py:503
+#: app/src/wropasi/app.py:301 app/src/wropasi/dashboard.py:533
+#: app/src/wropasi/dashboard.py:534
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: app/src/wropasi/app.py:287
+#: app/src/wropasi/app.py:330 app/src/wropasi/handlers/base.py:493
+#: app/src/wropasi/handlers/pacman.py:269 app/src/wropasi/handlers/eopkg.py:118
+#: app/src/wropasi/handlers/apk.py:138
+msgid "Wrong Package, Silly!"
+msgstr "Yanlış Paket, Şapşal!"
+
+#: app/src/wropasi/app.py:330 app/src/wropasi/app.py:333
+#: app/src/wropasi/app.py:334
+msgid "Incompatible Package"
+msgstr "Uyumsuz Paket"
+
+#: app/src/wropasi/app.py:331 app/src/wropasi/handlers/base.py:367
+msgid "Miracle! This package actually works on your system."
+msgstr "Mucize! Bu paket gerçekten sisteminizde çalışıyor."
+
+#: app/src/wropasi/app.py:331
+msgid "Compatible Package"
+msgstr "Uyumlu Paket"
+
+#: app/src/wropasi/app.py:332 app/src/wropasi/handlers/appimage.py:68
+msgid "Surprise! This actually runs everywhere."
+msgstr "Belki şaşıracaksın ama, bu her yerde çalışır!"
+
+#: app/src/wropasi/app.py:332
+msgid "Portable Application (AppImage)"
+msgstr "Taşınabilir Uygulama (AppImage)"
+
+#: app/src/wropasi/app.py:333 app/src/wropasi/handlers/pisi.py:162
+msgid "You don't go \"pspsps\" at a black cat."
+msgstr "Kara kediye \"pisi pisi\" yapılmaz."
+
+#: app/src/wropasi/app.py:334 app/src/wropasi/handlers/xbps.py:145
+msgid "You're swimming in dark waters!"
+msgstr "Kara sularda yüzüyorsun!"
+
+#: app/src/wropasi/app.py:335 app/src/wropasi/handlers/__init__.py:345
+msgid "What on earth is this?"
+msgstr "Bu ne be?"
+
+#: app/src/wropasi/app.py:335
+msgid "Unrecognized Format"
+msgstr "Tanınmayan Format"
+
+#: app/src/wropasi/app.py:336 app/src/wropasi/handlers/pacman.py:230
+msgid "PKGBUILD Detected — Arch Territory"
+msgstr "PKGBUILD Tespit Edildi — Arch Bölgesi"
+
+#: app/src/wropasi/app.py:336
+msgid "PKGBUILD Detected"
+msgstr "PKGBUILD Algılandı"
+
+#: app/src/wropasi/app.py:337 app/src/wropasi/handlers/flatpak.py:131
+msgid "Flatpak Bundle Ready to Deploy"
+msgstr "Flatpak Paketi Kurulabilir"
+
+#: app/src/wropasi/app.py:337
+msgid "Flatpak Bundle Ready"
+msgstr "Flatpak Paketi Hazır"
+
+#: app/src/wropasi/app.py:416
 msgid "What can you do?"
 msgstr "Ne yapabilirsiniz?"
 
-#: app/src/wropasi/app.py:292 app/src/wropasi/handlers/appimage.py:84
+#: app/src/wropasi/app.py:421 app/src/wropasi/handlers/appimage.py:84
 msgid "Close"
 msgstr "Kapat"
 
-#: app/src/wropasi/app.py:374
+#: app/src/wropasi/app.py:506
 msgid "⚠ Not recommended"
 msgstr "⚠ Önerilmez"
 
-#: app/src/wropasi/app.py:389 app/src/wropasi/app.py:852
-#: app/src/wropasi/dashboard.py:1127
+#: app/src/wropasi/app.py:521 app/src/wropasi/app.py:594
+#: app/src/wropasi/app.py:1071 app/src/wropasi/dashboard.py:1410
 msgid "Copy Command"
 msgstr "Komutu Kopyala"
 
-#: app/src/wropasi/app.py:406
-msgid "Operating System"
-msgstr "İşletim Sistemi"
+#: app/src/wropasi/app.py:540
+msgid "Searching local repositories…"
+msgstr "Yerel depolar taranıyor…"
 
-#: app/src/wropasi/app.py:413
-msgid "Distribution"
-msgstr "Dağıtım"
+#: app/src/wropasi/app.py:540 app/src/wropasi/app.py:691
+msgid "Search in Software Center"
+msgstr "Yazılım Mağazasında Ara"
 
-#: app/src/wropasi/app.py:414 app/src/wropasi/dashboard.py:508
-msgid "Native Package Manager"
-msgstr "Yerel Paket Yöneticisi"
-
-#: app/src/wropasi/app.py:415 app/src/wropasi/dashboard.py:516
-msgid "CPU Architecture"
-msgstr "İşlemci Mimarisi"
-
-#: app/src/wropasi/app.py:424
-msgid "Detected Package Managers"
-msgstr "Tespit Edilen Paket Yöneticileri"
-
-#: app/src/wropasi/app.py:432
-msgid "Runtimes & Tools"
-msgstr "Çalışma Ortamları ve Araçlar"
-
-#: app/src/wropasi/app.py:445 app/src/wropasi/dashboard.py:536
-#: app/src/wropasi/dashboard.py:542 app/src/wropasi/dashboard.py:548
-#: app/src/wropasi/dashboard.py:690
-msgid "Installed"
-msgstr "Kurulu"
-
-#: app/src/wropasi/app.py:445
-msgid "Not installed"
-msgstr "Kurulu değil"
-
-#: app/src/wropasi/app.py:468
-msgid "Wrong Package Silly! Helps you handle unfamiliar Linux package formats."
+#: app/src/wropasi/app.py:542
+#, python-brace-format
+msgid "Checking if {name} is available in your system repositories"
 msgstr ""
-"Yanlış Paket Şapşik! Tanımadığınız Linux paket formatlarını yönetmenize "
-"yardımcı olur."
+"{name} paketinin sistem depolarında bulunup bulunmadığı kontrol ediliyor"
 
-#: app/src/wropasi/app.py:479 app/src/wropasi/app.py:839
+#: app/src/wropasi/app.py:544
+#, python-brace-format
+msgid "Search for {name} in your graphical software center"
+msgstr "{name} paketini grafik yazılım mağazasında arayın"
+
+#: app/src/wropasi/app.py:624 app/src/wropasi/app.py:653
+msgid "Download Package from Repository"
+msgstr "Depoda Bulunan Paketi İndir"
+
+#: app/src/wropasi/app.py:629
+msgid "Repository Installation"
+msgstr "Depodan Kurulum"
+
+#: app/src/wropasi/app.py:631
+msgid ""
+"No graphical software store or PackageKit service was found.\n"
+"You can install this package via terminal:"
+msgstr ""
+"Grafik yazılım mağazası veya PackageKit hizmeti bulunamadı.\n"
+"Bu paketi terminal üzerinden kurabilirsiniz:"
+
+#: app/src/wropasi/app.py:656
+#, python-brace-format
+msgid "{name} ({arch}) matches your system architecture — click to install"
+msgstr "{name} ({arch}) sistem mimarinizle uyumlu — kurmak için tıklayın"
+
+#: app/src/wropasi/app.py:662
+#, python-brace-format
+msgid "{name} is available — click to install"
+msgstr "{name} mevcut — kurmak için tıklayın"
+
+#: app/src/wropasi/app.py:675
+msgid "Found in local repository!"
+msgstr "Yerel depoda bulundu!"
+
+#: app/src/wropasi/app.py:678
+#, python-brace-format
+msgid "{name} matches your {arch} architecture — preparing install option…"
+msgstr "{name}, {arch} mimarinizle uyumlu — kurulum seçeneği hazırlanıyor…"
+
+#: app/src/wropasi/app.py:684
+#, python-brace-format
+msgid "Preparing install option for {name}…"
+msgstr "{name} için kurulum seçeneği hazırlanıyor…"
+
+#: app/src/wropasi/app.py:693
+msgid "Not found by exact name in local repos — search graphically"
+msgstr "Yerel depolarda aynı isimle bulunamadı — grafik mağazadan arayın"
+
+#: app/src/wropasi/app.py:729 app/src/wropasi/handlers/base.py:157
+msgid "Search in System Repositories"
+msgstr "Sistem Depolarında Ara"
+
+#: app/src/wropasi/app.py:730
+msgid "No graphical software store was found. You can search via terminal:"
+msgstr ""
+"Grafik yazılım mağazası bulunamadı. Terminal üzerinden arayabilirsiniz:"
+
+#: app/src/wropasi/app.py:742 app/src/wropasi/app.py:1058
 msgid "No Terminal Found"
 msgstr "Terminal Bulunamadı"
 
-#: app/src/wropasi/app.py:480 app/src/wropasi/app.py:840
+#: app/src/wropasi/app.py:743 app/src/wropasi/app.py:1059
 msgid "Could not find a terminal emulator. Run this command manually:"
 msgstr "Terminal emülatörü bulunamadı. Bu komutu elle çalıştırın:"
 
-#: app/src/wropasi/app.py:569
+#: app/src/wropasi/app.py:832
 msgid "Package Manager Not Found"
 msgstr "Yazılım Mağazası / PackageKit Bulunamadı"
 
-#: app/src/wropasi/app.py:570
+#: app/src/wropasi/app.py:833
 msgid "You can install the package manually via terminal:"
 msgstr "Paketi terminal üzerinden kendiniz kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:598
+#: app/src/wropasi/app.py:861
 msgid "Installation"
 msgstr "Kurulum"
 
-#: app/src/wropasi/app.py:599
+#: app/src/wropasi/app.py:862
 msgid "You can install this package via terminal:"
 msgstr "Bu paketi terminal üzerinden kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:615
+#: app/src/wropasi/app.py:878
 msgid "Alien Package Converter"
 msgstr "Alien Paket Dönüştürücü"
 
-#: app/src/wropasi/app.py:616
+#: app/src/wropasi/app.py:879
 msgid "Run this in your terminal and pray to the package gods:"
 msgstr "Bunu terminalde çalıştırın ve paketleme tanrılarına dua edin:"
 
-#: app/src/wropasi/app.py:622 app/src/wropasi/dashboard.py:1128
-#: app/src/wropasi/handlers/__init__.py:243
-#: app/src/wropasi/handlers/__init__.py:255
-#: app/src/wropasi/handlers/__init__.py:268
-#: app/src/wropasi/handlers/base.py:289 app/src/wropasi/handlers/base.py:359
-#: app/src/wropasi/handlers/base.py:406 app/src/wropasi/handlers/flatpak.py:70
-#: app/src/wropasi/handlers/flatpak.py:115 app/src/wropasi/handlers/snap.py:73
-#: app/src/wropasi/handlers/snap.py:122 app/src/wropasi/handlers/pacman.py:249
-#: app/src/wropasi/handlers/pacman.py:276 app/src/wropasi/handlers/pisi.py:166
+#: app/src/wropasi/app.py:885 app/src/wropasi/dashboard.py:1411
+#: app/src/wropasi/handlers/__init__.py:307
+#: app/src/wropasi/handlers/__init__.py:326
+#: app/src/wropasi/handlers/__init__.py:338
+#: app/src/wropasi/handlers/__init__.py:351
+#: app/src/wropasi/handlers/base.py:371 app/src/wropasi/handlers/base.py:450
+#: app/src/wropasi/handlers/base.py:497 app/src/wropasi/handlers/flatpak.py:71
+#: app/src/wropasi/handlers/flatpak.py:116 app/src/wropasi/handlers/snap.py:73
+#: app/src/wropasi/handlers/snap.py:122 app/src/wropasi/handlers/pacman.py:250
+#: app/src/wropasi/handlers/pacman.py:277 app/src/wropasi/handlers/pisi.py:166
 #: app/src/wropasi/handlers/xbps.py:149 app/src/wropasi/handlers/eopkg.py:122
 #: app/src/wropasi/handlers/apk.py:142
+#: app/src/wropasi/handlers/appstream.py:100
+#: app/src/wropasi/handlers/appstream.py:114
+#: app/src/wropasi/handlers/debsrc.py:123
+#: app/src/wropasi/handlers/debsrc.py:137
+#: app/src/wropasi/handlers/desktop.py:131
+#: app/src/wropasi/handlers/flatpakrepo.py:103
+#: app/src/wropasi/handlers/flatpakrepo.py:129
+#: app/src/wropasi/handlers/gentoo.py:119
+#: app/src/wropasi/handlers/gentoo.py:144 app/src/wropasi/handlers/nix.py:81
+#: app/src/wropasi/handlers/nix.py:117 app/src/wropasi/handlers/pgp.py:100
+#: app/src/wropasi/handlers/pgp.py:114 app/src/wropasi/handlers/script.py:94
+#: app/src/wropasi/handlers/srcrpm.py:101
+#: app/src/wropasi/handlers/srcrpm.py:115 app/src/wropasi/handlers/udeb.py:87
 msgid "OK"
 msgstr "Peki"
 
-#: app/src/wropasi/app.py:631
+#: app/src/wropasi/app.py:894
 msgid "Run AppImage?"
 msgstr "AppImage Çalıştırılsın mı?"
 
-#: app/src/wropasi/app.py:633
+#: app/src/wropasi/app.py:896
 #, python-brace-format
 msgid ""
 "wropasi will grant executable permission to <b>{name}</b> (if needed) and "
@@ -154,11 +250,11 @@ msgstr ""
 "wropasi, gerekiyorsa <b>{name}</b> dosyasına çalıştırma izni verecek ve "
 "doğrudan başlatacaktır."
 
-#: app/src/wropasi/app.py:643
+#: app/src/wropasi/app.py:906
 msgid "Remember my choice for this AppImage"
 msgstr "Bu AppImage için seçimimi hatırla"
 
-#: app/src/wropasi/app.py:649
+#: app/src/wropasi/app.py:912
 msgid ""
 "Next time you open this file, it will launch directly without showing "
 "wropasi."
@@ -166,32 +262,32 @@ msgstr ""
 "Bu dosyayı bir sonraki açışınızda wropasi penceresi gösterilmeden doğrudan "
 "başlatılır."
 
-#: app/src/wropasi/app.py:660 app/src/wropasi/app.py:739
+#: app/src/wropasi/app.py:923 app/src/wropasi/app.py:1002
 msgid "Cancel"
 msgstr "İptal"
 
-#: app/src/wropasi/app.py:661
+#: app/src/wropasi/app.py:924
 msgid "Run"
 msgstr "Çalıştır"
 
-#: app/src/wropasi/app.py:671 app/src/wropasi/app.py:701
+#: app/src/wropasi/app.py:934 app/src/wropasi/app.py:964
 msgid "File Not Found"
 msgstr "Dosya Bulunamadı"
 
-#: app/src/wropasi/app.py:672 app/src/wropasi/app.py:702
+#: app/src/wropasi/app.py:935 app/src/wropasi/app.py:965
 msgid "The AppImage file could not be found on disk."
 msgstr "AppImage dosyası diskte bulunamadı."
 
-#: app/src/wropasi/app.py:682
+#: app/src/wropasi/app.py:945
 msgid "Launch Failed"
 msgstr "Başlatma Başarısız"
 
-#: app/src/wropasi/app.py:683
+#: app/src/wropasi/app.py:946
 #, python-brace-format
 msgid "Could not run the AppImage: {error}"
 msgstr "AppImage çalıştırılamadı: {error}"
 
-#: app/src/wropasi/app.py:721
+#: app/src/wropasi/app.py:984
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -205,7 +301,7 @@ msgstr ""
 "Sisteminizde kurulu değil; ancak Flathub üzerinden Flatpak ile indirip "
 "kurabilirsiniz."
 
-#: app/src/wropasi/app.py:728
+#: app/src/wropasi/app.py:991
 msgid ""
 "<b>Gear Lever</b> integrates AppImages into your application menu so you can "
 "use them like regular installed apps.\n"
@@ -219,36 +315,38 @@ msgstr ""
 "Flathub üzerinden Flatpak ile kurulabilir, ancak sisteminizde henüz Flatpak "
 "kurulu değil."
 
-#: app/src/wropasi/app.py:735
+#: app/src/wropasi/app.py:998
 msgid "Gear Lever is Not Installed"
 msgstr "Gear Lever Kurulu Değil"
 
-#: app/src/wropasi/app.py:740
+#: app/src/wropasi/app.py:1003
 msgid "View on Flathub"
 msgstr "Flathub'da Görüntüle"
 
-#: app/src/wropasi/app.py:742
+#: app/src/wropasi/app.py:1005
 msgid "Install via Flatpak"
 msgstr "Flatpak ile Kur"
 
-#: app/src/wropasi/app.py:746 app/src/wropasi/app.py:761
-#: app/src/wropasi/handlers/flatpak.py:83
+#: app/src/wropasi/app.py:1009 app/src/wropasi/app.py:1024
+#: app/src/wropasi/handlers/flatpak.py:84
+#: app/src/wropasi/handlers/flatpakrepo.py:109
+#: app/src/wropasi/handlers/flatpakrepo.py:114
 msgid "Install Flatpak"
 msgstr "Flatpak'i Kur"
 
-#: app/src/wropasi/app.py:755
+#: app/src/wropasi/app.py:1018
 msgid "Install Gear Lever via Flatpak"
 msgstr "Gear Lever'ı Flatpak ile Kur"
 
-#: app/src/wropasi/app.py:756
+#: app/src/wropasi/app.py:1019
 msgid "Run this command in your terminal to install Gear Lever:"
 msgstr "Gear Lever'ı kurmak için terminalinizde bu komutu çalıştırın:"
 
-#: app/src/wropasi/app.py:766 app/src/wropasi/handlers/flatpak.py:88
+#: app/src/wropasi/app.py:1029 app/src/wropasi/handlers/flatpak.py:89
 msgid "Flatpak Installation"
 msgstr "Flatpak Kurulumu"
 
-#: app/src/wropasi/app.py:768 app/src/wropasi/handlers/flatpak.py:90
+#: app/src/wropasi/app.py:1031 app/src/wropasi/handlers/flatpak.py:91
 msgid ""
 "No graphical software store or PackageKit service was found.\n"
 "You can install Flatpak via terminal with this command:"
@@ -256,160 +354,159 @@ msgstr ""
 "Grafiksel yazılım mağazası veya PackageKit servisi bulunamadı.\n"
 "Flatpak paketini terminal üzerinden şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/app.py:785 app/src/wropasi/dashboard.py:1096
+#: app/src/wropasi/app.py:1051 app/src/wropasi/dashboard.py:1398
 msgid "Press Enter to close..."
 msgstr "Kapatmak için Enter tuşuna basın..."
 
-#: app/src/wropasi/app.py:853
+#: app/src/wropasi/app.py:1072
 msgid "Got it"
 msgstr "Anladım"
 
-#: app/src/wropasi/dashboard.py:45
-msgid ""
-"The .deb format is the native binary package format of Debian and its many "
-"derivatives, including Ubuntu, Linux Mint, Pop!_OS, elementary OS, Zorin OS, "
-"Kali Linux, and Raspberry Pi OS. Inside a .deb archive are control metadata "
-"(dependencies, maintainer scripts, architecture) and the filesystem payload "
-"installed via dpkg and managed through APT. On compatible systems, wropasi "
-"hands the package directly to your software center or gives you the exact "
-"apt command. On non-Debian distributions, wropasi checks CPU architecture, "
-"warns you before anything breaks, and guides you toward Flathub, Snap Store, "
-"or alien conversion when available."
-msgstr "DPKG (Debian Package); Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Kali Linux ve Raspberry Pi OS gibi pek çok dağıtımın paket yönetim sistemidir. DPKG neredeyse her zaman APT (Advanced Package Tool) paket yöneticisi ile kullanılır. DPKG/APT RPM'e kıyasla daha esnek ve \\\"manuel kontrol\\\" gerektiren bir yapıya sahiptir. Mimari olarak pek \\\"kullanıcı dostu\\\" değildir ancak hala daha Linux ekosisteminde uyumluluğu en yüksek paket yönetim sistemidir."
-
 #: app/src/wropasi/dashboard.py:62
 msgid ""
-"RPM (RPM Package Manager) is the native package format used across Fedora, "
-"Red Hat Enterprise Linux, CentOS Stream, Rocky Linux, AlmaLinux, Nobara, and "
-"the openSUSE family (Tumbleweed, Leap, Slowroll). RPM packages embed "
-"cryptographic headers, dependency specs, and architecture metadata that DNF "
-"or Zypper resolves against system repositories. When opened on a matching "
-"system, wropasi offers GUI or terminal installation; on incompatible systems "
-"it explains the mismatch, guards against source RPM (.src.rpm) confusion, "
-"and suggests universal alternatives or alien conversion."
-msgstr "RPM (Red Hat Package Manger); Fedora, Red Hat Enterprise Linux, CentOS, Rocky Linux, AlmaLinux, Nobara ve openSUSE dağıtımları tarafından kullanılan yerel paket yönetim sistemidir. RPM paketleri; DNF (Fedora) veya Zypper (openSUSE) paket yöneticileri RPM tabanlıdır ve .rpm paket formatlarıyla çalışır. RPM, muadili APT/DPKG'ye kıyasla açık ara bağımlılık çözmede daha iyidir ve APT'ye kıyasla çok daha \\\"akıllıdır\\\". Uyumluluğu DPKG kadar geniştir ancak özellikle yeni çıkan bazı yazılımlar hala daha sıkça ilk olarak .deb paketi olarak dağıtılır."
+"DPKG (Debian Package) is the package management system of many distributions "
+"such as Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Kali Linux, and "
+"Raspberry Pi OS. DPKG is almost always used with the APT (Advanced Package "
+"Tool) package manager. Compared to RPM, DPKG/APT has a more flexible "
+"structure that requires \"manual control\". Architecturally it is not very "
+"\"user-friendly\", but it is still the package management system with the "
+"highest compatibility in the Linux ecosystem."
+msgstr "DPKG (Debian Package); Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Kali Linux ve Raspberry Pi OS gibi pek çok dağıtımın paket yönetim sistemidir. DPKG neredeyse her zaman APT (Advanced Package Tool) paket yöneticisi ile kullanılır. DPKG/APT RPM'e kıyasla daha esnek ve \\\"manuel kontrol\\\" gerektiren bir yapıya sahiptir. Mimari olarak pek \\\"kullanıcı dostu\\\" değildir ancak hala daha Linux ekosisteminde uyumluluğu en yüksek paket yönetim sistemidir."
 
 #: app/src/wropasi/dashboard.py:79
 msgid ""
-"Flatpak is a distribution-independent sandboxing framework designed to run "
-"the same desktop application on almost any Linux system with consistent "
-"runtimes and permission isolation. wropasi handles both offline bundles "
-"(.flatpak) and remote installation references (.flatpakref). If Flatpak is "
-"already installed, it opens your software center or provides the exact "
-"flatpak install command. If Flatpak is missing, wropasi offers to install it "
-"for you via PackageKit or your native package manager."
+"RPM (Red Hat Package Manager) is the native package management system used "
+"by Fedora, Red Hat Enterprise Linux, CentOS, Rocky Linux, AlmaLinux, Nobara, "
+"and openSUSE distributions. RPM packages are managed by RPM-based package "
+"managers such as DNF (Fedora) or Zypper (openSUSE) and work with the .rpm "
+"package format. Compared to its counterpart APT/DPKG, RPM is far better at "
+"dependency resolution and is much \"smarter\" than APT. Its compatibility is "
+"as broad as DPKG, but some newly released software is still more often "
+"distributed first as a .deb package."
+msgstr "RPM (Red Hat Package Manger); Fedora, Red Hat Enterprise Linux, CentOS, Rocky Linux, AlmaLinux, Nobara ve openSUSE dağıtımları tarafından kullanılan yerel paket yönetim sistemidir. RPM paketleri; DNF (Fedora) veya Zypper (openSUSE) paket yöneticileri RPM tabanlıdır ve .rpm paket formatlarıyla çalışır. RPM, muadili APT/DPKG'ye kıyasla açık ara bağımlılık çözmede daha iyidir ve APT'ye kıyasla çok daha \\\"akıllıdır\\\". Uyumluluğu DPKG kadar geniştir ancak özellikle yeni çıkan bazı yazılımlar hala daha sıkça ilk olarak .deb paketi olarak dağıtılır."
+
+#: app/src/wropasi/dashboard.py:98
+msgid ""
+"Say hello to Linux's universal package manager! Flatpak runs applications in "
+"a sandbox isolated from your system, so it works on almost every Linux "
+"distribution. Flatpak packages can be discovered and downloaded through "
+"Flathub. Flatpak packages may be a bit bulkier compared to native package "
+"managers, may not follow the system theme, or may stay exempt from certain "
+"system features. (Of course, package permissions can be controlled.) But for "
+"obvious reasons, it is Linux's most compatible package manager and is "
+"\"safer\" compared to the others."
 msgstr "Linux'un evrensel paket yöneticisine merhaba diyin! Flatpak yazılımları sisteminizden izole bir kum havuzunda çalıştırır ve bu sayede neredeyse her Linux dağıtımında çalışır. Flathub üzerinden Flatpak paketleri keşfedilebilir ve indirilebilir. Flatapak paketleri yerel paket yöneticilerine kıyasla biraz daha hantal olabilir, sistem temasını takip etmeyebilir veya sistemin belirli özelliklerinden muaf kalabilir. (Tabii ki paket izinleri kontrol edilebilir.) Ancak bariz sebeplerden ötürü Linux'un uyumluluğu en yüksek paket yöneticisidir ve diğerlerine kıyasla daha \"güvenlidir.\""
 
-#: app/src/wropasi/dashboard.py:95
+#: app/src/wropasi/dashboard.py:117
 msgid ""
-"Snap is Canonical's universal self-contained package format backed by the "
-"snapd daemon. Each .snap file is a read-only SquashFS image bundled with its "
-"dependencies and confinement policy, allowing it to work across Ubuntu and "
-"other distributions where snapd is enabled. wropasi detects whether snapd is "
-"present on your device: when available, it guides you to install the local "
-"snap with the appropriate flags; when missing, it explains how to enable "
-"snapd or find the app elsewhere."
+"Snap is a universal, self-contained package format developed by Canonical "
+"that works with the snapd service in the background. Each .snap file is a "
+"read-only SquashFS image packaged together with its dependencies and "
+"confinement policy; this way it works on Ubuntu and other distributions "
+"where snapd is enabled. Although it is universal like Flatpak, it is much "
+"less common and is a package manager generally used only in the Ubuntu "
+"ecosystem."
 msgstr "Snap, Canonical tarafından geliştirilen ve arka planda snapd servisiyle çalışan evrensel, kendi kendine yeten bir paket formatıdır. Her .snap dosyası bağımlılıkları ve kısıtlama politikasıyla birlikte paketlenmiş salt okunur bir SquashFS imajıdır; bu sayede snapd etkinleştirilmiş Ubuntu ve diğer dağıtımlarda çalışır. Flatpak gibi evrensel olsa da çok daha az yaygın ve genelde sadece Ubuntu ekosisteminde kullanılan bir paket yöneticisidir."
 
-#: app/src/wropasi/dashboard.py:111
+#: app/src/wropasi/dashboard.py:135
 msgid ""
-"AppImage is a portable single-file application format that requires no root "
-"permissions or system-wide installation—you simply mark the file executable "
-"and run it. Because new users often double-click an AppImage expecting a "
-"wizard, wropasi explains what it is, lets you launch it directly (setting "
-"only the safe user execute bit), optionally remembers trusted files using "
-"SHA-256 tamper verification, and integrates smoothly with Gear Lever for "
-"desktop menu management."
+"AppImage is a portable single-file application format that does not require "
+"root privileges or system-wide installation; you can mark the file as "
+"executable and launch it directly."
 msgstr "AppImage, root yetkisi veya sistem genelinde kurulum gerektirmeyen taşınabilir tek dosya uygulama formatıdır; dosyayı çalıştırılabilir olarak işaretleyip doğrudan başlatabilirsiniz."
 
-#: app/src/wropasi/dashboard.py:126
+#: app/src/wropasi/dashboard.py:149
 msgid ""
-"Arch Linux and its derivatives—Manjaro, EndeavourOS, CachyOS, Garuda, Artix, "
-"and BlackArch—use compressed tar archives ending in .pkg.tar.zst (or "
-"legacy .xz/.gz/.bz2) containing a .PKGINFO manifest. Pacman manages these "
-"packages directly with rolling-release dependencies. wropasi inspects the "
-"package metadata (even inside zstd archives), validates CPU architecture, "
-"and offers sudo pacman -U on Arch-based systems or clear alternatives "
-"everywhere else."
+"Arch Linux and Arch-based distributions (such as CachyOS, Manjaro, "
+"EndeavourOS) use compressed tar archives with the .pkg.tar.zst (or "
+"legacy .xz/.gz/.bz2) extension containing a .PKGINFO manifest as packages. "
+"These packages are managed and installed with the Pacman package manager "
+"(not the game). Pacman offers a minimal structure in line with the KISS "
+"philosophy, but it is not very user-friendly."
 msgstr "Arch Linux ve Arch tabanlı (CachyOS, Manhjaro, EndeavourOS gibi) dağıtımlarda, içinde .PKGINFO bildirimi bulunan .pkg.tar.zst (veya eski .xz/.gz/.bz2) uzantılı sıkıştırılmış tar arşivlerini paket olarak kullanır. Bu paketler Pacman paket yöneticisi (oyun olan değil) ile yönetilir ve yüklenir. Pacman minimal ve KISS felsefesine uygun bir yapı sunar ama pek kullanıcı dostu değildir."
 
-#: app/src/wropasi/dashboard.py:141
+#: app/src/wropasi/dashboard.py:163
 msgid ""
-"A PKGBUILD is not a precompiled binary package—it is a shell build recipe "
-"used by makepkg and the Arch User Repository (AUR) to download source code, "
-"verify checksums, compile software, and produce a pacman-installable "
-"archive. wropasi warns users to always inspect PKGBUILD files before running "
-"them, shows the makepkg -si workflow on Arch systems, and explains why these "
-"scripts cannot be installed on other distros."
+".PKGBUILD is a file generally obtained through the AUR (Arch User "
+"Repository) that contains uncompiled package recipes, and these files can be "
+"installed on Arch Linux and Arch-based distributions. They are usually "
+"installed on the system with AUR managers such as \"paru\" or \"yay\"."
 msgstr ".PKGBUILD, genel olarak AUR üzerinden (Arch User Repository) elde edilen ve derlenmemiş paket tarifleri içeren bir dosyadır, bu dosyalar Arch Linux ve Arch tabanlı dağıtımlarda sisteme yüklenebilir. Genelde \"paru\" veya \"yay\" gibi AUR yöneticileri ile sisteme yüklenir."
 
-#: app/src/wropasi/dashboard.py:155
+#: app/src/wropasi/dashboard.py:178
 msgid ""
-"The .pisi format is a ZIP-based package containing a metadata.xml descriptor "
-"and payload files, originally created for Pardus and actively used by Pisi "
-"Linux as well as older Solus releases. wropasi reads metadata.xml to "
-"distinguish whether a .pisi archive belongs to Pisi Linux or Solus, ensuring "
-"you never accidentally receive a compatible badge for the wrong ecosystem."
+"The .pisi format is a ZIP-based package originally created for Pardus, now "
+"used by Pisi Linux and older Solus releases, containing a metadata.xml "
+"descriptor and package files. Although nostalgic, it is now an old and "
+"almost never preferred package manager."
 msgstr ".pisi formatı, ilk olarak Pardus için oluşturulan ve günümüzde Pisi Linux ile eski Solus sürümlerinde kullanılan, içinde metadata.xml tanımlayıcısı ve paket dosyaları barındıran ZIP tabanlı bir pakettir. Nostaljik olsa da artık eski ve neredeyse hiç tercih edilmeyen bir paket yöneticisidir."
 
-#: app/src/wropasi/dashboard.py:169
+#: app/src/wropasi/dashboard.py:193
 msgid ""
-"eopkg is the modern evolution of the PiSi package format used exclusively by "
-"Solus Linux. Like .pisi, an .eopkg file is a structured archive containing "
-"XML metadata (name, release, architecture, and dependencies). On Solus, "
-"wropasi provides the sudo eopkg it installation path and software center "
-"handoff; on other systems it clearly explains the incompatibility and points "
-"to universal alternatives."
+"eopkg is a modern fork of the PiSi package manager used exclusively by Solus "
+"Linux. Like .pisi, an .eopkg file is a structured archive containing "
+"metadata.xml. It is used on Solus Linux and is \"just some package manager.\""
 msgstr "eopkg, yalnızca Solus Linux tarafından kullanılan ve PiSi paket yöneticisinin modern bir çatalıdır. .pisi gibi .eopkg dosyası da metadata.xml barındıran yapılandırılmış bir arşivdir. Solus Linux'ta kullanılır ve \"herhangi bir paket yöneticisidir."
 
-#: app/src/wropasi/dashboard.py:183
+#: app/src/wropasi/dashboard.py:208
 msgid ""
-"XBPS (X Binary Package System) is the fast, independent package manager "
-"designed for Void Linux on both glibc and musl architectures. An .xbps file "
-"is a compressed tar archive containing a props.plist metadata file. wropasi "
-"parses props.plist (supporting zstd archives as well), handles musl "
-"architecture tokens, and prepares the proper local-repository xbps-install "
-"-R command on Void."
+"XBPS (X Binary Package System) is a fast and independent package manager for "
+"Void Linux that works on both glibc and musl architectures. An .xbps file is "
+"a compressed tar archive containing a props.plist metadata file. XBPS is a "
+"fast and minimal package manager, but compared to Pacman it \"tires you out "
+"less.\""
 msgstr "XBPS (X İkili Paket Sistemi), Void Linux için hem glibc hem de musl mimarilerinde çalışan hızlı ve bağımsız bir paket yöneticisidir. Bir .xbps dosyası içinde props.plist metadata dosyası bulunan sıkıştırılmış bir tar arşividir. XBPS hızlı ve minimal bir paket yöneticisidr ama Pacman'e kıyasla sizi \"daha az yorar."
 
-#: app/src/wropasi/dashboard.py:197
+#: app/src/wropasi/dashboard.py:224
 msgid ""
 "Alpine Linux uses lightweight .apk archives (concatenated gzip/tar streams "
-"with a .PKGINFO manifest) tailored for minimal, security-oriented, and "
-"container-based systems powered by musl libc and BusyBox. Because Android "
-"also uses the .apk extension, wropasi inspects the archive contents to "
-"reliably separate Alpine packages from Android APKs (ZIP archives containing "
-"AndroidManifest.xml)."
+"with a .PKGINFO manifest) developed for minimal, security-oriented, and "
+"container-based systems using musl libc and BusyBox. Since Android also uses "
+"the .apk extension, wropasi inspects the archive contents to reliably "
+"distinguish Alpine packages from Android APK files (ZIP archives containing "
+"AndroidManifest.xml). It is a very minimal and fast package manager."
 msgstr "Alpine Linux, musl libc ve BusyBox kullanan minimal, güvenlik odaklı ve konteyner tabanlı sistemler için geliştirilmiş hafif .apk arşivleri (.PKGINFO bildirimli ardışık gzip/tar akışları) kullanır. Android de .apk uzantısını kullandığından wropasi arşiv içeriğini inceleyerek Alpine paketlerini Android APK dosyalarından (AndroidManifest.xml içeren ZIP arşivleri) güvenilir biçimde ayırt eder. Çok minimal ve hızlı bir paket yöneticisidir."
 
-#: app/src/wropasi/dashboard.py:210
+#: app/src/wropasi/dashboard.py:238
 msgid ""
-"Flatpak is the most widely adopted universal desktop packaging system on "
-"Linux. Installing Flatpak enables access to Flathub, where thousands of "
-"modern apps are shipped in isolated sandboxes with up-to-date dependencies. "
-"Whenever a downloaded .deb, .rpm, or other native package does not match "
-"your distribution, Flatpak is usually the safest and easiest alternative."
-msgstr "Flatpak, Linux'ta en yaygın kullanılan evrensel masaüstü paketleme sistemidir. Flatpak kurduğunuzda binlerce modern uygulamanın güncel bağımlılıklarla yalıtılmış kum havuzlarında sunulduğu Flathub'a erişebilirsiniz. İndirdiğiniz bir .deb, .rpm veya başka bir yerel paket dağıtımınızla uyuşmadığında Flatpak genellikle en güvenli ve en kolay alternatiftir."
+"Flatpak is Linux's most common universal package manager. Packages installed "
+"through Flatpak run in isolated sandboxes, and each one uses only its own "
+"dependencies. It is user-friendly, reliable, compatible, and practical, but "
+"it can be a bit \"bulky\" and some applications may require manual "
+"permission changes."
+msgstr "Flatpak, Linux'un en yaygın evrensel paket yöneticisidir. Flatpak üzerinden yüklenen paketler yalıtılmış sandboxlarda çalışır ve her biri sadece kendi bağımlılığını kullanır. Kullanıcı dostu, güvenilir, uyumlu ve pratiktir ancak biraz \"bulky\" olabilir ve bazı uygulamalar manuel olarak izin değiştirilmesini gerektirebilir."
 
-#: app/src/wropasi/dashboard.py:216
+#: app/src/wropasi/dashboard.py:243
 msgid ""
 "Snapd is the background service required to install and run Snap packages "
 "from the Snap Store. Many commercial and open-source Linux applications "
 "publish official Snap builds that auto-update in the background across "
 "distributions. Installing snapd lets you handle .snap files and search the "
 "Snap Store directly when no native or Flatpak build is available."
-msgstr "Snapd, Snap Store'dan Snap paketleri kurmak ve çalıştırmak için gereken arka plan servisidir. Pek çok ticari ve açık kaynaklı Linux uygulaması, dağıtımlar arasında arka planda otomatik güncellenen resmi Snap sürümleri yayınlar. snapd kurarak yerel veya Flatpak sürümü bulunmayan durumlarda .snap dosyalarını açabilir ve doğrudan Snap Store'da arama yapabilirsiniz."
+msgstr ""
+"Snapd, Snap Store'dan Snap paketleri kurmak ve çalıştırmak için gereken arka "
+"plan servisidir. Pek çok ticari ve açık kaynaklı Linux uygulaması, "
+"dağıtımlar arasında arka planda otomatik güncellenen resmi Snap sürümleri "
+"yayınlar. snapd kurarak yerel veya Flatpak sürümü bulunmayan "
+"durumlarda .snap dosyalarını açabilir ve doğrudan Snap Store'da arama "
+"yapabilirsiniz."
 
-#: app/src/wropasi/dashboard.py:222
+#: app/src/wropasi/dashboard.py:249
 msgid ""
 "Alien is a command-line converter that attempts to translate binary packages "
 "between .deb and .rpm formats. It is intended as a last-resort fallback when "
 "neither a native package, Flatpak, Snap, nor AppImage exists. Because "
 "library names and maintainer scripts differ across distributions, converted "
 "packages may need manual adjustments and should always be used with caution."
-msgstr "Alien, ikili paketleri .deb ve .rpm formatları arasında dönüştürmeye çalışan bir komut satırı aracıdır. Ne yerel paket, ne Flatpak, ne Snap ne de AppImage bulunamadığında son çare olarak kullanılmalıdır. Kütüphane adları ve bakımcı betikleri dağıtımlar arasında farklılık gösterdiğinden dönüştürülen paketler elle müdahale gerektirebilir ve her zaman dikkatli kullanılmalıdır."
+msgstr ""
+"Alien, ikili paketleri .deb ve .rpm formatları arasında dönüştürmeye çalışan "
+"bir komut satırı aracıdır. Ne yerel paket, ne Flatpak, ne Snap ne de "
+"AppImage bulunamadığında son çare olarak kullanılmalıdır. Kütüphane adları "
+"ve bakımcı betikleri dağıtımlar arasında farklılık gösterdiğinden "
+"dönüştürülen paketler elle müdahale gerektirebilir ve her zaman dikkatli "
+"kullanılmalıdır."
 
-#: app/src/wropasi/dashboard.py:228
+#: app/src/wropasi/dashboard.py:255
 msgid ""
 "Distrobox lets you run almost any Linux distribution inside a tightly "
 "integrated container using Podman or Docker. Unlike isolated VMs, apps "
@@ -417,194 +514,244 @@ msgid ""
 "display, audio, and even export launchers straight to your desktop menu. It "
 "is the cleanest way to run an incompatible .deb, .rpm, or Arch package "
 "without modifying your host system."
-msgstr "Distrobox, Podman veya Docker kullanarak neredeyse her Linux dağıtımını ana sisteminizle sıkı bütünleşmiş bir konteyner içinde çalıştırmanızı sağlar. Yalıtılmış sanal makinelerin aksine, Distrobox içindeki uygulamalar ev dizininizi, ekranınızı ve ses sisteminizi paylaşır; hatta başlatıcılarını doğrudan masaüstü menünüze aktarabilir. Ana sisteminizi bozmadan uyumsuz bir .deb, .rpm veya Arch paketini çalıştırmanın en temiz yoludur."
+msgstr ""
+"Distrobox, Podman veya Docker kullanarak neredeyse her Linux dağıtımını ana "
+"sisteminizle sıkı bütünleşmiş bir konteyner içinde çalıştırmanızı sağlar. "
+"Yalıtılmış sanal makinelerin aksine, Distrobox içindeki uygulamalar ev "
+"dizininizi, ekranınızı ve ses sisteminizi paylaşır; hatta başlatıcılarını "
+"doğrudan masaüstü menünüze aktarabilir. Ana sisteminizi bozmadan uyumsuz "
+"bir .deb, .rpm veya Arch paketini çalıştırmanın en temiz yoludur."
 
-#: app/src/wropasi/dashboard.py:234
+#: app/src/wropasi/dashboard.py:261
 msgid ""
 "Toolbx creates interactive container environments designed especially for "
 "Fedora Silverblue and other immutable Linux desktops, though it works on "
 "traditional distributions too. It lets you install CLI tools and development "
 "packages in a separate user-space container while keeping your base "
 "operating system clean and reproducible."
-msgstr "Toolbx, özellikle Fedora Silverblue ve diğer değişmez (immutable) Linux masaüstleri için tasarlanmış (ancak geleneksel dağıtımlarda da çalışan) etkileşimli konteyner ortamları oluşturur. Ana işletim sisteminizi temiz ve tekrarlanabilir tutarken komut satırı araçlarını ve geliştirme paketlerini ayrı bir kullanıcı alanı konteynerine kurmanıza olanak tanır."
+msgstr ""
+"Toolbx, özellikle Fedora Silverblue ve diğer değişmez (immutable) Linux "
+"masaüstleri için tasarlanmış (ancak geleneksel dağıtımlarda da çalışan) "
+"etkileşimli konteyner ortamları oluşturur. Ana işletim sisteminizi temiz ve "
+"tekrarlanabilir tutarken komut satırı araçlarını ve geliştirme paketlerini "
+"ayrı bir kullanıcı alanı konteynerine kurmanıza olanak tanır."
 
-#: app/src/wropasi/dashboard.py:239
+#: app/src/wropasi/dashboard.py:266
 msgid ""
-"PackageKit provides a unified D-Bus service and the pkcon command-line "
-"utility that sit on top of your distribution's native package manager (APT, "
-"DNF, Zypper, Pacman, and more). Graphical software centers and wropasi "
-"itself rely on PackageKit to query, install, and manage packages "
-"consistently without needing distribution-specific GUI frontends."
+"PackageKit provides a unified D-Bus service and the pkcon command-line tool "
+"that run on top of your distribution's native package manager (APT, DNF, "
+"Zypper, Pacman, etc.). Graphical software centers and wropasi itself use "
+"PackageKit to query, install, and manage packages without depending on "
+"distribution-specific interfaces. In other words, PackageKit is a translator "
+"between software requests and your package manager."
 msgstr "PackageKit, dağıtımınızın yerel paket yöneticisinin (APT, DNF, Zypper, Pacman vb.) üzerinde çalışan birleşik bir D-Bus servisi ve pkcon komut satırı aracı sağlar. Grafiksel yazılım merkezleri ve wropasi'nin kendisi, dağıtıma özel arayüzlere bağımlı olmadan paket sorgulamak, kurmak ve yönetmek için PackageKit'ten yararlanır. Yani packagekit yazılım istekleri ve paket yöneticiniz arasında bir çevirmendir."
 
-#: app/src/wropasi/dashboard.py:245
+#: app/src/wropasi/dashboard.py:273
 msgid ""
 "GNOME Software is a user-friendly graphical app store that supports "
 "PackageKit native repositories, local .deb/.rpm files, Flatpak, and (with "
-"plugins) Snap. Installing it gives you a complete visual interface that "
+"plugins) Snap. When you install it, you get a complete visual interface that "
 "wropasi can hand compatible packages and companion tool installations over "
-"to."
-msgstr "GNOME Software; PackageKit yerel depolarını, yerel .deb/.rpm dosyalarını, Flatpak'i ve (eklentilerle) Snap'i destekleyen kullanıcı dostu bir grafiksel uygulama mağazasıdır. Kurduğunuzda wropasi'nin uyumlu paketleri ve yardımcı araç kurulumlarını devredebileceği eksiksiz bir görsel arayüze sahip olursunuz." KDE'deki kardeşi "Discover" gibi buda oldukça hantaldır ama iş görür.
+"to. Like its KDE sibling \"Discover\", it is also quite bulky, but it gets "
+"the job done."
+msgstr "GNOME Software; PackageKit yerel depolarını, yerel .deb/.rpm dosyalarını, Flatpak'i ve (eklentilerle) Snap'i destekleyen kullanıcı dostu bir grafiksel uygulama mağazasıdır. Kurduğunuzda wropasi'nin uyumlu paketleri ve yardımcı araç kurulumlarını devredebileceği eksiksiz bir görsel arayüze sahip olursunuz.\" KDE'deki kardeşi \"Discover\" gibi buda oldukça hantaldır ama iş görür."
 
-#: app/src/wropasi/dashboard.py:250
+#: app/src/wropasi/dashboard.py:279
 msgid ""
-"Gear Lever is a dedicated utility for managing AppImage files. It moves "
-"AppImages into a single folder, sets executable permissions safely, extracts "
-"icons, creates desktop menu entries, and supports in-place updates. It is "
-"installed from Flathub via Flatpak and integrates directly with wropasi's "
-"AppImage dialog."
+"Gear Lever is a dedicated tool developed for managing AppImage files. It "
+"collects AppImage files into a single folder, safely sets execute "
+"permissions, extracts icons, creates desktop menu entries, and supports "
+"automatic updates. It is installed from Flathub and integrates directly with "
+"wropasi's AppImage window."
 msgstr "Gear Lever, AppImage dosyalarını yönetmek için geliştirilmiş özel bir araçtır. AppImage dosyalarını tek bir klasörde toplar, çalıştırma izinlerini güvenle ayarlar, simgeleri çıkarır, masaüstü menü girdileri oluşturur ve otomatik güncellemeyi destekler. Flathub üzerinden kurulur ve wropasi'nin AppImage penceresiyle doğrudan bütünleşir."
 
-#: app/src/wropasi/dashboard.py:363
+#: app/src/wropasi/dashboard.py:392
 msgid "Refresh System Information"
 msgstr "Sistem Bilgilerini Yenile"
 
-#: app/src/wropasi/dashboard.py:370 app/src/wropasi/tray.py:189
+#: app/src/wropasi/dashboard.py:399 app/src/wropasi/tray.py:189
 msgid "Quit wropasi"
 msgstr "wropasi'den Çık"
 
-#: app/src/wropasi/dashboard.py:384 app/src/wropasi/dashboard.py:452
+#: app/src/wropasi/dashboard.py:413 app/src/wropasi/dashboard.py:482
 msgid "System"
 msgstr "Sistem"
 
-#: app/src/wropasi/dashboard.py:390 app/src/wropasi/dashboard.py:453
+#: app/src/wropasi/dashboard.py:419 app/src/wropasi/dashboard.py:483
 msgid "Tools"
 msgstr "Araçlar"
 
-#: app/src/wropasi/dashboard.py:396 app/src/wropasi/dashboard.py:454
+#: app/src/wropasi/dashboard.py:425 app/src/wropasi/dashboard.py:484
 #: app/src/wropasi/tray.py:164
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: app/src/wropasi/dashboard.py:402
+#: app/src/wropasi/dashboard.py:431 app/src/wropasi/dashboard.py:485
 msgid "About"
 msgstr "Hakkında"
 
-#: app/src/wropasi/dashboard.py:456
+#: app/src/wropasi/dashboard.py:487
 msgid "System information refreshed"
 msgstr "Sistem bilgileri yenilendi"
 
-#: app/src/wropasi/dashboard.py:473
+#: app/src/wropasi/dashboard.py:504
 msgid "Your System & Supported Package Formats"
 msgstr "Sisteminiz ve Desteklenen Paket Formatları"
 
-#: app/src/wropasi/dashboard.py:480
+#: app/src/wropasi/dashboard.py:511
 msgid ""
 "wropasi inspects your Linux environment in real time without relying on "
 "stale caches. Below you can see the native package manager detected on this "
 "device, available universal ecosystems, and a complete breakdown of every "
 "package format wropasi understands—along with how each one interacts with "
 "your system."
-msgstr "wropasi, eski önbelleklere güvenmek yerine Linux ortamınızı gerçek zamanlı olarak inceler. Aşağıda bu cihazda algılanan yerel paket yöneticisini, kullanılabilir evrensel ekosistemleri ve wropasi'nin tanıdığı tüm paket formatlarının sisteminizle nasıl etkileşime girdiğine dair ayrıntılı bir listeyi görebilirsiniz."
+msgstr ""
+"wropasi, eski önbelleklere güvenmek yerine Linux ortamınızı gerçek zamanlı "
+"olarak inceler. Aşağıda bu cihazda algılanan yerel paket yöneticisini, "
+"kullanılabilir evrensel ekosistemleri ve wropasi'nin tanıdığı tüm paket "
+"formatlarının sisteminizle nasıl etkileşime girdiğine dair ayrıntılı bir "
+"listeyi görebilirsiniz."
 
-#: app/src/wropasi/dashboard.py:495
+#: app/src/wropasi/dashboard.py:526
 msgid "Detected System Environment"
 msgstr "Algılanan Sistem Ortamı"
 
-#: app/src/wropasi/dashboard.py:497
+#: app/src/wropasi/dashboard.py:528
 msgid ""
 "These values are probed dynamically each time you open wropasi so that newly "
 "installed tools like Flatpak, Snap, Alien, or Gear Lever are recognized "
 "immediately."
-msgstr "Bu değerler wropasi'yi her açtığınızda dinamik olarak sorgulanır; böylece Flatpak, Snap, Alien veya Gear Lever gibi yeni kurduğunuz araçlar anında tanınır."
+msgstr ""
+"Bu değerler wropasi'yi her açtığınızda dinamik olarak sorgulanır; böylece "
+"Flatpak, Snap, Alien veya Gear Lever gibi yeni kurduğunuz araçlar anında "
+"tanınır."
 
-#: app/src/wropasi/dashboard.py:510
-msgid ""
-"Primary package management system detected from /etc/os-release and "
-"available binaries."
-msgstr "/etc/os-release dosyası ve mevcut ikili dosyalar üzerinden algılanan birincil paket yönetim sistemi."
-
-#: app/src/wropasi/dashboard.py:518
-msgid ""
-"Used to verify that downloaded .deb, .rpm, .pkg.tar.*, .xbps, .pisi, .eopkg, "
-"and .apk packages match your processor before installation."
-msgstr "İndirilen .deb, .rpm, .pkg.tar.*, .xbps, .pisi, .eopkg ve .apk paketlerinin kurulumdan önce işlemcinizle eşleştiğini doğrulamak için kullanılır."
-
-#: app/src/wropasi/dashboard.py:525
-msgid "PackageKit Service"
-msgstr "PackageKit Servisi"
-
-#: app/src/wropasi/dashboard.py:527
-msgid ""
-"Allows wropasi and graphical app stores to install packages and companion "
-"tools cleanly over D-Bus without hardcoding a single distribution frontend."
-msgstr "wropasi'nin ve grafiksel uygulama mağazalarının tek bir dağıtım arayüzüne bağımlı kalmadan D-Bus üzerinden paketleri ve yardımcı araçları temiz bir şekilde kurmasını sağlar."
-
-#: app/src/wropasi/dashboard.py:530
-msgid "Available"
-msgstr "Mevcut"
-
-#: app/src/wropasi/dashboard.py:530
-msgid "Not detected"
-msgstr "Algılanmadı"
-
-#: app/src/wropasi/dashboard.py:534
-msgid "Flatpak Support"
-msgstr "Flatpak Desteği"
-
-#: app/src/wropasi/dashboard.py:535
-msgid ""
-"Enables installing sandboxed desktop applications from Flathub "
-"and .flatpak/.flatpakref files."
-msgstr "Flathub üzerinden kum havuzlu masaüstü uygulamalarının ve .flatpak/.flatpakref dosyalarının kurulmasını sağlar."
-
-#: app/src/wropasi/dashboard.py:536 app/src/wropasi/dashboard.py:542
-#: app/src/wropasi/dashboard.py:548
-msgid "Missing"
-msgstr "Eksik"
-
-#: app/src/wropasi/dashboard.py:540
-msgid "Snap Support"
-msgstr "Snap Desteği"
+#: app/src/wropasi/dashboard.py:539
+msgid "Native Package Manager"
+msgstr "Yerel Paket Yöneticisi"
 
 #: app/src/wropasi/dashboard.py:541
 msgid ""
+"Primary package management system detected from /etc/os-release and "
+"available binaries."
+msgstr ""
+"/etc/os-release dosyası ve mevcut ikili dosyalar üzerinden algılanan "
+"birincil paket yönetim sistemi."
+
+#: app/src/wropasi/dashboard.py:547
+msgid "CPU Architecture"
+msgstr "İşlemci Mimarisi"
+
+#: app/src/wropasi/dashboard.py:549
+msgid ""
+"Used to verify that downloaded .deb, .rpm, .pkg.tar.*, .xbps, .pisi, .eopkg, "
+"and .apk packages match your processor before installation."
+msgstr ""
+"İndirilen .deb, .rpm, .pkg.tar.*, .xbps, .pisi, .eopkg ve .apk paketlerinin "
+"kurulumdan önce işlemcinizle eşleştiğini doğrulamak için kullanılır."
+
+#: app/src/wropasi/dashboard.py:556
+msgid "PackageKit Service"
+msgstr "PackageKit Servisi"
+
+#: app/src/wropasi/dashboard.py:558
+msgid ""
+"Allows wropasi and graphical app stores to install packages and companion "
+"tools cleanly over D-Bus without hardcoding a single distribution frontend."
+msgstr ""
+"wropasi'nin ve grafiksel uygulama mağazalarının tek bir dağıtım arayüzüne "
+"bağımlı kalmadan D-Bus üzerinden paketleri ve yardımcı araçları temiz bir "
+"şekilde kurmasını sağlar."
+
+#: app/src/wropasi/dashboard.py:561
+msgid "Available"
+msgstr "Mevcut"
+
+#: app/src/wropasi/dashboard.py:561
+msgid "Not detected"
+msgstr "Algılanmadı"
+
+#: app/src/wropasi/dashboard.py:565
+msgid "Flatpak Support"
+msgstr "Flatpak Desteği"
+
+#: app/src/wropasi/dashboard.py:566
+msgid ""
+"Enables installing sandboxed desktop applications from Flathub "
+"and .flatpak/.flatpakref files."
+msgstr ""
+"Flathub üzerinden kum havuzlu masaüstü uygulamalarının "
+"ve .flatpak/.flatpakref dosyalarının kurulmasını sağlar."
+
+#: app/src/wropasi/dashboard.py:567 app/src/wropasi/dashboard.py:573
+#: app/src/wropasi/dashboard.py:579 app/src/wropasi/dashboard.py:721
+msgid "Installed"
+msgstr "Kurulu"
+
+#: app/src/wropasi/dashboard.py:567 app/src/wropasi/dashboard.py:573
+#: app/src/wropasi/dashboard.py:579
+msgid "Missing"
+msgstr "Eksik"
+
+#: app/src/wropasi/dashboard.py:571
+msgid "Snap Support"
+msgstr "Snap Desteği"
+
+#: app/src/wropasi/dashboard.py:572
+msgid ""
 "Enables opening local .snap images and searching the Snap Store when snapd "
 "is installed."
-msgstr "snapd kurulu olduğunda yerel .snap imajlarının açılmasını ve Snap Store'da arama yapılmasını sağlar."
+msgstr ""
+"snapd kurulu olduğunda yerel .snap imajlarının açılmasını ve Snap Store'da "
+"arama yapılmasını sağlar."
 
-#: app/src/wropasi/dashboard.py:546
+#: app/src/wropasi/dashboard.py:577
 msgid "Alien Converter"
 msgstr "Alien Dönüştürücü"
 
-#: app/src/wropasi/dashboard.py:547
+#: app/src/wropasi/dashboard.py:578
 msgid ""
 "Optional command-line utility for converting between .deb and .rpm packages "
 "in desperate situations."
-msgstr "Çaresiz kalınan durumlarda .deb ve .rpm paketleri arasında dönüşüm yapmak için kullanılan isteğe bağlı komut satırı aracı."
+msgstr ""
+"Çaresiz kalınan durumlarda .deb ve .rpm paketleri arasında dönüşüm yapmak "
+"için kullanılan isteğe bağlı komut satırı aracı."
 
-#: app/src/wropasi/dashboard.py:563
+#: app/src/wropasi/dashboard.py:594
 msgid "Supported Package Managers & Formats"
 msgstr "Desteklenen Paket Yöneticileri ve Formatlar"
 
-#: app/src/wropasi/dashboard.py:565
+#: app/src/wropasi/dashboard.py:596
 msgid ""
 "Click any format below to read a detailed explanation of which Linux "
 "distributions use it, what is inside the package file, and how wropasi "
 "handles it on your system."
-msgstr "Hangi Linux dağıtımlarının kullandığını, paket dosyasının içinde ne olduğunu ve wropasi'nin bu formatı sisteminizde nasıl ele aldığını görmek için aşağıdaki herhangi bir formata tıklayın."
+msgstr ""
+"Hangi Linux dağıtımlarının kullandığını, paket dosyasının içinde ne olduğunu "
+"ve wropasi'nin bu formatı sisteminizde nasıl ele aldığını görmek için "
+"aşağıdaki herhangi bir formata tıklayın."
 
-#: app/src/wropasi/dashboard.py:574
+#: app/src/wropasi/dashboard.py:605
 msgid "Universal"
 msgstr "Evrensel"
 
-#: app/src/wropasi/dashboard.py:577
+#: app/src/wropasi/dashboard.py:608
 msgid "Tool Missing"
 msgstr "Araç Eksik"
 
-#: app/src/wropasi/dashboard.py:580
+#: app/src/wropasi/dashboard.py:611
 msgid "Compatible"
 msgstr "Uyumlu"
 
-#: app/src/wropasi/dashboard.py:583
+#: app/src/wropasi/dashboard.py:614
 msgid "Foreign Format"
 msgstr "Yabancı Format"
 
-#: app/src/wropasi/dashboard.py:626
+#: app/src/wropasi/dashboard.py:657
 msgid "Companion Package Management Tools"
 msgstr "Yardımcı Paket Yönetim Araçları"
 
-#: app/src/wropasi/dashboard.py:633
+#: app/src/wropasi/dashboard.py:664
 msgid ""
 "Linux offers several complementary ecosystems beyond your distribution's "
 "default package manager. When you download a package built for another "
@@ -615,275 +762,529 @@ msgid ""
 "Use the buttons below to download and install these tools through PackageKit "
 "(with automatic fallback to your graphical software center or terminal if "
 "PackageKit is not currently running)."
-msgstr "Linux, dağıtımınızın varsayılan paket yöneticisinin ötesinde çeşitli tamamlayıcı ekosistemler sunar. Başka bir dağıtım için hazırlanmış bir paket indirdiğinizde; Flatpak, Snapd, Distrobox, Toolbx, Alien veya PackageKit gibi araçların kurulu olması wropasi'nin sizi hemen çalışan bir çözüme yönlendirmesini sağlar.\n\nBu araçları PackageKit üzerinden indirmek ve kurmak için aşağıdaki butonları kullanabilirsiniz (PackageKit çalışmıyorsa grafiksel yazılım merkeziniz veya terminal otomatik olarak devreye girer)."
+msgstr ""
+"Linux, dağıtımınızın varsayılan paket yöneticisinin ötesinde çeşitli "
+"tamamlayıcı ekosistemler sunar. Başka bir dağıtım için hazırlanmış bir paket "
+"indirdiğinizde; Flatpak, Snapd, Distrobox, Toolbx, Alien veya PackageKit "
+"gibi araçların kurulu olması wropasi'nin sizi hemen çalışan bir çözüme "
+"yönlendirmesini sağlar.\n"
+"\n"
+"Bu araçları PackageKit üzerinden indirmek ve kurmak için aşağıdaki butonları "
+"kullanabilirsiniz (PackageKit çalışmıyorsa grafiksel yazılım merkeziniz veya "
+"terminal otomatik olarak devreye girer)."
 
-#: app/src/wropasi/dashboard.py:648
+#: app/src/wropasi/dashboard.py:679
 #, python-brace-format
 msgid "Install Missing Tools via PackageKit ({count})"
 msgstr "Eksik Araçları PackageKit ile Kur ({count})"
 
-#: app/src/wropasi/dashboard.py:659
+#: app/src/wropasi/dashboard.py:690
 msgid "Install Companion Tools"
 msgstr "Yardımcı Araçları Kur"
 
-#: app/src/wropasi/dashboard.py:665
+#: app/src/wropasi/dashboard.py:696
 msgid ""
 "All recommended PackageKit companion tools are already installed on your "
 "system."
 msgstr "Önerilen tüm PackageKit yardımcı araçları sisteminizde zaten kurulu."
 
-#: app/src/wropasi/dashboard.py:675
+#: app/src/wropasi/dashboard.py:706
 msgid "Available Tools"
 msgstr "Kullanılabilir Araçlar"
 
-#: app/src/wropasi/dashboard.py:677
+#: app/src/wropasi/dashboard.py:708
 msgid ""
 "Each entry explains what the tool does, why it matters for cross-distro "
 "package compatibility, and lets you install it directly with PackageKit."
-msgstr "Her girdi aracın ne işe yaradığını, dağıtımlar arası paket uyumluluğu için neden önemli olduğunu açıklar ve doğrudan PackageKit ile kurulum imkânı sunar."
+msgstr ""
+"Her girdi aracın ne işe yaradığını, dağıtımlar arası paket uyumluluğu için "
+"neden önemli olduğunu açıklar ve doğrudan PackageKit ile kurulum imkânı "
+"sunar."
 
-#: app/src/wropasi/dashboard.py:685
+#: app/src/wropasi/dashboard.py:716
 #, python-brace-format
 msgid "Package: {pkg}"
 msgstr "Paket: {pkg}"
 
-#: app/src/wropasi/dashboard.py:692
+#: app/src/wropasi/dashboard.py:723
 msgid "Install"
 msgstr "Kur"
 
-#: app/src/wropasi/dashboard.py:692
+#: app/src/wropasi/dashboard.py:723
 msgid "Install (Flatpak)"
 msgstr "Kur (Flatpak)"
 
-#: app/src/wropasi/dashboard.py:700 app/src/wropasi/dashboard.py:708
+#: app/src/wropasi/dashboard.py:731 app/src/wropasi/dashboard.py:739
 #, python-brace-format
 msgid "Install {name}"
 msgstr "{name} Kur"
 
-#: app/src/wropasi/dashboard.py:710
+#: app/src/wropasi/dashboard.py:741
 msgid ""
 "Gear Lever is installed from Flathub via Flatpak. Run this command in your "
 "terminal to install it:"
-msgstr "Gear Lever, Flatpak aracılığıyla Flathub üzerinden kurulur. Kurmak için terminalde şu komutu çalıştırın:"
+msgstr ""
+"Gear Lever, Flatpak aracılığıyla Flathub üzerinden kurulur. Kurmak için "
+"terminalde şu komutu çalıştırın:"
 
-#: app/src/wropasi/dashboard.py:746
+#: app/src/wropasi/dashboard.py:777
 msgid "Copy terminal command"
 msgstr "Terminal komutunu kopyala"
 
-#: app/src/wropasi/dashboard.py:771
-msgid "System Tray & Startup Behavior"
-msgstr "Sistem Tepsisi ve Başlangıç Davranışı"
+#: app/src/wropasi/dashboard.py:802
+msgid "Package Compatibility Dialog"
+msgstr "Paket Uyumluluk Penceresi"
 
-#: app/src/wropasi/dashboard.py:773
+#: app/src/wropasi/dashboard.py:804
 msgid ""
-"Control how wropasi stays accessible in the background so you can inspect "
-"your system, install missing package tools, or adjust desktop associations "
-"at any time."
-msgstr "Sisteminizi incelemek, eksik paket araçlarını kurmak veya masaüstü ilişkilendirmelerini dilediğiniz zaman düzenlemek için wropasi'nin arka planda nasıl erişilebilir kalacağını yönetin."
+"Control automatic checks and details shown when you open a package file."
+msgstr ""
+"Bir paket dosyası açtığınızda yapılan otomatik kontrolleri ve gösterilen "
+"ayrıntıları yönetin."
 
-#: app/src/wropasi/dashboard.py:779
-msgid "Keep running in the system tray"
-msgstr "Sistem tepsisinde çalışmaya devam et"
-
-#: app/src/wropasi/dashboard.py:781
-msgid ""
-"When enabled, closing this window hides wropasi to your desktop panel's "
-"system tray instead of exiting completely. You can always quit from the tray "
-"menu or the header bar button."
-msgstr "Etkinleştirildiğinde bu pencereyi kapatmak wropasi'yi tamamen kapatmak yerine masaüstü panelinizin sistem tepsisine gizler. Tepsi menüsünden veya başlık çubuğundaki çıkış düğmesinden istediğiniz zaman çıkabilirsiniz."
-
-#: app/src/wropasi/dashboard.py:791
-msgid "Start automatically in the system tray on login"
-msgstr "Oturum açılışında sistem tepsisinde otomatik başlat"
-
-#: app/src/wropasi/dashboard.py:793
-msgid ""
-"Creates a lightweight XDG autostart entry (~/.config/autostart/"
-"io.github.wropasi.tray.desktop) so wropasi starts minimized in the tray "
-"every time you sign in to your desktop session."
-msgstr "Masaüstü oturumunuza her giriş yaptığınızda wropasi'nin tepside küçültülmüş olarak başlaması için hafif bir XDG otomatik başlatma girdisi (~/.config/autostart/io.github.wropasi.tray.desktop) oluşturur."
+#: app/src/wropasi/dashboard.py:808
+msgid "Automatically search local repositories"
+msgstr "Yerel depoları otomatik ara"
 
 #: app/src/wropasi/dashboard.py:810
+msgid ""
+"When opening an incompatible package, check your distribution's local "
+"repository cache (3-second timeout, no network refresh) and offer direct "
+"installation if an exact match exists."
+msgstr ""
+"Uyumsuz bir paket açıldığında dağıtımınızın yerel depo önbelleğini kontrol "
+"eder (3 sn zaman aşımı, ağ yenilemesi yapmaz) ve birebir eşleşme varsa "
+"doğrudan kurulum sunar."
+
+#: app/src/wropasi/dashboard.py:820
+msgid "Local repository search timeout"
+msgstr "Yerel depo arama zaman aşımı"
+
+#: app/src/wropasi/dashboard.py:822
+msgid ""
+"Maximum time (in seconds) to wait for local repository cache lookup before "
+"falling back."
+msgstr ""
+"Yedek seçeneğe geçmeden önce yerel depo önbelleği araması için beklenecek en "
+"fazla süre (saniye)."
+
+#: app/src/wropasi/dashboard.py:831
+msgid "Silent compatible mode"
+msgstr "Sessiz uyumluluk modu"
+
+#: app/src/wropasi/dashboard.py:833
+msgid ""
+"When opening a package that matches your system, skip the confirmation "
+"dialog and hand it straight to your software center or PackageKit."
+msgstr ""
+"Sisteminizle uyumlu bir paket açıldığında onay penceresini atlayarak "
+"doğrudan yazılım mağazasına veya PackageKit'e devreder."
+
+#: app/src/wropasi/dashboard.py:843
+msgid "Show package details chips"
+msgstr "Paket ayrıntı etiketlerini göster"
+
+#: app/src/wropasi/dashboard.py:845
+msgid ""
+"Display compact badges for file extension, CPU architecture, file size, and "
+"detected package manager under the dialog message."
+msgstr ""
+"Pencere mesajının altında dosya uzantısı, CPU mimarisi, dosya boyutu ve "
+"algılanan paket yöneticisi için küçük bilgi etiketleri gösterir."
+
+#: app/src/wropasi/dashboard.py:856
+msgid "Search & Alternatives"
+msgstr "Arama ve Alternatifler"
+
+#: app/src/wropasi/dashboard.py:858
+msgid ""
+"Customize which store appears first and which search engine is used for "
+"manual lookups."
+msgstr ""
+"Hangi mağazanın önce görüneceğini ve elle aramalarda hangi arama motorunun "
+"kullanılacağını özelleştirin."
+
+#: app/src/wropasi/dashboard.py:862
+msgid "Flathub (Flatpak) first"
+msgstr "Önce Flathub (Flatpak)"
+
+#: app/src/wropasi/dashboard.py:862
+msgid "Snap Store first"
+msgstr "Önce Snap Store"
+
+#: app/src/wropasi/dashboard.py:864
+msgid "Preferred alternative store"
+msgstr "Tercih edilen alternatif mağaza"
+
+#: app/src/wropasi/dashboard.py:865
+msgid ""
+"Determines the order of Flathub and Snap Store actions when both are "
+"installed."
+msgstr ""
+"İkisi de kurulu olduğunda Flathub ve Snap Store seçeneklerinin sırasını "
+"belirler."
+
+#: app/src/wropasi/dashboard.py:876
+msgid "Default web search engine"
+msgstr "Varsayılan web arama motoru"
+
+#: app/src/wropasi/dashboard.py:877
+msgid "Used when clicking 'Search the Web Manually' in a package dialog."
+msgstr ""
+"Bir paket penceresinde 'Web'de Elle Ara' seçeneğine tıklandığında kullanılır."
+
+#: app/src/wropasi/dashboard.py:887
+msgid "Tone & Style"
+msgstr "Üslup ve Stil"
+
+#: app/src/wropasi/dashboard.py:889
+msgid ""
+"Choose how wropasi speaks to you when reporting compatible or incompatible "
+"packages."
+msgstr ""
+"wropasi'nin uyumlu veya uyumsuz paketleri bildirirken kullanacağı dili seçin."
+
+#: app/src/wropasi/dashboard.py:893
+msgid "Serious mode"
+msgstr "Ciddi mod"
+
+#: app/src/wropasi/dashboard.py:895
+msgid ""
+"Replace playful and sarcastic headlines (like 'Wrong Package, Silly!') with "
+"plain, straightforward status messages."
+msgstr ""
+"Esprili ve iğneleyici başlıkları ('Wrong Package, Silly!' gibi) sade ve "
+"doğrudan durum mesajlarıyla değiştirir."
+
+#: app/src/wropasi/dashboard.py:906
+msgid "Advanced Options"
+msgstr "Gelişmiş Seçenekler"
+
+#: app/src/wropasi/dashboard.py:908
+msgid "Power-user controls for risky or experimental package actions."
+msgstr "Riskli veya deneysel paket işlemleri için ileri düzey ayarlar."
+
+#: app/src/wropasi/dashboard.py:912
+msgid "Suggest Alien package conversion"
+msgstr "Alien paket dönüştürmeyi öner"
+
+#: app/src/wropasi/dashboard.py:914
+msgid ""
+"Show the optional 'Convert with alien' action when opening .deb or .rpm "
+"packages on the opposite family (requires alien to be installed)."
+msgstr ""
+"Farklı ailedeki .deb veya .rpm paketleri açıldığında isteğe bağlı 'Alien ile "
+"dönüştür' seçeneğini gösterir (sistemde alien kurulu olmalıdır)."
+
+#: app/src/wropasi/dashboard.py:924
+msgid "Preferred terminal emulator (empty = Auto)"
+msgstr "Tercih edilen terminal öykünücüsü (boş = Otomatik)"
+
+#: app/src/wropasi/dashboard.py:931
+msgid "Save diagnostic logs"
+msgstr "Tanılama günlüklerini kaydet"
+
+#: app/src/wropasi/dashboard.py:932
+#, python-brace-format
+msgid "Write timestamped analysis and action events to {path}."
+msgstr "Zaman damgalı analiz ve işlem olaylarını {path} dosyasına yazar."
+
+#: app/src/wropasi/dashboard.py:942
+msgid "Log file"
+msgstr "Günlük dosyası"
+
+#: app/src/wropasi/dashboard.py:946
+msgid "Open"
+msgstr "Aç"
+
+#: app/src/wropasi/dashboard.py:954
+msgid "Clear"
+msgstr "Temizle"
+
+#: app/src/wropasi/dashboard.py:966
+msgid "Test Scenarios"
+msgstr "Test Senaryoları"
+
+#: app/src/wropasi/dashboard.py:968
+msgid ""
+"Preview package dialogs for different formats and compatibility states "
+"without installing or modifying real packages."
+msgstr ""
+"Gerçek paketleri kurmadan veya değiştirmeden farklı formatlar ve uyumluluk "
+"durumları için paket pencerelerini önizleyin."
+
+#: app/src/wropasi/dashboard.py:973
+msgid "Launch UI Test Dialogs"
+msgstr "Arayüz Test Pencerelerini Başlat"
+
+#: app/src/wropasi/dashboard.py:974
+msgid "Select a scenario to open a simulated wropasi dialog window."
+msgstr "Simüle edilmiş bir wropasi penceresi açmak için bir senaryo seçin."
+
+#: app/src/wropasi/dashboard.py:984
+#, python-brace-format
+msgid "Simulated PM: {pm}"
+msgstr "Simüle edilen PM: {pm}"
+
+#: app/src/wropasi/dashboard.py:987
+msgid "Preview"
+msgstr "Önizle"
+
+#: app/src/wropasi/dashboard.py:1003
 msgid "Desktop & MIME Type Integration"
 msgstr "Masaüstü ve MIME Türü Entegrasyonu"
 
-#: app/src/wropasi/dashboard.py:812
+#: app/src/wropasi/dashboard.py:1005
 msgid ""
 "wropasi registers custom MIME types and default handlers so double-"
 "clicking .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, "
 "PKGBUILD, .pisi, .eopkg, .xbps, and .apk files in your file manager opens "
 "wropasi automatically."
-msgstr "wropasi; dosya yöneticinizde .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, PKGBUILD, .pisi, .eopkg, .xbps ve .apk dosyalarına çift tıkladığınızda otomatik olarak açılması için özel MIME türlerini ve varsayılan işleyicileri kaydeder."
+msgstr ""
+"wropasi; dosya "
+"yöneticinizde .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, "
+"PKGBUILD, .pisi, .eopkg, .xbps ve .apk dosyalarına çift tıkladığınızda "
+"otomatik olarak açılması için özel MIME türlerini ve varsayılan işleyicileri "
+"kaydeder."
 
-#: app/src/wropasi/dashboard.py:819
+#: app/src/wropasi/dashboard.py:1012
 msgid "Registered Package Associations"
 msgstr "Kayıtlı Paket İlişkilendirmeleri"
 
-#: app/src/wropasi/dashboard.py:821
+#: app/src/wropasi/dashboard.py:1014
 #, python-brace-format
 msgid ""
 "{ok} of {total} supported MIME types currently point to wropasi. Desktop "
 "entry: {desktop}. MIME database XML: {mime}."
-msgstr "Desteklenen {total} MIME türünden {ok} tanesi şu anda wropasi'yi gösteriyor. Masaüstü girdisi: {desktop}. MIME veritabanı XML: {mime}."
+msgstr ""
+"Desteklenen {total} MIME türünden {ok} tanesi şu anda wropasi'yi gösteriyor. "
+"Masaüstü girdisi: {desktop}. MIME veritabanı XML: {mime}."
 
-#: app/src/wropasi/dashboard.py:826 app/src/wropasi/dashboard.py:827
+#: app/src/wropasi/dashboard.py:1019 app/src/wropasi/dashboard.py:1020
 msgid "installed"
 msgstr "kurulu"
 
-#: app/src/wropasi/dashboard.py:826 app/src/wropasi/dashboard.py:827
+#: app/src/wropasi/dashboard.py:1019 app/src/wropasi/dashboard.py:1020
 msgid "missing"
 msgstr "eksik"
 
-#: app/src/wropasi/dashboard.py:832
+#: app/src/wropasi/dashboard.py:1025
 msgid "Register / Repair"
 msgstr "Kaydet / Onar"
 
-#: app/src/wropasi/dashboard.py:843
+#: app/src/wropasi/dashboard.py:1036
 msgid "Trusted AppImage Files"
 msgstr "Güvenilen AppImage Dosyaları"
 
-#: app/src/wropasi/dashboard.py:845
+#: app/src/wropasi/dashboard.py:1038
 msgid ""
 "When you choose 'Remember my choice' for an AppImage, wropasi stores both "
 "its path and its SHA-256 checksum. If the file is ever modified or replaced, "
 "trust is automatically revoked for your security."
-msgstr "Bir AppImage için 'Seçimimi hatırla' dediğinizde wropasi hem dosya yolunu hem de SHA-256 özetini saklar. Dosya sonradan değiştirilirse veya yerine başka bir dosya konursa güvenliğiniz için güven otomatik olarak iptal edilir."
+msgstr ""
+"Bir AppImage için 'Seçimimi hatırla' dediğinizde wropasi hem dosya yolunu "
+"hem de SHA-256 özetini saklar. Dosya sonradan değiştirilirse veya yerine "
+"başka bir dosya konursa güvenliğiniz için güven otomatik olarak iptal edilir."
 
-#: app/src/wropasi/dashboard.py:851
+#: app/src/wropasi/dashboard.py:1044
 msgid "Remembered AppImages"
 msgstr "Hatırlanan AppImage Dosyaları"
 
-#: app/src/wropasi/dashboard.py:852
+#: app/src/wropasi/dashboard.py:1045
 #, python-brace-format
 msgid "Currently trusting {count} AppImage file(s)."
 msgstr "Şu anda {count} AppImage dosyasına güveniliyor."
 
-#: app/src/wropasi/dashboard.py:855
+#: app/src/wropasi/dashboard.py:1048
 msgid "Clear List"
 msgstr "Listeyi Temizle"
 
-#: app/src/wropasi/dashboard.py:874
-msgid "System tray enabled"
-msgstr "Sistem tepsisi etkinleştirildi"
+#: app/src/wropasi/dashboard.py:1067
+msgid "Automatic local repo search enabled"
+msgstr "Otomatik yerel depo araması etkinleştirildi"
 
-#: app/src/wropasi/dashboard.py:874
-msgid "System tray disabled"
-msgstr "Sistem tepsisi devre dışı bırakıldı"
+#: app/src/wropasi/dashboard.py:1069
+msgid "Automatic local repo search disabled"
+msgstr "Otomatik yerel depo araması devre dışı bırakıldı"
 
-#: app/src/wropasi/dashboard.py:884
-msgid "Autostart on login enabled"
-msgstr "Oturum açılışında otomatik başlatma etkinleştirildi"
+#: app/src/wropasi/dashboard.py:1077
+msgid "Package details chips shown"
+msgstr "Paket ayrıntı etiketleri gösteriliyor"
 
-#: app/src/wropasi/dashboard.py:884
-msgid "Autostart on login disabled"
-msgstr "Oturum açılışında otomatik başlatma devre dışı bırakıldı"
+#: app/src/wropasi/dashboard.py:1079
+msgid "Package details chips hidden"
+msgstr "Paket ayrıntı etiketleri gizlendi"
 
-#: app/src/wropasi/dashboard.py:887
+#: app/src/wropasi/dashboard.py:1087
+msgid "Serious mode enabled"
+msgstr "Ciddi mod etkinleştirildi"
+
+#: app/src/wropasi/dashboard.py:1089
+msgid "Playful mode restored"
+msgstr "Esprili mod geri yüklendi"
+
+#: app/src/wropasi/dashboard.py:1097
+msgid "Alien conversion suggestions enabled"
+msgstr "Alien dönüştürme önerileri etkinleştirildi"
+
+#: app/src/wropasi/dashboard.py:1099
+msgid "Alien conversion suggestions hidden"
+msgstr "Alien dönüştürme önerileri gizlendi"
+
+#: app/src/wropasi/dashboard.py:1112
+msgid "Silent compatible mode enabled"
+msgstr "Sessiz uyumluluk modu etkinleştirildi"
+
+#: app/src/wropasi/dashboard.py:1114
+msgid "Silent compatible mode disabled"
+msgstr "Sessiz uyumluluk modu devre dışı bırakıldı"
+
+#: app/src/wropasi/dashboard.py:1142
+msgid "Diagnostic logging enabled"
+msgstr "Tanılama günlüğü etkinleştirildi"
+
+#: app/src/wropasi/dashboard.py:1142
+msgid "Diagnostic logging disabled"
+msgstr "Tanılama günlüğü devre dışı bırakıldı"
+
+#: app/src/wropasi/dashboard.py:1149
+msgid "No log file found yet"
+msgstr "Henüz günlük dosyası oluşturulmadı"
+
+#: app/src/wropasi/dashboard.py:1154
+msgid "Could not open log file"
+msgstr "Günlük dosyası açılamadı"
+
+#: app/src/wropasi/dashboard.py:1159
+msgid "Log file cleared"
+msgstr "Günlük dosyası temizlendi"
+
+#: app/src/wropasi/dashboard.py:1169
 #, python-brace-format
-msgid "Failed to update autostart: {err}"
-msgstr "Otomatik başlatma güncellenemedi: {err}"
+msgid "Failed to launch test scenario: {err}"
+msgstr "Test senaryosu başlatılamadı: {err}"
 
-#: app/src/wropasi/dashboard.py:893
+#: app/src/wropasi/dashboard.py:1185
 msgid "Desktop and MIME integration updated"
 msgstr "Masaüstü ve MIME entegrasyonu güncellendi"
 
-#: app/src/wropasi/dashboard.py:895
+#: app/src/wropasi/dashboard.py:1187
 #, python-brace-format
 msgid "Integration update failed: {err}"
 msgstr "Entegrasyon güncellemesi başarısız: {err}"
 
-#: app/src/wropasi/dashboard.py:901
+#: app/src/wropasi/dashboard.py:1198
 #, python-brace-format
 msgid "Cleared {count} trusted AppImage entry/entries"
 msgstr "{count} güvenilen AppImage kaydı temizlendi"
 
-#: app/src/wropasi/dashboard.py:927
+#: app/src/wropasi/dashboard.py:1224
 #, python-brace-format
 msgid "Version {ver} • GPL-3.0 License"
 msgstr "Sürüm {ver} • GPL-3.0 Lisansı"
 
-#: app/src/wropasi/dashboard.py:935
+#: app/src/wropasi/dashboard.py:1232
 msgid ""
 "wropasi solves one of the most confusing UX problems for modern Linux "
 "desktops: accidentally downloading a package built for a different "
 "distribution. Instead of silently opening an archive manager or a generic "
 "'Open With' chooser, wropasi explains clearly what went wrong and guides you "
 "toward a real, working way to get the software you want."
-msgstr "wropasi, modern Linux masaüstlerindeki en kafa karıştırıcı UX sorunlarından birini çözer: yanlışlıkla başka bir dağıtım için hazırlanmış bir paket indirmek. Sessizce arşiv yöneticisini veya sıradan bir 'Birlikte Aç' penceresini göstermek yerine neyin ters gittiğini açıkça anlatır ve istediğiniz yazılıma ulaşmanın gerçekten çalışan yollarını gösterir."
+msgstr ""
+"wropasi, modern Linux masaüstlerindeki en kafa karıştırıcı UX sorunlarından "
+"birini çözer: yanlışlıkla başka bir dağıtım için hazırlanmış bir paket "
+"indirmek. Sessizce arşiv yöneticisini veya sıradan bir 'Birlikte Aç' "
+"penceresini göstermek yerine neyin ters gittiğini açıkça anlatır ve "
+"istediğiniz yazılıma ulaşmanın gerçekten çalışan yollarını gösterir."
 
-#: app/src/wropasi/dashboard.py:948
+#: app/src/wropasi/dashboard.py:1245
 msgid "How wropasi Works"
 msgstr "wropasi Nasıl Çalışır?"
 
-#: app/src/wropasi/dashboard.py:951
+#: app/src/wropasi/dashboard.py:1248
 msgid "1. Inform the User"
 msgstr "1. Kullanıcıyı Bilgilendir"
 
-#: app/src/wropasi/dashboard.py:953
+#: app/src/wropasi/dashboard.py:1250
 msgid ""
 "First, wropasi identifies the package format and checks both your native "
 "package manager and CPU architecture. If the file is incompatible, it "
 "explains the mismatch clearly with friendly language and visual indicators "
 "so you immediately understand why it cannot be installed directly."
-msgstr "İlk olarak wropasi paket formatını tanır ve hem yerel paket yöneticinizi hem de işlemci mimarinizi kontrol eder. Dosya uyumsuzsa, neden doğrudan kurulamadığını hemen anlamanız için samimi bir dil ve görsel göstergelerle uyumsuzluğu açıkça anlatır."
+msgstr ""
+"İlk olarak wropasi paket formatını tanır ve hem yerel paket yöneticinizi hem "
+"de işlemci mimarinizi kontrol eder. Dosya uyumsuzsa, neden doğrudan "
+"kurulamadığını hemen anlamanız için samimi bir dil ve görsel göstergelerle "
+"uyumsuzluğu açıkça anlatır."
 
-#: app/src/wropasi/dashboard.py:963
+#: app/src/wropasi/dashboard.py:1261
 msgid "2. Guide the User"
 msgstr "2. Kullanıcıya Rehberlik Et"
 
-#: app/src/wropasi/dashboard.py:965
+#: app/src/wropasi/dashboard.py:1263
 msgid ""
 "Next, instead of leaving you stranded, wropasi offers tailored next steps: "
 "searching Flathub or Snap Store, running compatible packages via PackageKit "
 "or your software center, converting .deb/.rpm files with alien when "
 "appropriate, safely launching AppImages (or Gear Lever), and searching the "
 "web for a matching installer."
-msgstr "Ardından sizi yarı yolda bırakmak yerine uygun sonraki adımları sunar: Flathub veya Snap Store'da arama yapmak, uyumlu paketleri PackageKit ya da yazılım merkezinizle kurmak, uygun olduğunda .deb/.rpm dosyalarını alien ile dönüştürmek, AppImage'ları (veya Gear Lever'ı) güvenle çalıştırmak ve uyumlu kurulum dosyasını web'de aramak."
+msgstr ""
+"Ardından sizi yarı yolda bırakmak yerine uygun sonraki adımları sunar: "
+"Flathub veya Snap Store'da arama yapmak, uyumlu paketleri PackageKit ya da "
+"yazılım merkezinizle kurmak, uygun olduğunda .deb/.rpm dosyalarını alien ile "
+"dönüştürmek, AppImage'ları (veya Gear Lever'ı) güvenle çalıştırmak ve uyumlu "
+"kurulum dosyasını web'de aramak."
 
-#: app/src/wropasi/dashboard.py:976
+#: app/src/wropasi/dashboard.py:1275
 msgid "Project & Links"
 msgstr "Proje ve Bağlantılar"
 
-#: app/src/wropasi/dashboard.py:978
+#: app/src/wropasi/dashboard.py:1277
 msgid "GitHub Repository"
 msgstr "GitHub Deposu"
 
-#: app/src/wropasi/dashboard.py:990
+#: app/src/wropasi/dashboard.py:1289
 msgid "Report a Bug or Suggest a Feature"
 msgstr "Hata Bildir veya Özellik Öner"
 
-#: app/src/wropasi/dashboard.py:1002
+#: app/src/wropasi/dashboard.py:1301
 msgid "License & Full Credits"
 msgstr "Lisans ve Tüm Bilgiler"
 
-#: app/src/wropasi/dashboard.py:1003
+#: app/src/wropasi/dashboard.py:1302
 msgid ""
 "Open the standard Adwaita About dialog with version, license, and project "
 "details."
-msgstr "Sürüm, lisans ve proje ayrıntılarını içeren standart Adwaita Hakkında penceresini aç."
+msgstr ""
+"Sürüm, lisans ve proje ayrıntılarını içeren standart Adwaita Hakkında "
+"penceresini aç."
 
-#: app/src/wropasi/dashboard.py:1023
+#: app/src/wropasi/dashboard.py:1322
 msgid ""
 "Wrong Package Silly! Solves a UX problem about package management on modern "
 "Linux distributions."
-msgstr "Yanlış Paket Şapşik! Modern Linux dağıtımlarındaki paket yönetimi UX sorununu çözer."
+msgstr ""
+"Yanlış Paket Şapşik! Modern Linux dağıtımlarındaki paket yönetimi UX "
+"sorununu çözer."
 
-#: app/src/wropasi/dashboard.py:1052
+#: app/src/wropasi/dashboard.py:1351
 #, python-brace-format
 msgid "Opened software center for {pkg}"
 msgstr "{pkg} için yazılım mağazası açıldı"
 
-#: app/src/wropasi/dashboard.py:1061
+#: app/src/wropasi/dashboard.py:1360
 msgid ""
 "PackageKit session bus did not respond. You can install the selected "
 "package(s) using this command in your terminal:"
-msgstr "PackageKit oturum veriyolu yanıt vermedi. Seçilen paketleri terminalinizde şu komutla kurabilirsiniz:"
+msgstr ""
+"PackageKit oturum veriyolu yanıt vermedi. Seçilen paketleri terminalinizde "
+"şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/dashboard.py:1075
+#: app/src/wropasi/dashboard.py:1374
 msgid "PackageKit installation request sent"
 msgstr "PackageKit kurulum isteği gönderildi"
 
-#: app/src/wropasi/dashboard.py:1137
+#: app/src/wropasi/dashboard.py:1420
 msgid "Copied to clipboard"
 msgstr "Panoya kopyalandı"
 
@@ -899,39 +1300,31 @@ msgstr "Sistem ve Desteklenen Formatlar"
 msgid "Package Management Tools"
 msgstr "Paket Yönetim Araçları"
 
+#: app/src/wropasi/tray.py:173
+msgid "About wropasi"
+msgstr "wropasi Hakkında"
+
 #: app/src/wropasi/tray.py:309
 msgid "Linux package compatibility assistant — click to open"
 msgstr "Linux paket uyumluluğu yardımcısı — açmak için tıklayın"
 
-#: app/src/wropasi/handlers/__init__.py:212
+#: app/src/wropasi/handlers/__init__.py:300
+msgid "Windows Package Support In Development"
+msgstr "Windows Paket Desteği Geliştiriliyor"
+
+#: app/src/wropasi/handlers/__init__.py:302
 #, python-brace-format
 msgid ""
-"<b>{ext}</b> is an RPM source package meant for building packages from "
-"source, not for direct desktop installation."
+"<b>{ext}</b> is a Windows file or installer, not a native Linux package.\n"
+"Dedicated dialogs and compatibility guidance for Windows packages are "
+"currently in development and will arrive in a future release."
 msgstr ""
-"<b>{ext}</b>, doğrudan masaüstüne kurulum için değil, kaynak koddan paket "
-"derlemek için kullanılan bir RPM kaynak paketidir."
+"<b>{ext}</b> bir Windows dosyası veya yükleyicisidir, yerel bir Linux paketi "
+"değildir.\n"
+"Windows paketleri için özel pencereler ve uyumluluk rehberliği şu anda "
+"geliştirilme aşamasındadır ve gelecek sürümlerde eklenecektir."
 
-#: app/src/wropasi/handlers/__init__.py:218
-#, python-brace-format
-msgid ""
-"<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system "
-"installers, not for regular user systems."
-msgstr ""
-"<b>{ext}</b>, normal kullanıcı sistemleri için değil, Debian kurulum aracı "
-"için hazırlanmış bir mikro pakettir (udeb)."
-
-#: app/src/wropasi/handlers/__init__.py:224
-#, python-brace-format
-msgid ""
-"<b>{ext}</b> is a Flatpak repository configuration file, not an application "
-"package. Add it with <b>flatpak remote-add</b> or your software center."
-msgstr ""
-"<b>{ext}</b> bir uygulama paketi değil, Flatpak depo yapılandırma "
-"dosyasıdır. <b>flatpak remote-add</b> komutuyla veya yazılım merkezinizle "
-"ekleyebilirsiniz."
-
-#: app/src/wropasi/handlers/__init__.py:230
+#: app/src/wropasi/handlers/__init__.py:313
 #, python-brace-format
 msgid ""
 "<b>{ext}</b> is an Android application package, not a native Linux package. "
@@ -940,19 +1333,15 @@ msgstr ""
 "<b>{ext}</b> bir Android uygulama paketidir, yerel bir Linux paketi "
 "değildir. Android APK desteği gelecekteki bir sürümde planlanmaktadır."
 
-#: app/src/wropasi/handlers/__init__.py:240
+#: app/src/wropasi/handlers/__init__.py:323
 msgid "Unsupported Package Variant"
 msgstr "Desteklenmeyen Paket Türü"
 
-#: app/src/wropasi/handlers/__init__.py:257
+#: app/src/wropasi/handlers/__init__.py:340
 msgid "(no extension)"
 msgstr "(uzantısız)"
 
-#: app/src/wropasi/handlers/__init__.py:262
-msgid "What on earth is this?"
-msgstr "Bu ne be?"
-
-#: app/src/wropasi/handlers/__init__.py:264
+#: app/src/wropasi/handlers/__init__.py:347
 #, python-brace-format
 msgid ""
 "We don't recognize the <b>{ext}</b> format. If this is our blunder, our "
@@ -962,44 +1351,48 @@ msgstr ""
 "<b>{ext}</b> formatını tanıyamadık. Bu bizim eşekliğimizse affola; ancak bu "
 "paketleme sistemi ya aşırı niş ya da düpedüz uydurma."
 
-#: app/src/wropasi/handlers/base.py:96
+#: app/src/wropasi/handlers/base.py:158
+msgid "Look up this package in your distribution's local repositories"
+msgstr "Bu paketi dağıtımınızın yerel depolarında arayın"
+
+#: app/src/wropasi/handlers/base.py:170
 msgid "Search on Flathub"
 msgstr "Flathub'da Ara"
 
-#: app/src/wropasi/handlers/base.py:97
+#: app/src/wropasi/handlers/base.py:171
 msgid "Check the universal sandbox emporium for this app"
 msgstr "Evrensel yazılım pazarında paketinizi arayın"
 
-#: app/src/wropasi/handlers/base.py:107
+#: app/src/wropasi/handlers/base.py:181
 msgid "Search on Snap Store"
 msgstr "Snap Store'da Ara"
 
-#: app/src/wropasi/handlers/base.py:108
+#: app/src/wropasi/handlers/base.py:182
 msgid "Search Canonical's walled-ish garden for this app"
 msgstr "Canonical'ın standart yazılım mağazasında paketinizi arayın"
 
-#: app/src/wropasi/handlers/base.py:123
+#: app/src/wropasi/handlers/base.py:197
 msgid "Search the Web Manually"
 msgstr "Web'de Manuel Ara"
 
-#: app/src/wropasi/handlers/base.py:124
+#: app/src/wropasi/handlers/base.py:198
 msgid "Hunt for a compatible installer across the wild internet"
 msgstr "Genel ağ üzerinden sisteminize uygun yükleyiciyi manuel arayın"
 
-#: app/src/wropasi/handlers/base.py:255 app/src/wropasi/handlers/flatpak.py:39
+#: app/src/wropasi/handlers/base.py:329 app/src/wropasi/handlers/flatpak.py:40
 msgid "Open with Software Center"
 msgstr "Yazılım Mağazası ile Aç"
 
-#: app/src/wropasi/handlers/base.py:256 app/src/wropasi/handlers/flatpak.py:40
+#: app/src/wropasi/handlers/base.py:330 app/src/wropasi/handlers/flatpak.py:41
 msgid "Hand the file over to your GUI software center or PackageKit"
 msgstr ""
 "Dosyayı sistemdeki yazılım mağazasına veya PackageKit arayüzüne devredin"
 
-#: app/src/wropasi/handlers/base.py:260 app/src/wropasi/handlers/flatpak.py:44
+#: app/src/wropasi/handlers/base.py:334 app/src/wropasi/handlers/flatpak.py:45
 msgid "Software Center Vanished"
 msgstr "Yazılım Mağazası / PackageKit Açılamadı"
 
-#: app/src/wropasi/handlers/base.py:262 app/src/wropasi/handlers/flatpak.py:46
+#: app/src/wropasi/handlers/base.py:336 app/src/wropasi/handlers/flatpak.py:47
 msgid ""
 "Neither PackageKit session bus nor any graphical software store wanted to "
 "talk to us.\n"
@@ -1009,24 +1402,20 @@ msgstr ""
 "olmak istedi.\n"
 "Dosyayı terminalden doğrudan şu komutla kurabilirsiniz:"
 
-#: app/src/wropasi/handlers/base.py:268
+#: app/src/wropasi/handlers/base.py:342
 msgid "Install via Terminal"
 msgstr "Terminal ile Kur"
 
-#: app/src/wropasi/handlers/base.py:273 app/src/wropasi/handlers/flatpak.py:57
+#: app/src/wropasi/handlers/base.py:347 app/src/wropasi/handlers/flatpak.py:58
 #: app/src/wropasi/handlers/snap.py:52
 msgid "Terminal Installation"
 msgstr "Terminal ile Kurulum"
 
-#: app/src/wropasi/handlers/base.py:274 app/src/wropasi/handlers/flatpak.py:58
+#: app/src/wropasi/handlers/base.py:348 app/src/wropasi/handlers/flatpak.py:59
 msgid "Run this command in your terminal to install the package:"
 msgstr "Terminalde şu komutu çalıştırarak paketi doğrudan kurabilirsiniz:"
 
-#: app/src/wropasi/handlers/base.py:282
-msgid "Miracle! This package actually works on your system."
-msgstr "Mucize! Bu paket gerçekten sisteminizde çalışıyor."
-
-#: app/src/wropasi/handlers/base.py:284
+#: app/src/wropasi/handlers/base.py:354
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is completely compatible with your system. Go ahead and "
@@ -1035,22 +1424,35 @@ msgstr ""
 "<b>{name}</b> paketi sisteminizle tamamen uyumludur. Fikrinizi değiştirmeden "
 "önce kurun gitsin."
 
-#: app/src/wropasi/handlers/base.py:320
+#: app/src/wropasi/handlers/base.py:359
+#, python-brace-format
+msgid ""
+"Note: <b>{name}</b> appears to already be installed on your system. "
+"Installing it again may reinstall or update the existing package."
+msgstr ""
+"Not: <b>{name}</b> sisteminizde zaten kurulu görünüyor. Tekrar kurmak mevcut "
+"paketi yeniden kurabilir veya güncelleyebilir."
+
+#: app/src/wropasi/handlers/base.py:367
+msgid "Already Installed on Your System"
+msgstr "Sisteminizde Zaten Kurulu"
+
+#: app/src/wropasi/handlers/base.py:407
 msgid "Convert with alien (Desperate times only)"
 msgstr "alien ile Dönüştür (Sadece son çare)"
 
-#: app/src/wropasi/handlers/base.py:322
+#: app/src/wropasi/handlers/base.py:409
 #, python-brace-format
 msgid "Mutate the package to {target} format (May work, may summon demons)"
 msgstr ""
 "Paketi {target} formatına dönüştür (Çalışabilir de, ortalığı da "
 "karıştırabilir)"
 
-#: app/src/wropasi/handlers/base.py:348
+#: app/src/wropasi/handlers/base.py:439
 msgid "Wrong Architecture!"
 msgstr "Yanlış Mimari!"
 
-#: app/src/wropasi/handlers/base.py:350
+#: app/src/wropasi/handlers/base.py:441
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is built for <b>{pkg_arch}</b>, while your device uses "
@@ -1063,13 +1465,13 @@ msgstr ""
 "Paket formatı sisteminizle uyumlu olsa bile bu işlemci mimarisinde doğrudan "
 "çalıştırılamaz."
 
-#: app/src/wropasi/handlers/base.py:374 app/src/wropasi/handlers/pisi.py:131
+#: app/src/wropasi/handlers/base.py:465 app/src/wropasi/handlers/pisi.py:131
 #: app/src/wropasi/handlers/xbps.py:122 app/src/wropasi/handlers/eopkg.py:95
 #: app/src/wropasi/handlers/apk.py:115
 msgid "unknown"
 msgstr "bilinmiyor"
 
-#: app/src/wropasi/handlers/base.py:383
+#: app/src/wropasi/handlers/base.py:474
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is packaged as <b>{format}</b>, but your system speaks "
@@ -1080,7 +1482,7 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla sokmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/base.py:392 app/src/wropasi/handlers/pisi.py:152
+#: app/src/wropasi/handlers/base.py:483 app/src/wropasi/handlers/pisi.py:152
 #: app/src/wropasi/handlers/xbps.py:135 app/src/wropasi/handlers/eopkg.py:108
 #: app/src/wropasi/handlers/apk.py:128
 #, python-brace-format
@@ -1090,11 +1492,6 @@ msgid ""
 msgstr ""
 "Ayrıca bu paket <b>{pkg_arch}</b> mimarisi için derlenmiştir; cihazınız ise "
 "<b>{sys_arch}</b> kullanmaktadır."
-
-#: app/src/wropasi/handlers/base.py:402 app/src/wropasi/handlers/pacman.py:268
-#: app/src/wropasi/handlers/eopkg.py:118 app/src/wropasi/handlers/apk.py:138
-msgid "Wrong Package, Silly!"
-msgstr "Yanlış Paket, Şapşal!"
 
 #: app/src/wropasi/handlers/appimage.py:42
 msgid "Integrate this AppImage into your desktop like a native app"
@@ -1116,10 +1513,6 @@ msgstr "Gerekirse çalıştırma izni verin ve doğrudan başlatın"
 msgid "Install with Gear Lever"
 msgstr "Gear Lever ile Kur"
 
-#: app/src/wropasi/handlers/appimage.py:68
-msgid "Surprise! This actually runs everywhere."
-msgstr "Belki şaşıracaksın ama, bu her yerde çalışır!"
-
 #: app/src/wropasi/handlers/appimage.py:70
 #, python-brace-format
 msgid ""
@@ -1133,23 +1526,20 @@ msgstr ""
 "çalıştırabilir ya da <b>Gear Lever</b> kullanarak normal bir sistem "
 "uygulaması gibi masaüstünüze entegre edebilirsiniz."
 
-#: app/src/wropasi/handlers/flatpak.py:52
+#: app/src/wropasi/handlers/flatpak.py:53
 msgid "Install via Terminal (flatpak install)"
 msgstr "Terminal ile Kur (flatpak install)"
 
-#: app/src/wropasi/handlers/flatpak.py:84
+#: app/src/wropasi/handlers/flatpak.py:85
 msgid "Install the Flatpak runtime through your software center"
 msgstr "Yazılım merkeziniz aracılığıyla Flatpak çalışma zamanını kurun"
 
-#: app/src/wropasi/handlers/flatpak.py:111
+#: app/src/wropasi/handlers/flatpak.py:112
+#: app/src/wropasi/handlers/flatpakrepo.py:122
 msgid "Flatpak is Missing"
 msgstr "Flatpak Kurulu Değil"
 
-#: app/src/wropasi/handlers/flatpak.py:130
-msgid "Flatpak Bundle Ready to Deploy"
-msgstr "Flatpak Paketi Kurulabilir"
-
-#: app/src/wropasi/handlers/flatpak.py:132
+#: app/src/wropasi/handlers/flatpak.py:133
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an offline Flatpak bundle (.flatpak).\n"
@@ -1158,7 +1548,7 @@ msgstr ""
 "<b>{name}</b> çevrimdışı bir Flatpak uygulama paketidir (.flatpak).\n"
 "Sisteminizde Flatpak hazır, doğrudan kurabilirsiniz."
 
-#: app/src/wropasi/handlers/flatpak.py:140
+#: app/src/wropasi/handlers/flatpak.py:141
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak bundle (.flatpak).\n"
@@ -1167,11 +1557,11 @@ msgstr ""
 "<b>{name}</b> bir Flatpak paketidir (.flatpak).\n"
 "Linux'un gözdesi evrensel paket yöneticisi Flatpak sisteminizde kurulu değil."
 
-#: app/src/wropasi/handlers/flatpak.py:182
+#: app/src/wropasi/handlers/flatpak.py:183
 msgid "Flatpak Reference Ready to Install"
 msgstr "Flatpak Referansı Kuruluma Hazır"
 
-#: app/src/wropasi/handlers/flatpak.py:184
+#: app/src/wropasi/handlers/flatpak.py:185
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
@@ -1182,7 +1572,7 @@ msgstr ""
 "Sisteminizde Flatpak kurulu — bu dosya çevrimiçi bir kaynağa işaret ediyor "
 "ve doğrudan kurulabilir."
 
-#: app/src/wropasi/handlers/flatpak.py:193
+#: app/src/wropasi/handlers/flatpak.py:194
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is a Flatpak reference file (.flatpakref).\n"
@@ -1258,11 +1648,7 @@ msgstr ""
 "Snap, Canonical'ın birçok Linux dağıtımında çalışan evrensel paket "
 "formatıdır."
 
-#: app/src/wropasi/handlers/pacman.py:229
-msgid "PKGBUILD Detected — Arch Territory"
-msgstr "PKGBUILD Tespit Edildi — Arch Bölgesi"
-
-#: app/src/wropasi/handlers/pacman.py:231
+#: app/src/wropasi/handlers/pacman.py:232
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe.\n"
@@ -1273,19 +1659,19 @@ msgstr ""
 "Sisteminizde makepkg mevcut, bu paketi doğrudan burada derleyip "
 "kurabilirsiniz."
 
-#: app/src/wropasi/handlers/pacman.py:238
+#: app/src/wropasi/handlers/pacman.py:239
 msgid "Build & Install via Terminal (makepkg -si)"
 msgstr "Terminal ile Derle ve Kur (makepkg -si)"
 
-#: app/src/wropasi/handlers/pacman.py:243
+#: app/src/wropasi/handlers/pacman.py:244
 msgid "Build & Install"
 msgstr "Derle ve Kur"
 
-#: app/src/wropasi/handlers/pacman.py:245
+#: app/src/wropasi/handlers/pacman.py:246
 msgid "Run this command in your terminal to build and install the package:"
 msgstr "Paketi derleyip kurmak için bu komutu terminalinizde çalıştırın:"
 
-#: app/src/wropasi/handlers/pacman.py:270
+#: app/src/wropasi/handlers/pacman.py:271
 #, python-brace-format
 msgid ""
 "<b>{name}</b> is an Arch Linux PKGBUILD source recipe, but your system does "
@@ -1318,10 +1704,6 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-#: app/src/wropasi/handlers/pisi.py:162
-msgid "You don't go \"pspsps\" at a black cat."
-msgstr "Kara kediye \"pisi pisi\" yapılmaz."
-
 #: app/src/wropasi/handlers/xbps.py:126
 #, python-brace-format
 msgid ""
@@ -1332,10 +1714,6 @@ msgstr ""
 "<b>{name}</b> bir <b>Void Linux</b> paketidir (.xbps), ancak sisteminiz "
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
-
-#: app/src/wropasi/handlers/xbps.py:145
-msgid "You're swimming in dark waters!"
-msgstr "Kara sularda yüzüyorsun!"
 
 #: app/src/wropasi/handlers/eopkg.py:99
 #, python-brace-format
@@ -1359,701 +1737,570 @@ msgstr ""
 "<b>{native}</b> dilinden anlıyor.\n"
 "Bu paketi sisteminize zorla kurmaya çalışmak pek iyi sonuçlanmayacaktır."
 
-msgid "Search in System Repositories"
-msgstr "Sistem Depolarında Ara"
-
-msgid "Look up this package in your distribution's local repositories"
-msgstr "Bu paketi dağıtımınızın yerel depolarında arayın"
-
-msgid "Searching local repositories…"
-msgstr "Yerel depolar taranıyor…"
-
-msgid "Search in Software Center"
-msgstr "Yazılım Mağazasında Ara"
-
-#, python-brace-format
-msgid "Checking if {name} is available in your system repositories"
-msgstr "{name} paketinin sistem depolarında bulunup bulunmadığı kontrol ediliyor"
-
-#, python-brace-format
-msgid "Search for {name} in your graphical software center"
-msgstr "{name} paketini grafik yazılım mağazasında arayın"
-
-msgid "Download Package from Repository"
-msgstr "Depoda Bulunan Paketi İndir"
-
-msgid "Repository Installation"
-msgstr "Depodan Kurulum"
-
-msgid ""
-"No graphical software store or PackageKit service was found.\n"
-"You can install this package via terminal:"
-msgstr ""
-"Grafik yazılım mağazası veya PackageKit hizmeti bulunamadı.\n"
-"Bu paketi terminal üzerinden kurabilirsiniz:"
-
-#, python-brace-format
-msgid "{name} is available — click to install"
-msgstr "{name} mevcut — kurmak için tıklayın"
-
-msgid "Found in local repository!"
-msgstr "Yerel depoda bulundu!"
-
-#, python-brace-format
-msgid "Preparing install option for {name}…"
-msgstr "{name} için kurulum seçeneği hazırlanıyor…"
-
-msgid "Not found by exact name in local repos — search graphically"
-msgstr "Yerel depolarda aynı isimle bulunamadı — grafik mağazadan arayın"
-
-msgid "No graphical software store was found. You can search via terminal:"
-msgstr "Grafik yazılım mağazası bulunamadı. Terminal üzerinden arayabilirsiniz:"
-
-msgid "Package Compatibility Dialog"
-msgstr "Paket Uyumluluk Penceresi"
-
-msgid "Control automatic checks performed when you open an incompatible package file."
-msgstr "Uyumsuz bir paket dosyası açtığınızda yapılan otomatik kontrolleri yönetin."
-
-msgid "Automatically search local repositories"
-msgstr "Yerel depoları otomatik ara"
-
-msgid ""
-"When opening an incompatible package, check your distribution's local repository cache "
-"(3-second timeout, no network refresh) and offer direct installation if an exact match exists."
-msgstr ""
-"Uyumsuz bir paket açıldığında dağıtımınızın yerel depo önbelleğini kontrol eder "
-"(3 sn zaman aşımı, ağ yenilemesi yapmaz) ve birebir eşleşme varsa doğrudan kurulum sunar."
-
-msgid "Automatic local repo search enabled"
-msgstr "Otomatik yerel depo araması etkinleştirildi"
-
-msgid "Automatic local repo search disabled"
-msgstr "Otomatik yerel depo araması devre dışı bırakıldı"
-
-msgid "Incompatible Package"
-msgstr "Uyumsuz Paket"
-
-msgid "Compatible Package"
-msgstr "Uyumlu Paket"
-
-msgid "Portable Application (AppImage)"
-msgstr "Taşınabilir Uygulama (AppImage)"
-
-msgid "Unrecognized Format"
-msgstr "Tanınmayan Format"
-
-msgid "PKGBUILD Detected"
-msgstr "PKGBUILD Algılandı"
-
-msgid "Flatpak Bundle Ready"
-msgstr "Flatpak Paketi Hazır"
-
-#, python-brace-format
-msgid "{name} ({arch}) matches your system architecture — click to install"
-msgstr "{name} ({arch}) sistem mimarinizle uyumlu — kurmak için tıklayın"
-
-#, python-brace-format
-msgid "{name} matches your {arch} architecture — preparing install option…"
-msgstr "{name}, {arch} mimarinizle uyumlu — kurulum seçeneği hazırlanıyor…"
-
-msgid "Control automatic checks and details shown when you open a package file."
-msgstr "Bir paket dosyası açtığınızda yapılan otomatik kontrolleri ve gösterilen ayrıntıları yönetin."
-
-msgid "Show package details chips"
-msgstr "Paket ayrıntı etiketlerini göster"
-
-msgid ""
-"Display compact badges for file extension, CPU architecture, file size, and detected "
-"package manager under the dialog message."
-msgstr ""
-"Pencere mesajının altında dosya uzantısı, CPU mimarisi, dosya boyutu ve algılanan "
-"paket yöneticisi için küçük bilgi etiketleri gösterir."
-
-msgid "Tone & Style"
-msgstr "Üslup ve Stil"
-
-msgid "Choose how wropasi speaks to you when reporting compatible or incompatible packages."
-msgstr "wropasi'nin uyumlu veya uyumsuz paketleri bildirirken kullanacağı dili seçin."
-
-msgid "Serious mode"
-msgstr "Ciddi mod"
-
-msgid ""
-"Replace playful and sarcastic headlines (like 'Wrong Package, Silly!') with plain, "
-"straightforward status messages."
-msgstr ""
-"Esprili ve iğneleyici başlıkları ('Wrong Package, Silly!' gibi) sade ve "
-"doğrudan durum mesajlarıyla değiştirir."
-
-msgid "Advanced Options"
-msgstr "Gelişmiş Seçenekler"
-
-msgid "Power-user controls for risky or experimental package actions."
-msgstr "Riskli veya deneysel paket işlemleri için ileri düzey ayarlar."
-
-msgid "Suggest Alien package conversion"
-msgstr "Alien paket dönüştürmeyi öner"
-
-msgid ""
-"Show the optional 'Convert with alien' action when opening .deb or .rpm packages on "
-"the opposite family (requires alien to be installed)."
-msgstr ""
-"Farklı ailedeki .deb veya .rpm paketleri açıldığında isteğe bağlı 'Alien ile dönüştür' "
-"seçeneğini gösterir (sistemde alien kurulu olmalıdır)."
-
-msgid "Package details chips shown"
-msgstr "Paket ayrıntı etiketleri gösteriliyor"
-
-msgid "Package details chips hidden"
-msgstr "Paket ayrıntı etiketleri gizlendi"
-
-msgid "Serious mode enabled"
-msgstr "Ciddi mod etkinleştirildi"
-
-msgid "Playful mode restored"
-msgstr "Esprili mod geri yüklendi"
-
-msgid "Alien conversion suggestions enabled"
-msgstr "Alien dönüştürme önerileri etkinleştirildi"
-
-msgid "Alien conversion suggestions hidden"
-msgstr "Alien dönüştürme önerileri gizlendi"
-
-msgid "Local repository search timeout"
-msgstr "Yerel depo arama zaman aşımı"
-
-msgid "Maximum time (in seconds) to wait for local repository cache lookup before falling back."
-msgstr "Yedek seçeneğe geçmeden önce yerel depo önbelleği araması için beklenecek en fazla süre (saniye)."
-
-msgid "Silent compatible mode"
-msgstr "Sessiz uyumluluk modu"
-
-msgid ""
-"When opening a package that matches your system, skip the confirmation dialog and hand it "
-"straight to your software center or PackageKit."
-msgstr ""
-"Sisteminizle uyumlu bir paket açıldığında onay penceresini atlayarak doğrudan "
-"yazılım mağazasına veya PackageKit'e devreder."
-
-msgid "Search & Alternatives"
-msgstr "Arama ve Alternatifler"
-
-msgid "Customize which store appears first and which search engine is used for manual lookups."
-msgstr "Hangi mağazanın önce görüneceğini ve elle aramalarda hangi arama motorunun kullanılacağını özelleştirin."
-
-msgid "Flathub (Flatpak) first"
-msgstr "Önce Flathub (Flatpak)"
-
-msgid "Snap Store first"
-msgstr "Önce Snap Store"
-
-msgid "Preferred alternative store"
-msgstr "Tercih edilen alternatif mağaza"
-
-msgid "Determines the order of Flathub and Snap Store actions when both are installed."
-msgstr "İkisi de kurulu olduğunda Flathub ve Snap Store seçeneklerinin sırasını belirler."
-
-msgid "Default web search engine"
-msgstr "Varsayılan web arama motoru"
-
-msgid "Used when clicking 'Search the Web Manually' in a package dialog."
-msgstr "Bir paket penceresinde 'Web'de Elle Ara' seçeneğine tıklandığında kullanılır."
-
-msgid "Preferred terminal emulator (empty = Auto)"
-msgstr "Tercih edilen terminal öykünücüsü (boş = Otomatik)"
-
-msgid "Silent compatible mode enabled"
-msgstr "Sessiz uyumluluk modu etkinleştirildi"
-
-msgid "Silent compatible mode disabled"
-msgstr "Sessiz uyumluluk modu devre dışı bırakıldı"
-
-msgid "Save diagnostic logs"
-msgstr "Tanılama günlüklerini kaydet"
-
-#, python-brace-format
-msgid "Write timestamped analysis and action events to {path}."
-msgstr "Zaman damgalı analiz ve işlem olaylarını {path} dosyasına yazar."
-
-msgid "Log file"
-msgstr "Günlük dosyası"
-
-msgid "Open"
-msgstr "Aç"
-
-msgid "Clear"
-msgstr "Temizle"
-
-msgid "Test Scenarios"
-msgstr "Test Senaryoları"
-
-msgid ""
-"Preview package dialogs for different formats and compatibility states "
-"without installing or modifying real packages."
-msgstr ""
-"Gerçek paketleri kurmadan veya değiştirmeden farklı formatlar ve uyumluluk "
-"durumları için paket pencerelerini önizleyin."
-
-msgid "Launch UI Test Dialogs"
-msgstr "Arayüz Test Pencerelerini Başlat"
-
-msgid "Select a scenario to open a simulated wropasi dialog window."
-msgstr "Simüle edilmiş bir wropasi penceresi açmak için bir senaryo seçin."
-
-#, python-brace-format
-msgid "Simulated PM: {pm}"
-msgstr "Simüle edilen PM: {pm}"
-
-msgid "Preview"
-msgstr "Önizle"
-
-msgid "Diagnostic logging enabled"
-msgstr "Tanılama günlüğü etkinleştirildi"
-
-msgid "Diagnostic logging disabled"
-msgstr "Tanılama günlüğü devre dışı bırakıldı"
-
-msgid "No log file found yet"
-msgstr "Henüz günlük dosyası oluşturulmadı"
-
-msgid "Could not open log file"
-msgstr "Günlük dosyası açılamadı"
-
-msgid "Log file cleared"
-msgstr "Günlük dosyası temizlendi"
-
-#, python-brace-format
-msgid "Failed to launch test scenario: {err}"
-msgstr "Test senaryosu başlatılamadı: {err}"
-
-msgid "Already Installed on Your System"
-msgstr "Sisteminizde Zaten Kurulu"
-
-#, python-brace-format
-msgid ""
-"Note: <b>{name}</b> appears to already be installed on your system. "
-"Installing it again may reinstall or update the existing package."
-msgstr ""
-"Not: <b>{name}</b> sisteminizde zaten kurulu görünüyor. "
-"Tekrar kurmak mevcut paketi yeniden kurabilir veya güncelleyebilir."
-
-msgid "Windows Package Support In Development"
-msgstr "Windows Paket Desteği Geliştiriliyor"
-
-#, python-brace-format
-msgid ""
-"<b>{ext}</b> is a Windows file or installer, not a native Linux package.\n"
-"Dedicated dialogs and compatibility guidance for Windows packages are currently "
-"in development and will arrive in a future release."
-msgstr ""
-"<b>{ext}</b> bir Windows dosyası veya yükleyicisidir, yerel bir Linux paketi değildir.\n"
-"Windows paketleri için özel pencereler ve uyumluluk rehberliği şu anda "
-"geliştirilme aşamasındadır ve gelecek sürümlerde eklenecektir."
-
-msgid "Report a Bug"
-msgstr "Hata Bildir"
-
-#: new handler
-msgid "<b>{name}</b> is a desktop entry file. Desktop entries can launch arbitrary commands, so inspect the Exec line before trusting it."
-msgstr "<b>{name}</b> bir masaüstü girdisi dosyasıdır. Masaüstü girdileri rastgele komutlar başlatabilir; bu nedenle güvenmeden önce Exec satırını inceleyin."
-
-#: new handler
-msgid "Validate Desktop Entry"
-msgstr "Masaüstü Girdisini Doğrula"
-
-#: new handler
-msgid "Run this command to validate the desktop entry file:"
-msgstr "Masaüstü girdisi dosyasını doğrulamak için bu komutu çalıştırın:"
-
-#: new handler
-msgid "Open with Default Application"
-msgstr "Varsayılan Uygulamayla Aç"
-
-#: new handler
-msgid "Open Desktop Entry"
-msgstr "Masaüstü Girdisini Aç"
-
-#: new handler
-msgid "Nothing is launched silently. Run this command only if you trust this file."
-msgstr "Hiçbir şey sessizce başlatılmaz. Bu komutu yalnızca dosyaya güveniyorsanız çalıştırın."
-
-#: new handler
-msgid "Open in Editor"
-msgstr "Düzenleyicide Aç"
-
-#: new handler
-msgid "Open the desktop entry in your default text editor:"
-msgstr "Masaüstü girdisini varsayılan metin düzenleyicinizde açın:"
-
-#: new handler
-msgid "Desktop Entry — Review Before Launching"
-msgstr "Masaüstü Girdisi — Başlatmadan Önce İnceleyin"
-
-#: new handler
-msgid "Inspect Exec Command"
-msgstr "Exec Komutunu İncele"
-
-#: new handler
-msgid "Desktop Entry Exec Command"
-msgstr "Masaüstü Girdisi Exec Komutu"
-
-#: new handler
-msgid "This is the command recorded in the desktop entry. Nothing is executed automatically; review it before running."
-msgstr "Bu, masaüstü girdisinde kayıtlı komuttur. Hiçbir şey otomatik çalıştırılmaz; çalıştırmadan önce inceleyin."
-
-#: new handler
-msgid "Entry type: <b>{type}</b>."
-msgstr "Girdi türü: <b>{type}</b>."
-
-#: new handler
-msgid "Inspect Script Syntax"
-msgstr "Betik Sözdizimini İncele"
-
-#: new handler
-msgid "Inspect Shell Script"
-msgstr "Kabuk Betiğini İncele"
-
-#: new handler
-msgid "Check the script without executing it:"
-msgstr "Betiği çalıştırmadan denetleyin:"
-
-#: new handler
-msgid "Make Executable and Run in Terminal"
-msgstr "Çalıştırılabilir Yap ve Uçbirimde Çalıştır"
-
-#: new handler
-msgid "Run Shell Script"
-msgstr "Kabuk Betiğini Çalıştır"
-
-#: new handler
-msgid "Shell scripts can change your system or run any command. Read the script carefully before running this command."
-msgstr "Kabuk betikleri sisteminizi değiştirebilir veya herhangi bir komutu çalıştırabilir. Bu komutu çalıştırmadan önce betiği dikkatlice okuyun."
-
-#: new handler
-msgid "Open Shell Script"
-msgstr "Kabuk Betiğini Aç"
-
-#: new handler
-msgid "Open the script in your default editor:"
-msgstr "Betiği varsayılan düzenleyicinizde açın:"
-
-#: new handler
-msgid "Copy Path"
-msgstr "Yolu Kopyala"
-
-#: new handler
-msgid "Copy Script Path"
-msgstr "Betik Yolunu Kopyala"
-
-#: new handler
-msgid "Copy the path to this shell script:"
-msgstr "Bu kabuk betiğinin yolunu kopyalayın:"
-
-#: new handler
-msgid "Shell Script — Inspect Before Running"
-msgstr "Kabuk Betiği — Çalıştırmadan Önce İnceleyin"
-
-#: new handler
-msgid "<b>{name}</b> is a shell script, not an installable package. It will never be executed automatically; inspect its contents first."
-msgstr "<b>{name}</b> bir kabuk betiğidir, kurulabilir bir paket değildir. Asla otomatik çalıştırılmaz; önce içeriğini inceleyin."
-
-#: new handler
-msgid "Debian Installer Package (udeb)"
-msgstr "Debian Yükleyici Paketi (udeb)"
-
-#: new handler
-msgid "Inspect Package Metadata"
-msgstr "Paket Üst Verisini İncele"
-
-#: new handler
-msgid "Inspect udeb"
-msgstr "udeb Dosyasını İncele"
-
-#: new handler
-msgid "View control metadata of this udeb:"
-msgstr "Bu udeb dosyasının denetim üst verisini görüntüleyin:"
-
-#: new handler
-msgid "Extract Package"
-msgstr "Paketi Çıkar"
-
-#: new handler
-msgid "Extract udeb"
-msgstr "udeb Dosyasını Çıkar"
-
-#: new handler
-msgid "Extract the contents into a local directory:"
-msgstr "İçeriği yerel bir dizine çıkarın:"
-
-#: new handler
-msgid "Inspect File"
-msgstr "Dosyayı İncele"
-
-#: new handler
-msgid "dpkg-deb is missing; inspect the file directly:"
-msgstr "dpkg-deb yok; dosyayı doğrudan inceleyin:"
-
-#: new handler
-msgid "<b>{name}</b> is a Debian installer micro-package (.udeb) meant for system installers, not for regular desktop installation."
-msgstr "<b>{name}</b>, sistem yükleyicileri için tasarlanmış bir Debian yükleyici mikro paketidir (.udeb); normal masaüstü kurulumu için değildir."
-
-#: new handler
-msgid "Inspect Repository File"
-msgstr "Depo Dosyasını İncele"
-
-#: new handler
-msgid "Inspect Flatpak Repository"
-msgstr "Flatpak Deposunu İncele"
-
-#: new handler
-msgid "View the contents of the repository configuration:"
-msgstr "Depo yapılandırmasının içeriğini görüntüleyin:"
-
-#: new handler
-msgid "Install Flatpak first, then add this repository:"
-msgstr "Önce Flatpak kurun, ardından bu depoyu ekleyin:"
-
-#: new handler
-msgid "Add Flatpak Repository"
-msgstr "Flatpak Deposu Ekle"
-
-#: new handler
-msgid "Add Flatpak Remote"
-msgstr "Flatpak Uzak Deposu Ekle"
-
-#: new handler
-msgid "Run this command to add the repository:"
-msgstr "Depoyu eklemek için bu komutu çalıştırın:"
-
-#: new handler
-msgid "Flatpak Repository Ready"
-msgstr "Flatpak Deposu Hazır"
-
-#: new handler
-msgid "<b>{name}</b> is a Flatpak repository configuration, but Flatpak is not installed on this system."
-msgstr "<b>{name}</b> bir Flatpak depo yapılandırmasıdır, ancak Flatpak bu sistemde kurulu değil."
-
-#: new handler
-msgid "<b>{name}</b> is a Flatpak repository configuration. Flatpak is installed, so you can add this remote."
-msgstr "<b>{name}</b> bir Flatpak depo yapılandırmasıdır. Flatpak kurulu olduğundan bu uzak depoyu ekleyebilirsiniz."
-
-#: new handler
-msgid "Inspect Gentoo File"
-msgstr "Gentoo Dosyasını İncele"
-
-#: new handler
-msgid "View the contents of this Gentoo file:"
-msgstr "Bu Gentoo dosyasının içeriğini görüntüleyin:"
-
-#: new handler
-msgid "Copy the path to this file:"
-msgstr "Bu dosyanın yolunu kopyalayın:"
-
-#: new handler
-msgid "Portage Not Found"
-msgstr "Portage Bulunamadı"
-
-#: new handler
-msgid "Install with Portage"
-msgstr "Portage ile Kur"
-
-#: new handler
-msgid "Gentoo Portage"
-msgstr "Gentoo Portage"
-
-#: new handler
-msgid "Run this command in your terminal:"
-msgstr "Bu komutu uçbiriminizde çalıştırın:"
-
-#: new handler
-msgid "Gentoo Package Ready"
-msgstr "Gentoo Paketi Hazır"
-
-#: new handler
-msgid "<b>{name}</b> is a Gentoo {fmt} file, but emerge/Portage is not available on this system. You can still inspect the file."
-msgstr "<b>{name}</b> bir Gentoo {fmt} dosyasıdır, ancak emerge/Portage bu sistemde kullanılamıyor. Dosyayı yine de inceleyebilirsiniz."
-
-#: new handler
-msgid "<b>{name}</b> is a Gentoo {fmt} file and Portage is available on your system."
-msgstr "<b>{name}</b> bir Gentoo {fmt} dosyasıdır ve Portage sisteminizde kullanılabilir."
-
-#: new handler
-msgid "GnuPG Not Found"
-msgstr "GnuPG Bulunamadı"
-
-#: new handler
-msgid "Inspect PGP Key"
-msgstr "PGP Anahtarını İncele"
-
-#: new handler
-msgid "Show the key identifiers without importing:"
-msgstr "İçe aktarmadan anahtar kimliklerini gösterin:"
-
-#: new handler
-msgid "Import PGP Key"
-msgstr "PGP Anahtarını İçe Aktar"
-
-#: new handler
-msgid "Run this command to import the key into your keyring:"
-msgstr "Anahtarı anahtar halkanıza aktarmak için bu komutu çalıştırın:"
-
-#: new handler
-msgid "Inspect Key File"
-msgstr "Anahtar Dosyasını İncele"
-
-#: new handler
-msgid "gpg is missing; inspect the key file directly:"
-msgstr "gpg yok; anahtar dosyasını doğrudan inceleyin:"
-
-#: new handler
-msgid "PGP Key File"
-msgstr "PGP Anahtar Dosyası"
-
-#: new handler
-msgid "<b>{name}</b> is a PGP/GPG key file, but gpg is not installed on this system."
-msgstr "<b>{name}</b> bir PGP/GPG anahtar dosyasıdır, ancak gpg bu sistemde kurulu değil."
-
-#: new handler
-msgid "<b>{name}</b> is a PGP/GPG key file. Inspect it before importing into your keyring."
-msgstr "<b>{name}</b> bir PGP/GPG anahtar dosyasıdır. Anahtar halkanıza aktarmadan önce inceleyin."
-
-#: new handler
-msgid "Inspect Source Package"
-msgstr "Kaynak Paketi İncele"
-
-#: new handler
-msgid "Inspect Source RPM"
-msgstr "Kaynak RPM Dosyasını İncele"
-
-#: new handler
-msgid "View metadata of the source package:"
-msgstr "Kaynak paketinin üst verisini görüntüleyin:"
-
-#: new handler
-msgid "RPM Build Tools Missing"
-msgstr "RPM Derleme Araçları Eksik"
-
-#: new handler
-msgid "Rebuild with Mock"
-msgstr "Mock ile Yeniden Derle"
-
-#: new handler
-msgid "Rebuild Source RPM"
-msgstr "Kaynak RPM Dosyasını Yeniden Derle"
-
-#: new handler
-msgid "Rebuild the source package with Mock:"
-msgstr "Kaynak paketini Mock ile yeniden derleyin:"
-
-#: new handler
-msgid "Source RPM Ready to Rebuild"
-msgstr "Kaynak RPM Yeniden Derlemeye Hazır"
-
-#: new handler
-msgid "Rebuild with rpmbuild"
-msgstr "rpmbuild ile Yeniden Derle"
-
-#: new handler
-msgid "Rebuild the source package with rpmbuild:"
-msgstr "Kaynak paketini rpmbuild ile yeniden derleyin:"
-
-#: new handler
-msgid "<b>{name}</b> is an RPM source package, but neither rpmbuild nor mock was found on this system."
-msgstr "<b>{name}</b> bir RPM kaynak paketidir, ancak bu sistemde ne rpmbuild ne de mock bulundu."
-
-#: new handler
-msgid "<b>{name}</b> is an RPM source package. It is meant for rebuilding packages from source rather than direct installation."
-msgstr "<b>{name}</b> bir RPM kaynak paketidir. Doğrudan kurulum yerine paketleri kaynaktan yeniden derlemek içindir."
-
-#: new handler
-msgid "View Metadata"
-msgstr "Üst Veriyi Görüntüle"
-
-#: new handler
-msgid "View AppStream Metadata"
-msgstr "AppStream Üst Verisini Görüntüle"
-
-#: new handler
-msgid "View this AppStream metadata file:"
-msgstr "Bu AppStream üst veri dosyasını görüntüleyin:"
-
-#: new handler
-msgid "appstreamcli Not Found"
-msgstr "appstreamcli Bulunamadı"
-
-#: new handler
+#: app/src/wropasi/handlers/appstream.py:64
 msgid "Validate Metadata"
 msgstr "Üst Veriyi Doğrula"
 
-#: new handler
+#: app/src/wropasi/handlers/appstream.py:69
 msgid "Validate AppStream Metadata"
 msgstr "AppStream Üst Verisini Doğrula"
 
-#: new handler
+#: app/src/wropasi/handlers/appstream.py:70
 msgid "Validate the AppStream metadata file:"
 msgstr "AppStream üst veri dosyasını doğrulayın:"
 
-#: new handler
+#: app/src/wropasi/handlers/appstream.py:78
+msgid "View Metadata"
+msgstr "Üst Veriyi Görüntüle"
+
+#: app/src/wropasi/handlers/appstream.py:83
+msgid "View AppStream Metadata"
+msgstr "AppStream Üst Verisini Görüntüle"
+
+#: app/src/wropasi/handlers/appstream.py:84
+msgid "View this AppStream metadata file:"
+msgstr "Bu AppStream üst veri dosyasını görüntüleyin:"
+
+#: app/src/wropasi/handlers/appstream.py:93
 msgid "AppStream Metadata Ready"
 msgstr "AppStream Üst Verisi Hazır"
 
-#: new handler
-msgid "<b>{name}</b> is AppStream metadata, but appstreamcli is not installed on this system."
-msgstr "<b>{name}</b> AppStream üst verisidir, ancak appstreamcli bu sistemde kurulu değil."
+#: app/src/wropasi/handlers/appstream.py:95
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is AppStream metadata. appstreamcli is available so you can "
+"validate this file."
+msgstr ""
+"<b>{name}</b> AppStream üst verisidir. appstreamcli kullanılabilir "
+"olduğundan bu dosyayı doğrulayabilirsiniz."
 
-#: new handler
-msgid "<b>{name}</b> is AppStream metadata. appstreamcli is available so you can validate this file."
-msgstr "<b>{name}</b> AppStream üst verisidir. appstreamcli kullanılabilir olduğundan bu dosyayı doğrulayabilirsiniz."
+#: app/src/wropasi/handlers/appstream.py:107
+msgid "appstreamcli Not Found"
+msgstr "appstreamcli Bulunamadı"
 
-#: new handler
+#: app/src/wropasi/handlers/appstream.py:109
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is AppStream metadata, but appstreamcli is not installed on "
+"this system."
+msgstr ""
+"<b>{name}</b> AppStream üst verisidir, ancak appstreamcli bu sistemde kurulu "
+"değil."
+
+#: app/src/wropasi/handlers/debsrc.py:64
 msgid "Inspect Source Metadata"
 msgstr "Kaynak Üst Verisini İncele"
 
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:69
 msgid "Inspect Debian Source Metadata"
 msgstr "Debian Kaynak Üst Verisini İncele"
 
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:70
 msgid "View the source control file:"
 msgstr "Kaynak denetim dosyasını görüntüleyin:"
 
-#: new handler
-msgid "Debian Source Tools Missing"
-msgstr "Debian Kaynak Araçları Eksik"
-
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:78
 msgid "Extract Source Package"
 msgstr "Kaynak Paketini Çıkar"
 
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:83
 msgid "Extract Debian Source"
 msgstr "Debian Kaynağını Çıkar"
 
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:84
 msgid "Extract and unpack the source package:"
 msgstr "Kaynak paketini çıkarın ve açın:"
 
-#: new handler
-msgid "Build Debian Source Package"
-msgstr "Debian Kaynak Paketini Derle"
-
-#: new handler
-msgid "Run this command to build the package:"
-msgstr "Paketi derlemek için bu komutu çalıştırın:"
-
-#: new handler
-msgid "Debian Source Package Ready"
-msgstr "Debian Kaynak Paketi Hazır"
-
-#: new handler
-msgid "<b>{name}</b> is a Debian source control file, but dpkg-source, debuild and sbuild were not found on this system."
-msgstr "<b>{name}</b> bir Debian kaynak denetim dosyasıdır, ancak bu sistemde dpkg-source, debuild ve sbuild bulunamadı."
-
-#: new handler
+#: app/src/wropasi/handlers/debsrc.py:103
+#, python-brace-format
 msgid "Build with {tool}"
 msgstr "{tool} ile Derle"
 
-#: new handler
-msgid "<b>{name}</b> is a Debian source control file. Build tooling is available to inspect or build it."
-msgstr "<b>{name}</b> bir Debian kaynak denetim dosyasıdır. İncelemek veya derlemek için derleme araçları kullanılabilir."
+#: app/src/wropasi/handlers/debsrc.py:108
+msgid "Build Debian Source Package"
+msgstr "Debian Kaynak Paketini Derle"
+
+#: app/src/wropasi/handlers/debsrc.py:109
+msgid "Run this command to build the package:"
+msgstr "Paketi derlemek için bu komutu çalıştırın:"
+
+#: app/src/wropasi/handlers/debsrc.py:116
+msgid "Debian Source Package Ready"
+msgstr "Debian Kaynak Paketi Hazır"
+
+#: app/src/wropasi/handlers/debsrc.py:118
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Debian source control file. Build tooling is available to "
+"inspect or build it."
+msgstr ""
+"<b>{name}</b> bir Debian kaynak denetim dosyasıdır. İncelemek veya derlemek "
+"için derleme araçları kullanılabilir."
+
+#: app/src/wropasi/handlers/debsrc.py:130
+msgid "Debian Source Tools Missing"
+msgstr "Debian Kaynak Araçları Eksik"
+
+#: app/src/wropasi/handlers/debsrc.py:132
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Debian source control file, but dpkg-source, debuild and "
+"sbuild were not found on this system."
+msgstr ""
+"<b>{name}</b> bir Debian kaynak denetim dosyasıdır, ancak bu sistemde dpkg-"
+"source, debuild ve sbuild bulunamadı."
+
+#: app/src/wropasi/handlers/desktop.py:59
+msgid "Inspect Exec Command"
+msgstr "Exec Komutunu İncele"
+
+#: app/src/wropasi/handlers/desktop.py:64
+msgid "Desktop Entry Exec Command"
+msgstr "Masaüstü Girdisi Exec Komutu"
+
+#: app/src/wropasi/handlers/desktop.py:66
+msgid ""
+"This is the command recorded in the desktop entry. Nothing is executed "
+"automatically; review it before running."
+msgstr ""
+"Bu, masaüstü girdisinde kayıtlı komuttur. Hiçbir şey otomatik çalıştırılmaz; "
+"çalıştırmadan önce inceleyin."
+
+#: app/src/wropasi/handlers/desktop.py:78
+#: app/src/wropasi/handlers/desktop.py:83
+msgid "Validate Desktop Entry"
+msgstr "Masaüstü Girdisini Doğrula"
+
+#: app/src/wropasi/handlers/desktop.py:84
+msgid "Run this command to validate the desktop entry file:"
+msgstr "Masaüstü girdisi dosyasını doğrulamak için bu komutu çalıştırın:"
+
+#: app/src/wropasi/handlers/desktop.py:90
+msgid "Open with Default Application"
+msgstr "Varsayılan Uygulamayla Aç"
+
+#: app/src/wropasi/handlers/desktop.py:95
+msgid "Open Desktop Entry"
+msgstr "Masaüstü Girdisini Aç"
+
+#: app/src/wropasi/handlers/desktop.py:97
+msgid ""
+"Nothing is launched silently. Run this command only if you trust this file."
+msgstr ""
+"Hiçbir şey sessizce başlatılmaz. Bu komutu yalnızca dosyaya güveniyorsanız "
+"çalıştırın."
+
+#: app/src/wropasi/handlers/desktop.py:105
+#: app/src/wropasi/handlers/desktop.py:110
+#: app/src/wropasi/handlers/script.py:64
+msgid "Open in Editor"
+msgstr "Düzenleyicide Aç"
+
+#: app/src/wropasi/handlers/desktop.py:111
+msgid "Open the desktop entry in your default text editor:"
+msgstr "Masaüstü girdisini varsayılan metin düzenleyicinizde açın:"
+
+#: app/src/wropasi/handlers/desktop.py:116
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a desktop entry file. Desktop entries can launch arbitrary "
+"commands, so inspect the Exec line before trusting it."
+msgstr ""
+"<b>{name}</b> bir masaüstü girdisi dosyasıdır. Masaüstü girdileri rastgele "
+"komutlar başlatabilir; bu nedenle güvenmeden önce Exec satırını inceleyin."
+
+#: app/src/wropasi/handlers/desktop.py:120
+#, python-brace-format
+msgid "Entry type: <b>{type}</b>."
+msgstr "Girdi türü: <b>{type}</b>."
+
+#: app/src/wropasi/handlers/desktop.py:127
+msgid "Desktop Entry — Review Before Launching"
+msgstr "Masaüstü Girdisi — Başlatmadan Önce İnceleyin"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:69
+msgid "Add Flatpak Repository"
+msgstr "Flatpak Deposu Ekle"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:74
+msgid "Add Flatpak Remote"
+msgstr "Flatpak Uzak Deposu Ekle"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:75
+msgid "Run this command to add the repository:"
+msgstr "Depoyu eklemek için bu komutu çalıştırın:"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:81
+msgid "Inspect Repository File"
+msgstr "Depo Dosyasını İncele"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:86
+msgid "Inspect Flatpak Repository"
+msgstr "Flatpak Deposunu İncele"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:87
+msgid "View the contents of the repository configuration:"
+msgstr "Depo yapılandırmasının içeriğini görüntüleyin:"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:96
+msgid "Flatpak Repository Ready"
+msgstr "Flatpak Deposu Hazır"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:98
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Flatpak repository configuration. Flatpak is installed, "
+"so you can add this remote."
+msgstr ""
+"<b>{name}</b> bir Flatpak depo yapılandırmasıdır. Flatpak kurulu olduğundan "
+"bu uzak depoyu ekleyebilirsiniz."
+
+#: app/src/wropasi/handlers/flatpakrepo.py:115
+msgid "Install Flatpak first, then add this repository:"
+msgstr "Önce Flatpak kurun, ardından bu depoyu ekleyin:"
+
+#: app/src/wropasi/handlers/flatpakrepo.py:124
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Flatpak repository configuration, but Flatpak is not "
+"installed on this system."
+msgstr ""
+"<b>{name}</b> bir Flatpak depo yapılandırmasıdır, ancak Flatpak bu sistemde "
+"kurulu değil."
+
+#: app/src/wropasi/handlers/gentoo.py:71
+msgid "Install with Portage"
+msgstr "Portage ile Kur"
+
+#: app/src/wropasi/handlers/gentoo.py:76
+msgid "Gentoo Portage"
+msgstr "Gentoo Portage"
+
+#: app/src/wropasi/handlers/gentoo.py:77
+msgid "Run this command in your terminal:"
+msgstr "Bu komutu uçbiriminizde çalıştırın:"
+
+#: app/src/wropasi/handlers/gentoo.py:82 app/src/wropasi/handlers/pgp.py:78
+#: app/src/wropasi/handlers/udeb.py:66
+msgid "Inspect File"
+msgstr "Dosyayı İncele"
+
+#: app/src/wropasi/handlers/gentoo.py:87
+msgid "Inspect Gentoo File"
+msgstr "Gentoo Dosyasını İncele"
+
+#: app/src/wropasi/handlers/gentoo.py:88
+msgid "View the contents of this Gentoo file:"
+msgstr "Bu Gentoo dosyasının içeriğini görüntüleyin:"
+
+#: app/src/wropasi/handlers/gentoo.py:94 app/src/wropasi/handlers/gentoo.py:99
+#: app/src/wropasi/handlers/script.py:73
+msgid "Copy Path"
+msgstr "Yolu Kopyala"
+
+#: app/src/wropasi/handlers/gentoo.py:100
+msgid "Copy the path to this file:"
+msgstr "Bu dosyanın yolunu kopyalayın:"
+
+#: app/src/wropasi/handlers/gentoo.py:109
+msgid "Gentoo Package Ready"
+msgstr "Gentoo Paketi Hazır"
+
+#: app/src/wropasi/handlers/gentoo.py:111
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Gentoo {fmt} file and Portage is available on your system."
+msgstr ""
+"<b>{name}</b> bir Gentoo {fmt} dosyasıdır ve Portage sisteminizde "
+"kullanılabilir."
+
+#: app/src/wropasi/handlers/gentoo.py:134
+msgid "Portage Not Found"
+msgstr "Portage Bulunamadı"
+
+#: app/src/wropasi/handlers/gentoo.py:136
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Gentoo {fmt} file, but emerge/Portage is not available on "
+"this system. You can still inspect the file."
+msgstr ""
+"<b>{name}</b> bir Gentoo {fmt} dosyasıdır, ancak emerge/Portage bu sistemde "
+"kullanılamıyor. Dosyayı yine de inceleyebilirsiniz."
+
+#: app/src/wropasi/handlers/nix.py:62
+msgid "Nix is ready to build this!"
+msgstr "Nix bunu derlemeye hazır!"
+
+#: app/src/wropasi/handlers/nix.py:64
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Nix expression or derivation. Nix is available on your "
+"system, so you can build or realise it directly."
+msgstr "<b>{name}</b> bir Nix ifadesi veya türetimidir. Nix sisteminizde mevcut olduğundan doğrudan derleyebilir veya gerçekleştirebilirsiniz."
+
+#: app/src/wropasi/handlers/nix.py:70
+msgid "Build with Nix"
+msgstr "Nix ile Derle"
+
+#: app/src/wropasi/handlers/nix.py:75
+msgid "Nix Build Command"
+msgstr "Nix Derleme Komutu"
+
+#: app/src/wropasi/handlers/nix.py:77
+msgid "Run this command in your terminal to build or realise it with Nix:"
+msgstr "Nix ile derlemek veya gerçekleştirmek için terminalinizde bu komutu çalıştırın:"
+
+#: app/src/wropasi/handlers/nix.py:87
+msgid "Download Nix"
+msgstr "Nix'i İndir"
+
+#: app/src/wropasi/handlers/nix.py:89
+msgid "Install the Nix package manager from the official website"
+msgstr "Nix paket yöneticisini resmi web sitesinden kurun"
+
+#: app/src/wropasi/handlers/nix.py:109
+msgid "Nix is not installed"
+msgstr "Nix Kurulu Değil"
+
+#: app/src/wropasi/handlers/nix.py:111
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Nix expression or derivation, but <b>Nix</b> is not "
+"installed on your system.\n"
+"Install Nix first, then build or realise this file."
+msgstr "<b>{name}</b> bir Nix ifadesi veya türetimidir, ancak <b>Nix</b> sisteminizde kurulu değil.\nÖnce Nix'i kurun, ardından bu dosyayı derleyin veya gerçekleştirin."
+
+#: app/src/wropasi/handlers/pgp.py:52 app/src/wropasi/handlers/pgp.py:57
+msgid "Inspect PGP Key"
+msgstr "PGP Anahtarını İncele"
+
+#: app/src/wropasi/handlers/pgp.py:58
+msgid "Show the key identifiers without importing:"
+msgstr "İçe aktarmadan anahtar kimliklerini gösterin:"
+
+#: app/src/wropasi/handlers/pgp.py:63 app/src/wropasi/handlers/pgp.py:68
+msgid "Import PGP Key"
+msgstr "PGP Anahtarını İçe Aktar"
+
+#: app/src/wropasi/handlers/pgp.py:70
+msgid "Run this command to import the key into your keyring:"
+msgstr "Anahtarı anahtar halkanıza aktarmak için bu komutu çalıştırın:"
+
+#: app/src/wropasi/handlers/pgp.py:83
+msgid "Inspect Key File"
+msgstr "Anahtar Dosyasını İncele"
+
+#: app/src/wropasi/handlers/pgp.py:84
+msgid "gpg is missing; inspect the key file directly:"
+msgstr "gpg yok; anahtar dosyasını doğrudan inceleyin:"
+
+#: app/src/wropasi/handlers/pgp.py:93
+msgid "PGP Key File"
+msgstr "PGP Anahtar Dosyası"
+
+#: app/src/wropasi/handlers/pgp.py:95
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a PGP/GPG key file. Inspect it before importing into your "
+"keyring."
+msgstr ""
+"<b>{name}</b> bir PGP/GPG anahtar dosyasıdır. Anahtar halkanıza aktarmadan "
+"önce inceleyin."
+
+#: app/src/wropasi/handlers/pgp.py:107
+msgid "GnuPG Not Found"
+msgstr "GnuPG Bulunamadı"
+
+#: app/src/wropasi/handlers/pgp.py:109
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a PGP/GPG key file, but gpg is not installed on this system."
+msgstr ""
+"<b>{name}</b> bir PGP/GPG anahtar dosyasıdır, ancak gpg bu sistemde kurulu "
+"değil."
+
+#: app/src/wropasi/handlers/script.py:42
+msgid "Inspect Script Syntax"
+msgstr "Betik Sözdizimini İncele"
+
+#: app/src/wropasi/handlers/script.py:47
+msgid "Inspect Shell Script"
+msgstr "Kabuk Betiğini İncele"
+
+#: app/src/wropasi/handlers/script.py:48
+msgid "Check the script without executing it:"
+msgstr "Betiği çalıştırmadan denetleyin:"
+
+#: app/src/wropasi/handlers/script.py:51
+msgid "Make Executable and Run in Terminal"
+msgstr "Çalıştırılabilir Yap ve Uçbirimde Çalıştır"
+
+#: app/src/wropasi/handlers/script.py:56
+msgid "Run Shell Script"
+msgstr "Kabuk Betiğini Çalıştır"
+
+#: app/src/wropasi/handlers/script.py:58
+msgid ""
+"Shell scripts can change your system or run any command. Read the script "
+"carefully before running this command."
+msgstr ""
+"Kabuk betikleri sisteminizi değiştirebilir veya herhangi bir komutu "
+"çalıştırabilir. Bu komutu çalıştırmadan önce betiği dikkatlice okuyun."
+
+#: app/src/wropasi/handlers/script.py:69
+msgid "Open Shell Script"
+msgstr "Kabuk Betiğini Aç"
+
+#: app/src/wropasi/handlers/script.py:70
+msgid "Open the script in your default editor:"
+msgstr "Betiği varsayılan düzenleyicinizde açın:"
+
+#: app/src/wropasi/handlers/script.py:78
+msgid "Copy Script Path"
+msgstr "Betik Yolunu Kopyala"
+
+#: app/src/wropasi/handlers/script.py:79
+msgid "Copy the path to this shell script:"
+msgstr "Bu kabuk betiğinin yolunu kopyalayın:"
+
+#: app/src/wropasi/handlers/script.py:87
+msgid "Shell Script — Inspect Before Running"
+msgstr "Kabuk Betiği — Çalıştırmadan Önce İnceleyin"
+
+#: app/src/wropasi/handlers/script.py:89
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a shell script, not an installable package. It will never "
+"be executed automatically; inspect its contents first."
+msgstr ""
+"<b>{name}</b> bir kabuk betiğidir, kurulabilir bir paket değildir. Asla "
+"otomatik çalıştırılmaz; önce içeriğini inceleyin."
+
+#: app/src/wropasi/handlers/srcrpm.py:53
+msgid "Inspect Source Package"
+msgstr "Kaynak Paketi İncele"
+
+#: app/src/wropasi/handlers/srcrpm.py:58
+msgid "Inspect Source RPM"
+msgstr "Kaynak RPM Dosyasını İncele"
+
+#: app/src/wropasi/handlers/srcrpm.py:59
+msgid "View metadata of the source package:"
+msgstr "Kaynak paketinin üst verisini görüntüleyin:"
+
+#: app/src/wropasi/handlers/srcrpm.py:66
+msgid "Rebuild with Mock"
+msgstr "Mock ile Yeniden Derle"
+
+#: app/src/wropasi/handlers/srcrpm.py:71 app/src/wropasi/handlers/srcrpm.py:84
+msgid "Rebuild Source RPM"
+msgstr "Kaynak RPM Dosyasını Yeniden Derle"
+
+#: app/src/wropasi/handlers/srcrpm.py:72
+msgid "Rebuild the source package with Mock:"
+msgstr "Kaynak paketini Mock ile yeniden derleyin:"
+
+#: app/src/wropasi/handlers/srcrpm.py:79
+msgid "Rebuild with rpmbuild"
+msgstr "rpmbuild ile Yeniden Derle"
+
+#: app/src/wropasi/handlers/srcrpm.py:85
+msgid "Rebuild the source package with rpmbuild:"
+msgstr "Kaynak paketini rpmbuild ile yeniden derleyin:"
+
+#: app/src/wropasi/handlers/srcrpm.py:94
+msgid "Source RPM Ready to Rebuild"
+msgstr "Kaynak RPM Yeniden Derlemeye Hazır"
+
+#: app/src/wropasi/handlers/srcrpm.py:96
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is an RPM source package. It is meant for rebuilding packages "
+"from source rather than direct installation."
+msgstr ""
+"<b>{name}</b> bir RPM kaynak paketidir. Doğrudan kurulum yerine paketleri "
+"kaynaktan yeniden derlemek içindir."
+
+#: app/src/wropasi/handlers/srcrpm.py:108
+msgid "RPM Build Tools Missing"
+msgstr "RPM Derleme Araçları Eksik"
+
+#: app/src/wropasi/handlers/srcrpm.py:110
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is an RPM source package, but neither rpmbuild nor mock was "
+"found on this system."
+msgstr ""
+"<b>{name}</b> bir RPM kaynak paketidir, ancak bu sistemde ne rpmbuild ne de "
+"mock bulundu."
+
+#: app/src/wropasi/handlers/udeb.py:43
+msgid "Inspect Package Metadata"
+msgstr "Paket Üst Verisini İncele"
+
+#: app/src/wropasi/handlers/udeb.py:48 app/src/wropasi/handlers/udeb.py:71
+msgid "Inspect udeb"
+msgstr "udeb Dosyasını İncele"
+
+#: app/src/wropasi/handlers/udeb.py:49
+msgid "View control metadata of this udeb:"
+msgstr "Bu udeb dosyasının denetim üst verisini görüntüleyin:"
+
+#: app/src/wropasi/handlers/udeb.py:54
+msgid "Extract Package"
+msgstr "Paketi Çıkar"
+
+#: app/src/wropasi/handlers/udeb.py:59
+msgid "Extract udeb"
+msgstr "udeb Dosyasını Çıkar"
+
+#: app/src/wropasi/handlers/udeb.py:60
+msgid "Extract the contents into a local directory:"
+msgstr "İçeriği yerel bir dizine çıkarın:"
+
+#: app/src/wropasi/handlers/udeb.py:72
+msgid "dpkg-deb is missing; inspect the file directly:"
+msgstr "dpkg-deb yok; dosyayı doğrudan inceleyin:"
+
+#: app/src/wropasi/handlers/udeb.py:80
+msgid "Debian Installer Package (udeb)"
+msgstr "Debian Yükleyici Paketi (udeb)"
+
+#: app/src/wropasi/handlers/udeb.py:82
+#, python-brace-format
+msgid ""
+"<b>{name}</b> is a Debian installer micro-package (.udeb) meant for system "
+"installers, not for regular desktop installation."
+msgstr ""
+"<b>{name}</b>, sistem yükleyicileri için tasarlanmış bir Debian yükleyici "
+"mikro paketidir (.udeb); normal masaüstü kurulumu için değildir."
+
+#, python-brace-format
+#~ msgid "Failed to update autostart: {err}"
+#~ msgstr "Otomatik başlatma güncellenemedi: {err}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "<b>{ext}</b> is an RPM source package meant for building packages from "
+#~ "source, not for direct desktop installation."
+#~ msgstr ""
+#~ "<b>{ext}</b>, doğrudan masaüstüne kurulum için değil, kaynak koddan paket "
+#~ "derlemek için kullanılan bir RPM kaynak paketidir."
+
+#, python-brace-format
+#~ msgid ""
+#~ "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system "
+#~ "installers, not for regular user systems."
+#~ msgstr ""
+#~ "<b>{ext}</b>, normal kullanıcı sistemleri için değil, Debian kurulum "
+#~ "aracı için hazırlanmış bir mikro pakettir (udeb)."
+
+#, python-brace-format
+#~ msgid ""
+#~ "<b>{ext}</b> is a Flatpak repository configuration file, not an "
+#~ "application package. Add it with <b>flatpak remote-add</b> or your "
+#~ "software center."
+#~ msgstr ""
+#~ "<b>{ext}</b> bir uygulama paketi değil, Flatpak depo yapılandırma "
+#~ "dosyasıdır. <b>flatpak remote-add</b> komutuyla veya yazılım merkezinizle "
+#~ "ekleyebilirsiniz."
