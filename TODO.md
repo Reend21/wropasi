@@ -17,8 +17,8 @@
 - [ !STABLE! ] README will be updated.
 - [ NEXT ] Social preview image will be added.
 - [ NEXT ] Issue templates will be created. (Feature Request, Bug and Algorithm)
-- [ NEXT ] Discussions page will be added.
-- [ NEXT ] Release tags will be added.
+- [ !STABLE! ] Discussions page will be added.
+- [ !STABLE! ] Release tags will be added.
 - [ LATER ] Sponsor button will be added.
 
 ## PACKAGE HANDLERS
