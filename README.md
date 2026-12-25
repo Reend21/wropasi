@@ -147,3 +147,5 @@ And that's it.
 ## License
 This software comes with absolutely no warranty.
 wropasi is licensed under the GPL-3.0 License. Check the [LICENSE](LICENSE) file for more information.
+
+Wropasi'nin, sistemde tespit edilen yerel paket yöneticisinin formatlarına varsayılan olarak MIME ataması yapmasını engelle

@@ -996,29 +996,37 @@ class WropasiDashboardWindow(Adw.ApplicationWindow):
 
         # Desktop / MIME integration status
         diag = diagnose_mime_integration()
-        assoc_total = len(diag["associations"])
-        assoc_ok = sum(1 for a in diag["associations"].values() if a["is_wropasi"])
+        non_native = [a for a in diag["associations"].values() if not a.get("skipped_native")]
+        assoc_total = len(non_native)
+        assoc_ok = sum(1 for a in non_native if a["is_wropasi"])
+        skipped_count = len(diag.get("skipped_native_mimes") or ())
 
         integ_group = Adw.PreferencesGroup(
             title=_("Desktop & MIME Type Integration"),
             description=_(
-                "wropasi registers custom MIME types and default handlers so double-clicking .deb, .rpm, "
-                ".flatpak, .snap, .AppImage, .pkg.tar.*, PKGBUILD, .pisi, .eopkg, .xbps, and .apk files "
-                "in your file manager opens wropasi automatically."
+                "wropasi registers custom MIME types and default handlers so double-clicking non-native "
+                "package files in your file manager opens wropasi automatically. Formats belonging to "
+                "your system's native package manager are left unassigned by default (still available via Open With)."
             ),
         )
 
+        subtitle = _(
+            "{ok} of {total} non-native MIME types currently point to wropasi. "
+            "Desktop entry: {desktop}. MIME database XML: {mime}."
+        ).format(
+            ok=assoc_ok,
+            total=assoc_total,
+            desktop=_("installed") if diag["desktop_file_installed"] else _("missing"),
+            mime=_("installed") if diag["mime_xml_installed"] else _("missing"),
+        )
+        if skipped_count:
+            subtitle += " " + _("{count} native format(s) skipped by default.").format(
+                count=skipped_count
+            )
+
         status_row = Adw.ActionRow(
             title=_("Registered Package Associations"),
-            subtitle=_(
-                "{ok} of {total} supported MIME types currently point to wropasi. "
-                "Desktop entry: {desktop}. MIME database XML: {mime}."
-            ).format(
-                ok=assoc_ok,
-                total=assoc_total,
-                desktop=_("installed") if diag["desktop_file_installed"] else _("missing"),
-                mime=_("installed") if diag["mime_xml_installed"] else _("missing"),
-            ),
+            subtitle=subtitle,
         )
         status_row.set_subtitle_lines(4)
         repair_btn = Gtk.Button(

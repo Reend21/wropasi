@@ -1036,16 +1036,16 @@ msgstr "Masaüstü ve MIME Türü Entegrasyonu"
 
 #: app/src/wropasi/dashboard.py:1005
 msgid ""
-"wropasi registers custom MIME types and default handlers so double-"
-"clicking .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, "
-"PKGBUILD, .pisi, .eopkg, .xbps, and .apk files in your file manager opens "
-"wropasi automatically."
+"wropasi registers custom MIME types and default handlers so double-clicking "
+"non-native package files in your file manager opens wropasi automatically. "
+"Formats belonging to your system's native package manager are left "
+"unassigned by default (still available via Open With)."
 msgstr ""
-"wropasi; dosya "
-"yöneticinizde .deb, .rpm, .flatpak, .snap, .AppImage, .pkg.tar.*, "
-"PKGBUILD, .pisi, .eopkg, .xbps ve .apk dosyalarına çift tıkladığınızda "
-"otomatik olarak açılması için özel MIME türlerini ve varsayılan işleyicileri "
-"kaydeder."
+"wropasi; dosya yöneticinizde yerel olmayan paket dosyalarına çift "
+"tıkladığınızda otomatik olarak açılması için özel MIME türlerini ve "
+"varsayılan işleyicileri kaydeder. Sisteminizin yerel paket yöneticisine ait "
+"formatlara varsayılan olarak atanmaz (Birlikte Aç menüsünde görünmeye devam "
+"eder)."
 
 #: app/src/wropasi/dashboard.py:1012
 msgid "Registered Package Associations"
@@ -1054,11 +1054,16 @@ msgstr "Kayıtlı Paket İlişkilendirmeleri"
 #: app/src/wropasi/dashboard.py:1014
 #, python-brace-format
 msgid ""
-"{ok} of {total} supported MIME types currently point to wropasi. Desktop "
+"{ok} of {total} non-native MIME types currently point to wropasi. Desktop "
 "entry: {desktop}. MIME database XML: {mime}."
 msgstr ""
-"Desteklenen {total} MIME türünden {ok} tanesi şu anda wropasi'yi gösteriyor. "
+"Yerel olmayan {total} MIME türünden {ok} tanesi şu anda wropasi'yi gösteriyor. "
 "Masaüstü girdisi: {desktop}. MIME veritabanı XML: {mime}."
+
+#: app/src/wropasi/dashboard.py:1025
+#, python-brace-format
+msgid "{count} native format(s) skipped by default."
+msgstr "{count} yerel format varsayılan atamadan hariç tutuldu."
 
 #: app/src/wropasi/dashboard.py:1019 app/src/wropasi/dashboard.py:1020
 msgid "installed"

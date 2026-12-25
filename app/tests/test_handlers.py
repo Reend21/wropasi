@@ -75,7 +75,22 @@ class HandlerResolutionTests(unittest.TestCase):
             self.assertEqual(PKGBUILDHandler().extract_name(str(pkgbuild)), "cool-aur-app")
 
     def test_unsupported_variants_rejected_from_handlers(self):
-        for name in ("pkg.src.rpm", "pkg.nosrc.rpm", "pkg.spm", "installer.udeb", "flathub.flatpakrepo"):
+        from wropasi.handlers.flatpakrepo import FlatpakRepoHandler
+        from wropasi.handlers.srcrpm import SrcRpmHandler
+        from wropasi.handlers.udeb import UdebHandler
+
+        supported = {
+            "pkg.src.rpm": SrcRpmHandler,
+            "pkg.nosrc.rpm": SrcRpmHandler,
+            "pkg.spm": SrcRpmHandler,
+            "installer.udeb": UdebHandler,
+            "flathub.flatpakrepo": FlatpakRepoHandler,
+        }
+        for name, expected_cls in supported.items():
+            self.assertIsInstance(get_handler(f"/tmp/{name}"), expected_cls, msg=name)
+            self.assertIsNone(get_unsupported_result(f"/tmp/{name}"), msg=name)
+
+        for name in ("setup.exe", "installer.msi"):
             self.assertIsNone(get_handler(f"/tmp/{name}"), msg=name)
             res = get_unsupported_result(f"/tmp/{name}")
             self.assertIsNotNone(res, msg=name)
@@ -263,8 +278,10 @@ class MetadataAndRegressionTests(unittest.TestCase):
                 "/tmp/<bad>&.nix",
                 {"native_pm": "apt", "has_flatpak": False, "has_snap": False},
             )
+        from wropasi.i18n import _
+
         self.assertEqual(res_missing.status.css_class, "warning")
-        self.assertIn("Nix is not installed", res_missing.status.title)
+        self.assertIn(_("Nix is not installed"), res_missing.status.title)
         self.assertIn("&lt;bad&gt;&amp;", res_missing.status.body)
         self.assertNotIn("<bad>", res_missing.status.body)
         download = next(a for a in res_missing.actions if a.action_type == "url")

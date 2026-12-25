@@ -1351,6 +1351,7 @@ def _print_diagnostics() -> None:
     diag = diagnose_mime_integration()
     print(f"wropasi {APP_VERSION} diagnostics")
     print(f"  desktop:      {diag['desktop_env']} ({diag['session_type']})")
+    print(f"  native PM:       {diag.get('native_pm') or 'unknown'}")
     print(f"  XDG_DATA_HOME:   {diag['xdg_data_home']}")
     print(f"  XDG_CONFIG_HOME: {diag['xdg_config_home']}")
     print(f"  desktop entry:   {'installed' if diag['desktop_file_installed'] else 'missing'} ({diag['desktop_file_path']})")
@@ -1363,6 +1364,10 @@ def _print_diagnostics() -> None:
     print(f"  tools:           {tools}")
     print("  MIME associations:")
     for mime, info in diag["associations"].items():
+        if info.get("skipped_native"):
+            current = info["default"] or "(none)"
+            print(f"    - {mime:<40} -> {current} (native, skipped)")
+            continue
         status = "wropasi" if info["is_wropasi"] else (info["default"] or "(none)")
         mark = "✓" if info["is_wropasi"] else "!"
         print(f"    {mark} {mime:<40} -> {status}")

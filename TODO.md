@@ -76,6 +76,7 @@
 - [ !STABLE! ] Display name cleanup and revamped Settings page (dialog chips, serious mode, alien toggle, search engine, store priority, repo timeout, preferred terminal, silent compatible mode, diagnostic logging, GUI test scenario launcher) were added
 - [ !STABLE! ] Already-installed package warning was added
 - [ !STABLE! ] Bug report flag button was added to package dialogs
+- [ !STABLE! ] Native package manager formats are skipped by default during desktop MIME registration (kept available in Open With)
 - [ ¡UNSTABLE¡ ] Windows package (.exe, .msi, .msix, .appx, .msu, .cab, .dll) placeholder dialog was added (not registered as default MIME handler)
 - [ NEXT ] Package details and content preview will be added. (metadata, file list, maintainer scripts)
 - [ NEXT ] Signature and trust verification will be added

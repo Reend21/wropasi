@@ -94,6 +94,7 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
             mimeapps.write_text(
                 "# User MIME configuration = keep me!\n"
                 "[Default Applications]\n"
+                "application/vnd.debian.binary-package=org.gnome.Software.desktop;\n"
                 "application/x-rpm=org.gnome.Software.desktop;\n"
                 "text/plain=org.gnome.TextEditor.desktop;\n",
                 encoding="utf-8",
@@ -114,7 +115,10 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 "XDG_CURRENT_DESKTOP": "",
             }
 
-            with mock.patch.dict(os.environ, env):
+            with (
+                mock.patch.dict(os.environ, env),
+                mock.patch("wropasi.system.detect_native_pm", return_value="apt"),
+            ):
                 system.desktop_install()
 
                 desktop_file = data_home / "applications" / f"{APP_ID}.desktop"
@@ -128,8 +132,15 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 self.assertTrue(os.access(launcher, os.X_OK))
                 self.assertTrue(backup_file.is_file())
 
+                # Native .deb stays in .desktop MimeType= for Open With
+                desktop_text = desktop_file.read_text(encoding="utf-8")
+                self.assertIn("application/vnd.debian.binary-package", desktop_text)
+
                 backup_data = json.loads(backup_file.read_text(encoding="utf-8"))
                 self.assertEqual(backup_data.get("application/x-rpm"), "org.gnome.Software.desktop")
+                self.assertNotIn("application/vnd.debian.binary-package", backup_data)
+                self.assertNotIn("application/x-debian-udeb", backup_data)
+                self.assertNotIn("application/x-debian-source", backup_data)
 
                 if shutil.which("desktop-file-validate"):
                     proc = subprocess.run(
@@ -142,9 +153,30 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 diag = system.diagnose_mime_integration()
                 self.assertTrue(diag["desktop_file_installed"])
                 self.assertTrue(diag["mime_xml_installed"])
+                self.assertEqual(diag["native_pm"], "apt")
+                self.assertNotIn("application/vnd.debian.binary-package", diag["conflicts"])
+                for native_mime in (
+                    "application/vnd.debian.binary-package",
+                    "application/x-debian-udeb",
+                    "application/x-debian-source",
+                ):
+                    self.assertTrue(diag["associations"][native_mime]["skipped_native"])
                 if shutil.which("xdg-mime"):
                     for mime in MIME_TYPES:
-                        self.assertTrue(diag["associations"][mime]["is_wropasi"], msg=mime)
+                        if not diag["associations"][mime]["skipped_native"]:
+                            self.assertTrue(diag["associations"][mime]["is_wropasi"], msg=mime)
+                    self.assertEqual(
+                        diag["associations"]["application/vnd.debian.binary-package"]["default"],
+                        "org.gnome.Software.desktop",
+                    )
+
+                mimeapps_text = mimeapps.read_text(encoding="utf-8")
+                for native_mime in (
+                    "application/vnd.debian.binary-package",
+                    "application/x-debian-udeb",
+                    "application/x-debian-source",
+                ):
+                    self.assertNotIn(f"{native_mime}={APP_ID}.desktop", mimeapps_text)
 
                 # Now uninstall and verify clean removal + restoration
                 system.desktop_uninstall()
@@ -157,6 +189,10 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 cleaned_text = mimeapps.read_text(encoding="utf-8")
                 self.assertIn("# User MIME configuration = keep me!", cleaned_text)
                 self.assertIn("text/plain=org.gnome.TextEditor.desktop;", cleaned_text)
+                self.assertIn(
+                    "application/vnd.debian.binary-package=org.gnome.Software.desktop;",
+                    cleaned_text,
+                )
                 self.assertNotIn(f"{APP_ID}.desktop", cleaned_text)
                 if shutil.which("xdg-mime"):
                     self.assertIn("application/x-rpm=org.gnome.Software.desktop", cleaned_text)
@@ -164,6 +200,39 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 cleaned_gnome = gnome_mimeapps.read_text(encoding="utf-8")
                 self.assertNotIn(f"{APP_ID}.desktop", cleaned_gnome)
                 self.assertIn("org.gnome.Software.desktop;", cleaned_gnome)
+
+    def test_native_pm_mime_exclusion_mapping(self):
+        cases = {
+            "apt": {
+                "application/vnd.debian.binary-package",
+                "application/x-debian-udeb",
+                "application/x-debian-source",
+            },
+            "dpkg": {
+                "application/vnd.debian.binary-package",
+                "application/x-debian-udeb",
+                "application/x-debian-source",
+            },
+            "dnf": {"application/x-rpm", "application/x-rpm-source"},
+            "zypper": {"application/x-rpm", "application/x-rpm-source"},
+            "rpm": {"application/x-rpm", "application/x-rpm-source"},
+            "pacman": {
+                "application/x-archlinux-package",
+                "application/x-archlinux-pkgbuild",
+            },
+            "pisi": {"application/x-pisi"},
+            "eopkg": {"application/x-eopkg"},
+            "xbps": {"application/x-xbps"},
+            "apk": {"application/x-alpine-apk"},
+            "nix": {"application/x-nix", "application/x-nix-derivation"},
+            None: set(),
+            "unknown-pm": set(),
+        }
+        for pm, expected_skipped in cases.items():
+            active, skipped = system.get_mime_registration_plan(pm)
+            self.assertEqual(set(skipped), expected_skipped, msg=f"pm={pm}")
+            self.assertEqual(set(active) & set(skipped), set(), msg=f"pm={pm}")
+            self.assertEqual(set(active) | set(skipped), set(MIME_TYPES), msg=f"pm={pm}")
 
 
 class NixMimeDetectionTests(unittest.TestCase):

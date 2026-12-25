@@ -39,6 +39,45 @@ MIME_TYPES = [
     "application/x-debian-source",
 ]
 
+# MIME types owned by each native package manager; skipped by default during
+# desktop MIME registration so Wropasi does not hijack native distro formats.
+NATIVE_PM_MIME_TYPES: dict[str, tuple[str, ...]] = {
+    "apt": (
+        "application/vnd.debian.binary-package",
+        "application/x-debian-udeb",
+        "application/x-debian-source",
+    ),
+    "dpkg": (
+        "application/vnd.debian.binary-package",
+        "application/x-debian-udeb",
+        "application/x-debian-source",
+    ),
+    "dnf": (
+        "application/x-rpm",
+        "application/x-rpm-source",
+    ),
+    "zypper": (
+        "application/x-rpm",
+        "application/x-rpm-source",
+    ),
+    "rpm": (
+        "application/x-rpm",
+        "application/x-rpm-source",
+    ),
+    "pacman": (
+        "application/x-archlinux-package",
+        "application/x-archlinux-pkgbuild",
+    ),
+    "pisi": ("application/x-pisi",),
+    "eopkg": ("application/x-eopkg",),
+    "xbps": ("application/x-xbps",),
+    "apk": ("application/x-alpine-apk",),
+    "nix": (
+        "application/x-nix",
+        "application/x-nix-derivation",
+    ),
+}
+
 DESKTOP_ENTRY = dedent("""\
     [Desktop Entry]
     Name=wropasi

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .constants import APP_ID, DESKTOP_ENTRY, MIME_XML, MIME_TYPES
+from .constants import APP_ID, DESKTOP_ENTRY, MIME_XML, MIME_TYPES, NATIVE_PM_MIME_TYPES
 
 # Package manager display names for the UI
 PM_DISPLAY: dict[str, str] = {
@@ -720,7 +720,21 @@ def _query_default_handler(mime: str) -> str:
         return ""
 
 
-def _backup_mime_defaults(desktop_id: str) -> None:
+_UNSET: Any = object()
+
+
+def get_mime_registration_plan(
+    native_pm: str | None = _UNSET,
+) -> tuple[list[str], list[str]]:
+    """Split MIME_TYPES into (to_register, skipped_native) for *native_pm*."""
+    pm = detect_native_pm() if native_pm is _UNSET else native_pm
+    native_set = set(NATIVE_PM_MIME_TYPES.get(pm or "", ()))
+    active = [m for m in MIME_TYPES if m not in native_set]
+    skipped = [m for m in MIME_TYPES if m in native_set]
+    return active, skipped
+
+
+def _backup_mime_defaults(desktop_id: str, mime_types: list[str] | None = None) -> None:
     """Save existing non-wropasi default MIME handlers before overwriting them."""
     backup_file = _mime_backup_path()
     existing: dict[str, str] = {}
@@ -732,8 +746,9 @@ def _backup_mime_defaults(desktop_id: str) -> None:
         except (OSError, json.JSONDecodeError):
             existing = {}
 
+    targets = MIME_TYPES if mime_types is None else mime_types
     changed = False
-    for mime in MIME_TYPES:
+    for mime in targets:
         if mime in existing:
             continue
         current = _query_default_handler(mime)
@@ -826,24 +841,29 @@ def _restore_mime_defaults(target_desktop_id: str) -> int:
     return restored
 
 
-def diagnose_mime_integration() -> dict:
+def diagnose_mime_integration(native_pm: str | None = None) -> dict:
     """Collect desktop environment and MIME association diagnostics (read-only)."""
     data_home = _data_home()
     config_home = _config_home()
     desktop_id = f"{APP_ID}.desktop"
     desktop_file = data_home / "applications" / desktop_id
     mime_xml_file = data_home / "mime" / "packages" / f"{APP_ID}.mime.xml"
+    resolved_pm = detect_native_pm() if native_pm is None else native_pm
+    _active_mimes, skipped_mimes = get_mime_registration_plan(resolved_pm)
+    skipped_set = set(skipped_mimes)
 
     associations: dict[str, dict[str, str | bool]] = {}
     conflicts: list[str] = []
     for mime in MIME_TYPES:
         current = _query_default_handler(mime)
         is_wropasi = current == desktop_id
-        if current and not is_wropasi:
+        is_skipped_native = mime in skipped_set
+        if not is_skipped_native and current and not is_wropasi:
             conflicts.append(mime)
         associations[mime] = {
             "default": current,
             "is_wropasi": is_wropasi,
+            "skipped_native": is_skipped_native,
         }
 
     return {
@@ -851,6 +871,8 @@ def diagnose_mime_integration() -> dict:
         "session_type": os.environ.get("XDG_SESSION_TYPE", "") or "unknown",
         "xdg_data_home": str(data_home),
         "xdg_config_home": str(config_home),
+        "native_pm": resolved_pm,
+        "skipped_native_mimes": skipped_mimes,
         "desktop_file_installed": desktop_file.is_file(),
         "desktop_file_path": str(desktop_file),
         "mime_xml_installed": mime_xml_file.is_file(),
@@ -987,23 +1009,31 @@ def desktop_install() -> None:
         else "  ⚠ gtk-update-icon-cache not available"
     )
 
-    # 8. Back up existing MIME defaults and configure wropasi
+    # 8. Back up existing MIME defaults and configure wropasi (excluding native PM formats)
     desktop_id = f"{APP_ID}.desktop"
-    _backup_mime_defaults(desktop_id)
+    native_pm = detect_native_pm()
+    active_mimes, skipped_mimes = get_mime_registration_plan(native_pm)
+    if skipped_mimes:
+        print(f"Skipping native {native_pm} MIME type(s) for default handler assignment:")
+        for mime in skipped_mimes:
+            print(f"  - {mime} (kept in Open With)")
+
+    _backup_mime_defaults(desktop_id, active_mimes)
     print("Configuring default MIME handlers...")
-    batch_ok = _run_quiet("xdg-mime", "default", desktop_id, *MIME_TYPES)
-    if batch_ok:
-        for mime in MIME_TYPES:
-            print(f"  ✓ {mime}")
-    else:
-        for mime in MIME_TYPES:
-            ok = _run_quiet("xdg-mime", "default", desktop_id, mime)
-            print(f"  {'✓' if ok else '⚠'} {mime}")
+    if active_mimes:
+        batch_ok = _run_quiet("xdg-mime", "default", desktop_id, *active_mimes)
+        if batch_ok:
+            for mime in active_mimes:
+                print(f"  ✓ {mime}")
+        else:
+            for mime in active_mimes:
+                ok = _run_quiet("xdg-mime", "default", desktop_id, mime)
+                print(f"  {'✓' if ok else '⚠'} {mime}")
 
     # 9. Verify the associations actually landed (and retry per-type if needed)
     print("Verifying MIME associations...")
     failed: list[str] = []
-    for mime in MIME_TYPES:
+    for mime in active_mimes:
         current = _query_default_handler(mime)
         if current != desktop_id:
             _run_quiet("xdg-mime", "default", desktop_id, mime)
@@ -1016,7 +1046,7 @@ def desktop_install() -> None:
         for mime in failed:
             print(f"    - {mime}")
     else:
-        print(f"  ✓ all {len(MIME_TYPES)} MIME associations verified")
+        print(f"  ✓ all {len(active_mimes)} non-native MIME associations verified")
 
     print("Setup completed successfully!")
 
