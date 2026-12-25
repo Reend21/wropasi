@@ -6,8 +6,6 @@
   <img src="https://img.shields.io/github/license/Reend21/wropasi">
 </p>
 
-> wropasi is currently in alpha state, which means it still has a long way to go before a stable release. Contributions are appreciated.
-
 wropasi is a utility that solves a UX problem for modern and user-friendly Linux distributions.
 
 ## What does this software actually do?
@@ -31,18 +29,18 @@ After informing the user, we give a few options based on their native package ma
 <img src="showcase.gif" alt="showcase gif" width="1366" height="768"/>
 
 ## Supported Package Managers
-Wropasi supports very few package managers. Lets take a look at them.
+Wropasi supports a lot of package managers. Lets take a look at them.
 
-- **Debian** based package managements (DPKG/APT/DEB)
--  **openSUSUE** based package management (ZYPPER/RPM)
--  **Fedora** based package management (DNF/RPM)
--  **Arch Linux** based package managements (PACMAN/.zst/PKGBUILD)
--  **Void Linux** based package managements (XBPS/XBPS)
--  **Flatpak** based package managements (FLATPAK)
--  **AppImage** based package managements
--  **Snap** based package managements (SNAP)
--  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
--  **Nix** based package managements (NIX/.nix/.drv)
+- **Debian** based package managers (DPKG/APT/.DEB)
+-  **openSUSE** based package managers (ZYPPER/.rpm)
+-  **Fedora** based package managers (DNF/.RPM)
+-  **Arch Linux** based package managers (PACMAN/.zst/PKGBUILD)
+-  **Void Linux** based package managers (XBPS/.xbps)
+-  **Flatpak** based package managers (.flatpak/.flatpakref)
+-  **AppImage** based package managers
+-  **Snap** based package managers (.snap)
+-  **Solus and Pisi Linux** based package managers (.EOPKG/.PISI)
+-  **Nix** based package managers (NIX/.nix/.drv)
   
 ## Development
 
@@ -109,25 +107,32 @@ Yes, I did use Large Language Models (AI) for this project. You can call this pr
 
 These AI models were used in this project:
 
+```bash
 - Gemini 3.8 Flash
 - Gemini 4 Hydrogen
 - Claude Sonnet & Opus 5.5
 - Deepseek Flash V4.1
+```
 
 These AI model interfaces were used in this project:
 
+```bash
 - Antigravity (agy)
 - Opencode
+```
 
 ### Which parts were created by the AI models in this project?
 
+```bash
 - Obviously, the source code of the software
 - Project tree
 - Localization integration (i18n)
 - Files in the **po** and **app** directories
+```
 
 ### Which parts were not created by the AI models in this project?
 
+```bash
 - Basic algorithm of the software (Inform and Guide)
 - Logo
 - This README file
@@ -135,6 +140,7 @@ These AI model interfaces were used in this project:
 - All strings in the project
 - Turkish and English localization
 - `.rpm` and `.deb` packages of the software
+```
 
 And that's it.
 
