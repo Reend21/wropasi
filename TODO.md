@@ -38,16 +38,16 @@
 - [ !STABLE! ] Solus (.eopkg) handler was added.
 - [ !STABLE! ] Alpine APK (.apk) handler was added (excludes Android APKs).
 - [ NEXT ] .exe, .msi, .msix, .appx, .msu, .cab and .dll handler will be added.
-- [ NEXT ] .desktop handler will be added.
-- [ NEXT ] .sh handler will be added.
-- [ NEXT ] .ebuild, .gpkg.tar and .tbz2 handler will be added.
-- [ NEXT ] Nix (.nix, .drv) handler will be added.
-- [ NEXT ] Flatpak repository (.flatpakrepo) handler will be added.
-- [ NEXT ] .src.rpm handler will be added.
-- [ NEXT ] .udeb handler will be added.
-- [ NEXT ] AppStream metadata handler will be added.
-- [ NEXT ] PGP/GPG key handler will be added.
-- [ NEXT ] Debian source package (.dsc, .changes) handler will be added.
+- [ !STABLE! ] .desktop handler was added.
+- [ !STABLE! ] .sh handler was added.
+- [ !STABLE! ] .ebuild, .gpkg.tar and .tbz2 handler was added.
+- [ !STABLE! ] Nix (.nix, .drv) handler will be added.
+- [ !STABLE! ] Flatpak repository (.flatpakrepo) handler was added.
+- [ !STABLE! ] .src.rpm handler was added.
+- [ !STABLE! ] .udeb handler was added.
+- [ !STABLE! ] AppStream metadata handler was added.
+- [ !STABLE! ] PGP/GPG key handler was added. 
+- [ !STABLE! ] Debian source package (.dsc, .changes) handler was added.
 - [ LATER ] .elf handler will be added.
 - [ LATER ] Android APK (.apk) handler will be added.
 - [ LATER ] PKG and Ports handler will be added.

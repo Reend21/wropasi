@@ -1235,6 +1235,96 @@ _TEST_SCENARIOS: dict[str, tuple[str, dict]] = {
         "/tmp/test-pkg-1.0.0-r0.apk",
         {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": True, "has_alien": False},
     ),
+    # .nix expression – Nix system → compatible ✅
+    "nix-compatible": (
+        "/nix/store/0123456789abcdefghijklmnopqrstuv-hello-2.12.nix",
+        {"native_pm": "nix", "arch": "x86_64", "has_nix": True, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .drv derivation – Nix system → compatible ✅
+    "nix-drv-compatible": (
+        "/nix/store/0123456789abcdefghijklmnopqrstuv-hello-2.12.drv",
+        {"native_pm": "nix", "arch": "x86_64", "has_nix": True, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .nix expression – Nix missing on APT system → warning ⚠️
+    "nix-missing": (
+        "/tmp/configuration.nix",
+        {"native_pm": "apt", "arch": "x86_64", "has_nix": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # .desktop – desktop entry warning + actions ⚠️
+    "desktop-entry": (
+        "/tmp/test-app.desktop",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .sh – shell script warning-first ⚠️
+    "script-warning": (
+        "/tmp/install.sh",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # Gentoo – Portage available ✅
+    "gentoo-compatible": (
+        "/tmp/test-pkg-1.0.gpkg.tar",
+        {"native_pm": "portage", "arch": "x86_64", "has_portage": True, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # Gentoo – Portage missing ⚠️
+    "gentoo-missing": (
+        "/tmp/test-pkg-1.0.ebuild",
+        {"native_pm": "apt", "arch": "x86_64", "has_portage": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # .flatpakrepo – Flatpak installed ✅
+    "flatpakrepo-has": (
+        "/tmp/flathub.flatpakrepo",
+        {"native_pm": "apt", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .flatpakrepo – Flatpak missing ⚠️
+    "flatpakrepo-no": (
+        "/tmp/flathub.flatpakrepo",
+        {"native_pm": "apt", "has_flatpak": False, "has_snap": True, "has_alien": False},
+    ),
+    # .src.rpm – rpmbuild/mock available ✅
+    "srcrpm-ready": (
+        "/tmp/test-pkg-1.0.src.rpm",
+        {"native_pm": "dnf", "arch": "x86_64", "has_rpmbuild": True, "has_mock": False, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # .src.rpm – build tools missing ⚠️
+    "srcrpm-missing": (
+        "/tmp/test-pkg-1.0.src.rpm",
+        {"native_pm": "apt", "arch": "x86_64", "has_rpmbuild": False, "has_mock": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # .udeb – Debian installer micro-package warning ⚠️
+    "udeb-inspect": (
+        "/tmp/installer.udeb",
+        {"native_pm": "apt", "arch": "x86_64", "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # AppStream metadata – appstreamcli available ✅
+    "appstream-ready": (
+        "/tmp/org.example.App.metainfo.xml",
+        {"native_pm": "apt", "arch": "x86_64", "has_appstreamcli": True, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # AppStream metadata – appstreamcli missing ⚠️
+    "appstream-missing": (
+        "/tmp/org.example.App.metainfo.xml",
+        {"native_pm": "apt", "arch": "x86_64", "has_appstreamcli": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # PGP key – gpg available ✅
+    "pgp-ready": (
+        "/tmp/release-key.asc",
+        {"native_pm": "apt", "arch": "x86_64", "has_gpg": True, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # PGP key – gpg missing ⚠️
+    "pgp-missing": (
+        "/tmp/release-key.asc",
+        {"native_pm": "apt", "arch": "x86_64", "has_gpg": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
+    # Debian source package – build tools available ✅
+    "debsrc-ready": (
+        "/tmp/test-pkg_1.0.dsc",
+        {"native_pm": "apt", "arch": "x86_64", "has_dpkg_source": True, "has_debuild": True, "has_sbuild": False, "has_flatpak": True, "has_snap": False, "has_alien": False},
+    ),
+    # Debian source package – build tools missing ⚠️
+    "debsrc-missing": (
+        "/tmp/test-pkg_1.0.dsc",
+        {"native_pm": "apt", "arch": "x86_64", "has_dpkg_source": False, "has_debuild": False, "has_sbuild": False, "has_flatpak": True, "has_snap": True, "has_alien": False},
+    ),
     # Windows installer (in development)
     "windows-exe": (
         "/tmp/installer-setup.exe",

@@ -15,7 +15,7 @@ from unittest import mock
 
 from wropasi import system
 from wropasi.app import _resolve_cli_target
-from wropasi.constants import APP_ID, MIME_TYPES
+from wropasi.constants import APP_ID, DESKTOP_ENTRY, MIME_TYPES, MIME_XML
 
 
 class SecurityAndTrustTests(unittest.TestCase):
@@ -164,6 +164,39 @@ class IsolatedXdgIntegrationTests(unittest.TestCase):
                 cleaned_gnome = gnome_mimeapps.read_text(encoding="utf-8")
                 self.assertNotIn(f"{APP_ID}.desktop", cleaned_gnome)
                 self.assertIn("org.gnome.Software.desktop;", cleaned_gnome)
+
+
+class NixMimeDetectionTests(unittest.TestCase):
+    def test_nix_mime_constants_and_assets(self):
+        self.assertIn("application/x-nix", MIME_TYPES)
+        self.assertIn("application/x-nix-derivation", MIME_TYPES)
+        self.assertIn("nix;drv;", DESKTOP_ENTRY)
+        for mime in ("application/x-nix", "application/x-nix-derivation"):
+            self.assertIn(f'<mime-type type="{mime}">', MIME_XML)
+        self.assertIn('glob pattern="*.nix"', MIME_XML)
+        self.assertIn('glob pattern="*.drv"', MIME_XML)
+
+        repo_root = Path(__file__).resolve().parents[2]
+        mime_xml = (repo_root / "app" / "data" / "io.github.wropasi.mime.xml").read_text(
+            encoding="utf-8"
+        )
+        desktop = (repo_root / "app" / "data" / "io.github.wropasi.desktop").read_text(
+            encoding="utf-8"
+        )
+        for mime in ("application/x-nix", "application/x-nix-derivation"):
+            self.assertIn(f'<mime-type type="{mime}">', mime_xml)
+            self.assertIn(mime, desktop)
+        self.assertIn('glob pattern="*.nix"', mime_xml)
+        self.assertIn('glob pattern="*.drv"', mime_xml)
+
+    def test_nix_pm_detection(self):
+        self.assertEqual(system.PM_DISPLAY.get("nix"), "Nix")
+        self.assertEqual(system.DISTRO_PM_MAP.get("nixos"), "nix")
+        with mock.patch(
+            "wropasi.system.shutil.which",
+            side_effect=lambda cmd: "/usr/bin/nix" if cmd == "nix" else None,
+        ):
+            self.assertEqual(system._detect_native_pm_from_path(), "nix")
 
 
 class CliTests(unittest.TestCase):

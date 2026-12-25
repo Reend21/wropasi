@@ -9,5 +9,5 @@ NoDisplay=false
 StartupNotify=true
 StartupWMClass=io.github.wropasi.dashboard
 Categories=System;PackageManager;
-Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;paket;
-MimeType=application/vnd.debian.binary-package;application/x-rpm;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpakref;application/vnd.flatpak.ref;application/vnd.appimage;application/x-archlinux-package;application/x-archlinux-pkgbuild;application/x-pisi;application/x-xbps;application/x-eopkg;application/x-alpine-apk;
+Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;nix;drv;paket;
+MimeType=application/vnd.debian.binary-package;application/x-rpm;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpakref;application/vnd.flatpak.ref;application/vnd.appimage;application/x-archlinux-package;application/x-archlinux-pkgbuild;application/x-pisi;application/x-xbps;application/x-eopkg;application/x-alpine-apk;application/x-nix;application/x-nix-derivation;

@@ -21,6 +21,22 @@ MIME_TYPES = [
     "application/x-xbps",
     "application/x-eopkg",
     "application/x-alpine-apk",
+    "application/x-nix",
+    "application/x-nix-derivation",
+    "application/x-desktop",
+    "application/x-shellscript",
+    "text/x-shellscript",
+    "application/x-gentoo-ebuild",
+    "application/x-gentoo-gpkg-tar",
+    "application/x-gentoo-tbz2",
+    "application/vnd.flatpak.repo",
+    "application/x-rpm-source",
+    "application/x-debian-udeb",
+    "application/x-appstream",
+    "application/pgp-keys",
+    "application/pgp-signature",
+    "application/x-pgp-key",
+    "application/x-debian-source",
 ]
 
 DESKTOP_ENTRY = dedent("""\
@@ -35,7 +51,7 @@ DESKTOP_ENTRY = dedent("""\
     StartupNotify=true
     StartupWMClass=io.github.wropasi.dashboard
     Categories=System;PackageManager;
-    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;paket;
+    Keywords=package;install;deb;rpm;flatpak;snap;appimage;arch;pacman;pkgbuild;pisi;xbps;eopkg;apk;nix;drv;desktop;script;sh;gentoo;ebuild;gpkg;tbz2;flatpakrepo;srcrpm;spm;udeb;appstream;metainfo;pgp;gpg;key;dsc;changes;paket;
     MimeType={mime_types};
 """)
 
@@ -132,6 +148,137 @@ MIME_XML = dedent("""\
         <comment xml:lang="tr">Alpine Linux Paketi</comment>
         <acronym>APK</acronym>
         <glob pattern="*.apk" weight="80"/>
+    </mime-type>
+
+    <!-- Nix expression (.nix) -->
+    <mime-type type="application/x-nix">
+        <comment>Nix Expression</comment>
+        <comment xml:lang="tr">Nix İfadesi</comment>
+        <acronym>Nix</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.nix" weight="80"/>
+    </mime-type>
+
+    <!-- Nix derivation (.drv) -->
+    <mime-type type="application/x-nix-derivation">
+        <comment>Nix Derivation</comment>
+        <comment xml:lang="tr">Nix Türetmesi</comment>
+        <acronym>Nix</acronym>
+        <glob pattern="*.drv" weight="80"/>
+    </mime-type>
+
+
+    <!-- Desktop Entry (.desktop) -->
+    <mime-type type="application/x-desktop">
+        <comment>Desktop Entry</comment>
+        <comment xml:lang="tr">Masaüstü Girdisi</comment>
+        <acronym>Desktop</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.desktop"/>
+    </mime-type>
+
+    <!-- Shell script (.sh) -->
+    <mime-type type="application/x-shellscript">
+        <comment>Shell Script</comment>
+        <comment xml:lang="tr">Kabuk Betiği</comment>
+        <acronym>Shell</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.sh"/>
+        <magic>
+            <match type="string" value="#!/bin/sh" offset="0"/>
+            <match type="string" value="#!/bin/bash" offset="0"/>
+        </magic>
+    </mime-type>
+
+    <!-- Gentoo package files -->
+    <mime-type type="application/x-gentoo-ebuild">
+        <comment>Gentoo Ebuild</comment>
+        <comment xml:lang="tr">Gentoo Ebuild Dosyası</comment>
+        <acronym>Gentoo</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.ebuild"/>
+    </mime-type>
+    <mime-type type="application/x-gentoo-gpkg-tar">
+        <comment>Gentoo Binary Package</comment>
+        <comment xml:lang="tr">Gentoo İkili Paketi</comment>
+        <acronym>Gentoo</acronym>
+        <glob pattern="*.gpkg.tar" weight="90"/>
+        <glob pattern="*.gpkg.tar.*" weight="90"/>
+    </mime-type>
+    <mime-type type="application/x-gentoo-tbz2">
+        <comment>Gentoo Legacy Binary Package</comment>
+        <comment xml:lang="tr">Gentoo Eski İkili Paketi</comment>
+        <acronym>Gentoo</acronym>
+        <glob pattern="*.tbz2"/>
+    </mime-type>
+
+    <!-- Flatpak repository (.flatpakrepo) -->
+    <mime-type type="application/vnd.flatpak.repo">
+        <comment>Flatpak Repository Configuration</comment>
+        <comment xml:lang="tr">Flatpak Depo Yapılandırması</comment>
+        <acronym>Flatpak</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.flatpakrepo"/>
+        <magic>
+            <match type="string" value="[Flatpak Repo]" offset="0:256"/>
+        </magic>
+    </mime-type>
+
+    <!-- RPM source package -->
+    <mime-type type="application/x-rpm-source">
+        <comment>RPM Source Package</comment>
+        <comment xml:lang="tr">RPM Kaynak Paketi</comment>
+        <acronym>SRPM</acronym>
+        <glob pattern="*.src.rpm" weight="95"/>
+        <glob pattern="*.nosrc.rpm" weight="95"/>
+        <glob pattern="*.spm"/>
+    </mime-type>
+
+    <!-- Debian installer micro-package (.udeb) -->
+    <mime-type type="application/x-debian-udeb">
+        <comment>Debian Installer Package</comment>
+        <comment xml:lang="tr">Debian Yükleyici Paketi</comment>
+        <acronym>udeb</acronym>
+        <glob pattern="*.udeb" weight="95"/>
+    </mime-type>
+
+    <!-- AppStream metadata -->
+    <mime-type type="application/x-appstream">
+        <comment>AppStream Metadata</comment>
+        <comment xml:lang="tr">AppStream Üst Verisi</comment>
+        <acronym>AppStream</acronym>
+        <sub-class-of type="application/xml"/>
+        <glob pattern="*.metainfo.xml" weight="90"/>
+        <glob pattern="*.appdata.xml" weight="90"/>
+    </mime-type>
+
+    <!-- PGP/GPG keys -->
+    <mime-type type="application/pgp-keys">
+        <comment>PGP/GPG Key</comment>
+        <comment xml:lang="tr">PGP/GPG Anahtarı</comment>
+        <acronym>PGP</acronym>
+        <glob pattern="*.asc" weight="80"/>
+        <glob pattern="*.gpg" weight="80"/>
+        <glob pattern="*.pgp" weight="80"/>
+        <glob pattern="*.key" weight="70"/>
+    </mime-type>
+    <mime-type type="application/x-pgp-key">
+        <comment>PGP/GPG Key</comment>
+        <comment xml:lang="tr">PGP/GPG Anahtarı</comment>
+        <acronym>PGP</acronym>
+        <glob pattern="*.asc" weight="70"/>
+        <glob pattern="*.gpg" weight="70"/>
+        <glob pattern="*.pgp" weight="70"/>
+    </mime-type>
+
+    <!-- Debian source package control files -->
+    <mime-type type="application/x-debian-source">
+        <comment>Debian Source Control File</comment>
+        <comment xml:lang="tr">Debian Kaynak Denetim Dosyası</comment>
+        <acronym>DSC</acronym>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.dsc"/>
+        <glob pattern="*.changes"/>
     </mime-type>
 
     </mime-info>

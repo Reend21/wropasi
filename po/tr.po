@@ -275,7 +275,7 @@ msgid ""
 "apt command. On non-Debian distributions, wropasi checks CPU architecture, "
 "warns you before anything breaks, and guides you toward Flathub, Snap Store, "
 "or alien conversion when available."
-msgstr "DPKG (Debian Package); Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Kali Linux ve Raspberry Pi OS gibi pek çok dağıtımın paket yönetim sistemidir. DPKG neredeyse her zaman APT (Advanced Package Tool) paket yöneticisi ile kullanılır. DPKG/APT RPM'e kıyasla daha esnek ve "manuel kontrol" gerektiren bir yapıya sahiptir. Mimari olarak pek "kullanıcı dostu" değildir ancak hala daha Linux ekosisteminde uyumluluğu en yüksek paket yönetim sistemidir.
+msgstr "DPKG (Debian Package); Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Kali Linux ve Raspberry Pi OS gibi pek çok dağıtımın paket yönetim sistemidir. DPKG neredeyse her zaman APT (Advanced Package Tool) paket yöneticisi ile kullanılır. DPKG/APT RPM'e kıyasla daha esnek ve \\\"manuel kontrol\\\" gerektiren bir yapıya sahiptir. Mimari olarak pek \\\"kullanıcı dostu\\\" değildir ancak hala daha Linux ekosisteminde uyumluluğu en yüksek paket yönetim sistemidir."
 
 #: app/src/wropasi/dashboard.py:62
 msgid ""
@@ -287,7 +287,7 @@ msgid ""
 "system, wropasi offers GUI or terminal installation; on incompatible systems "
 "it explains the mismatch, guards against source RPM (.src.rpm) confusion, "
 "and suggests universal alternatives or alien conversion."
-msgstr "RPM (Red Hat Package Manger); Fedora, Red Hat Enterprise Linux, CentOS, Rocky Linux, AlmaLinux, Nobara ve openSUSE dağıtımları tarafından kullanılan yerel paket yönetim sistemidir. RPM paketleri; DNF (Fedora) veya Zypper (openSUSE) paket yöneticileri RPM tabanlıdır ve .rpm paket formatlarıyla çalışır. RPM, muadili APT/DPKG'ye kıyasla açık ara bağımlılık çözmede daha iyidir ve APT'ye kıyasla çok daha "akıllıdır". Uyumluluğu DPKG kadar geniştir ancak özellikle yeni çıkan bazı yazılımlar hala daha sıkça ilk olarak .deb paketi olarak dağıtılır. 
+msgstr "RPM (Red Hat Package Manger); Fedora, Red Hat Enterprise Linux, CentOS, Rocky Linux, AlmaLinux, Nobara ve openSUSE dağıtımları tarafından kullanılan yerel paket yönetim sistemidir. RPM paketleri; DNF (Fedora) veya Zypper (openSUSE) paket yöneticileri RPM tabanlıdır ve .rpm paket formatlarıyla çalışır. RPM, muadili APT/DPKG'ye kıyasla açık ara bağımlılık çözmede daha iyidir ve APT'ye kıyasla çok daha \\\"akıllıdır\\\". Uyumluluğu DPKG kadar geniştir ancak özellikle yeni çıkan bazı yazılımlar hala daha sıkça ilk olarak .deb paketi olarak dağıtılır."
 
 #: app/src/wropasi/dashboard.py:79
 msgid ""
@@ -298,7 +298,7 @@ msgid ""
 "already installed, it opens your software center or provides the exact "
 "flatpak install command. If Flatpak is missing, wropasi offers to install it "
 "for you via PackageKit or your native package manager."
-msgstr "Linux'un evrensel paket yöneticisine merhaba diyin! Flatpak yazılımları sisteminizden izole bir kum havuzunda çalıştırır ve bu sayede neredeyse her Linux dağıtımında çalışır. Flathub üzerinden Flatpak paketleri keşfedilebilir ve indirilebilir. Flatapak paketleri yerel paket yöneticilerine kıyasla biraz daha hantal olabilir, sistem temasını takip etmeyebilir veya sistemin belirli özelliklerinden muaf kalabilir. (Tabii ki paket izinleri kontrol edilebilir.) Ancak bariz sebeplerden ötürü Linux'un uyumluluğu en yüksek paket yöneticisidir ve diğerlerine kıyasla daha "güvenlidir."
+msgstr "Linux'un evrensel paket yöneticisine merhaba diyin! Flatpak yazılımları sisteminizden izole bir kum havuzunda çalıştırır ve bu sayede neredeyse her Linux dağıtımında çalışır. Flathub üzerinden Flatpak paketleri keşfedilebilir ve indirilebilir. Flatapak paketleri yerel paket yöneticilerine kıyasla biraz daha hantal olabilir, sistem temasını takip etmeyebilir veya sistemin belirli özelliklerinden muaf kalabilir. (Tabii ki paket izinleri kontrol edilebilir.) Ancak bariz sebeplerden ötürü Linux'un uyumluluğu en yüksek paket yöneticisidir ve diğerlerine kıyasla daha \"güvenlidir.\""
 
 #: app/src/wropasi/dashboard.py:95
 msgid ""
@@ -309,7 +309,7 @@ msgid ""
 "present on your device: when available, it guides you to install the local "
 "snap with the appropriate flags; when missing, it explains how to enable "
 "snapd or find the app elsewhere."
-msgstr "Snap, Canonical tarafından geliştirilen ve arka planda snapd servisiyle çalışan evrensel, kendi kendine yeten bir paket formatıdır. Her .snap dosyası bağımlılıkları ve kısıtlama politikasıyla birlikte paketlenmiş salt okunur bir SquashFS imajıdır; bu sayede snapd etkinleştirilmiş Ubuntu ve diğer dağıtımlarda çalışır. wropasi cihazınızda snapd olup olmadığını algılar: kuruluysa yerel snap dosyasını uygun bayraklarla kurmanıza rehberlik eder; eksikse snapd'yi nasıl etkinleştireceğinizi veya uygulamayı başka nerede bulabileceğinizi açıklar."
+msgstr "Snap, Canonical tarafından geliştirilen ve arka planda snapd servisiyle çalışan evrensel, kendi kendine yeten bir paket formatıdır. Her .snap dosyası bağımlılıkları ve kısıtlama politikasıyla birlikte paketlenmiş salt okunur bir SquashFS imajıdır; bu sayede snapd etkinleştirilmiş Ubuntu ve diğer dağıtımlarda çalışır. Flatpak gibi evrensel olsa da çok daha az yaygın ve genelde sadece Ubuntu ekosisteminde kullanılan bir paket yöneticisidir."
 
 #: app/src/wropasi/dashboard.py:111
 msgid ""
@@ -320,7 +320,7 @@ msgid ""
 "only the safe user execute bit), optionally remembers trusted files using "
 "SHA-256 tamper verification, and integrates smoothly with Gear Lever for "
 "desktop menu management."
-msgstr "AppImage, root yetkisi veya sistem genelinde kurulum gerektirmeyen taşınabilir tek dosya uygulama formatıdır; dosyayı çalıştırılabilir olarak işaretleyip doğrudan başlatabilirsiniz. Yeni kullanıcılar genellikle bir kurulum sihirbazı bekleyerek AppImage'a çift tıkladığı için wropasi bunun ne olduğunu açıklar, yalnızca güvenli kullanıcı çalıştırma bitini vererek doğrudan başlatmanıza izin verir, isteğe bağlı olarak SHA-256 doğrulamasıyla güvenilen dosyaları hatırlar ve masaüstü menüsü yönetimi için Gear Lever ile sorunsuz bütünleşir."
+msgstr "AppImage, root yetkisi veya sistem genelinde kurulum gerektirmeyen taşınabilir tek dosya uygulama formatıdır; dosyayı çalıştırılabilir olarak işaretleyip doğrudan başlatabilirsiniz."
 
 #: app/src/wropasi/dashboard.py:126
 msgid ""
@@ -331,7 +331,7 @@ msgid ""
 "package metadata (even inside zstd archives), validates CPU architecture, "
 "and offers sudo pacman -U on Arch-based systems or clear alternatives "
 "everywhere else."
-msgstr "Arch Linux ve türevleri (Manjaro, EndeavourOS, CachyOS, Garuda, Artix ve BlackArch), içinde .PKGINFO bildirimi bulunan .pkg.tar.zst (veya eski .xz/.gz/.bz2) uzantılı sıkıştırılmış tar arşivleri kullanır. Pacman bu paketleri yuvarlanan sürüm bağımlılıklarıyla doğrudan yönetir. wropasi paket üst verilerini (zstd arşivleri dahil) inceler, işlemci mimarisini doğrular ve Arch tabanlı sistemlerde sudo pacman -U komutunu, diğer sistemlerde ise anlaşılır alternatifleri sunar."
+msgstr "Arch Linux ve Arch tabanlı (CachyOS, Manhjaro, EndeavourOS gibi) dağıtımlarda, içinde .PKGINFO bildirimi bulunan .pkg.tar.zst (veya eski .xz/.gz/.bz2) uzantılı sıkıştırılmış tar arşivlerini paket olarak kullanır. Bu paketler Pacman paket yöneticisi (oyun olan değil) ile yönetilir ve yüklenir. Pacman minimal ve KISS felsefesine uygun bir yapı sunar ama pek kullanıcı dostu değildir."
 
 #: app/src/wropasi/dashboard.py:141
 msgid ""
@@ -341,7 +341,7 @@ msgid ""
 "archive. wropasi warns users to always inspect PKGBUILD files before running "
 "them, shows the makepkg -si workflow on Arch systems, and explains why these "
 "scripts cannot be installed on other distros."
-msgstr "PKGBUILD önceden derlenmiş bir ikili paket değildir; makepkg ve Arch Kullanıcı Deposu (AUR) tarafından kaynak kodunu indirmek, sağlama toplamlarını doğrulamak, yazılımı derlemek ve pacman ile kurulabilir bir arşiv üretmek için kullanılan bir kabuk derleme tarifidir. wropasi, çalıştırmadan önce PKGBUILD dosyalarını her zaman incelemeniz konusunda sizi uyarır, Arch sistemlerinde makepkg -si akışını gösterir ve bu betiklerin diğer dağıtımlarda neden doğrudan kurulamayacağını açıklar."
+msgstr ".PKGBUILD, genel olarak AUR üzerinden (Arch User Repository) elde edilen ve derlenmemiş paket tarifleri içeren bir dosyadır, bu dosyalar Arch Linux ve Arch tabanlı dağıtımlarda sisteme yüklenebilir. Genelde \"paru\" veya \"yay\" gibi AUR yöneticileri ile sisteme yüklenir."
 
 #: app/src/wropasi/dashboard.py:155
 msgid ""
@@ -350,7 +350,7 @@ msgid ""
 "Linux as well as older Solus releases. wropasi reads metadata.xml to "
 "distinguish whether a .pisi archive belongs to Pisi Linux or Solus, ensuring "
 "you never accidentally receive a compatible badge for the wrong ecosystem."
-msgstr ".pisi formatı, ilk olarak Pardus için oluşturulan ve günümüzde Pisi Linux ile eski Solus sürümlerinde kullanılan, içinde metadata.xml tanımlayıcısı ve paket dosyaları barındıran ZIP tabanlı bir pakettir. wropasi, bir .pisi arşivinin Pisi Linux'a mı yoksa Solus'a mı ait olduğunu anlamak için metadata.xml dosyasını okur ve yanlış ekosisteme uyumlu rozeti verilmesini engeller."
+msgstr ".pisi formatı, ilk olarak Pardus için oluşturulan ve günümüzde Pisi Linux ile eski Solus sürümlerinde kullanılan, içinde metadata.xml tanımlayıcısı ve paket dosyaları barındıran ZIP tabanlı bir pakettir. Nostaljik olsa da artık eski ve neredeyse hiç tercih edilmeyen bir paket yöneticisidir."
 
 #: app/src/wropasi/dashboard.py:169
 msgid ""
@@ -360,7 +360,7 @@ msgid ""
 "wropasi provides the sudo eopkg it installation path and software center "
 "handoff; on other systems it clearly explains the incompatibility and points "
 "to universal alternatives."
-msgstr "eopkg, yalnızca Solus Linux tarafından kullanılan ve PiSi paket formatının modern evrimi olan bir formattır. .pisi gibi .eopkg dosyası da XML üst verilerini (ad, sürüm, mimari ve bağımlılıklar) barındıran yapılandırılmış bir arşivdir. Solus üzerinde wropasi sudo eopkg it komutunu ve yazılım merkezi aktarımını sunar; diğer sistemlerde ise uyumsuzluğu açıkça anlatıp evrensel alternatiflere yönlendirir."
+msgstr "eopkg, yalnızca Solus Linux tarafından kullanılan ve PiSi paket yöneticisinin modern bir çatalıdır. .pisi gibi .eopkg dosyası da metadata.xml barındıran yapılandırılmış bir arşivdir. Solus Linux'ta kullanılır ve \"herhangi bir paket yöneticisidir."
 
 #: app/src/wropasi/dashboard.py:183
 msgid ""
@@ -370,7 +370,7 @@ msgid ""
 "parses props.plist (supporting zstd archives as well), handles musl "
 "architecture tokens, and prepares the proper local-repository xbps-install "
 "-R command on Void."
-msgstr "XBPS (X İkili Paket Sistemi), Void Linux için hem glibc hem de musl mimarilerinde tasarlanmış hızlı ve bağımsız bir paket yöneticisidir. Bir .xbps dosyası içinde props.plist üst veri dosyası bulunan sıkıştırılmış bir tar arşividir. wropasi props.plist dosyasını ayrıştırır (zstd arşivleri dahil), musl mimari etiketlerini tanır ve Void üzerinde doğru yerel depo xbps-install -R komutunu hazırlar."
+msgstr "XBPS (X İkili Paket Sistemi), Void Linux için hem glibc hem de musl mimarilerinde çalışan hızlı ve bağımsız bir paket yöneticisidir. Bir .xbps dosyası içinde props.plist metadata dosyası bulunan sıkıştırılmış bir tar arşividir. XBPS hızlı ve minimal bir paket yöneticisidr ama Pacman'e kıyasla sizi \"daha az yorar."
 
 #: app/src/wropasi/dashboard.py:197
 msgid ""
@@ -380,7 +380,7 @@ msgid ""
 "also uses the .apk extension, wropasi inspects the archive contents to "
 "reliably separate Alpine packages from Android APKs (ZIP archives containing "
 "AndroidManifest.xml)."
-msgstr "Alpine Linux, musl libc ve BusyBox kullanan minimal, güvenlik odaklı ve konteyner tabanlı sistemler için geliştirilmiş hafif .apk arşivleri (.PKGINFO bildirimli ardışık gzip/tar akışları) kullanır. Android de .apk uzantısını kullandığından wropasi arşiv içeriğini inceleyerek Alpine paketlerini Android APK dosyalarından (AndroidManifest.xml içeren ZIP arşivleri) güvenilir biçimde ayırt eder."
+msgstr "Alpine Linux, musl libc ve BusyBox kullanan minimal, güvenlik odaklı ve konteyner tabanlı sistemler için geliştirilmiş hafif .apk arşivleri (.PKGINFO bildirimli ardışık gzip/tar akışları) kullanır. Android de .apk uzantısını kullandığından wropasi arşiv içeriğini inceleyerek Alpine paketlerini Android APK dosyalarından (AndroidManifest.xml içeren ZIP arşivleri) güvenilir biçimde ayırt eder. Çok minimal ve hızlı bir paket yöneticisidir."
 
 #: app/src/wropasi/dashboard.py:210
 msgid ""
@@ -435,7 +435,7 @@ msgid ""
 "DNF, Zypper, Pacman, and more). Graphical software centers and wropasi "
 "itself rely on PackageKit to query, install, and manage packages "
 "consistently without needing distribution-specific GUI frontends."
-msgstr "PackageKit, dağıtımınızın yerel paket yöneticisinin (APT, DNF, Zypper, Pacman vb.) üzerinde çalışan birleşik bir D-Bus servisi ve pkcon komut satırı aracı sağlar. Grafiksel yazılım merkezleri ve wropasi'nin kendisi, dağıtıma özel arayüzlere bağımlı olmadan paket sorgulamak, kurmak ve yönetmek için PackageKit'ten yararlanır."
+msgstr "PackageKit, dağıtımınızın yerel paket yöneticisinin (APT, DNF, Zypper, Pacman vb.) üzerinde çalışan birleşik bir D-Bus servisi ve pkcon komut satırı aracı sağlar. Grafiksel yazılım merkezleri ve wropasi'nin kendisi, dağıtıma özel arayüzlere bağımlı olmadan paket sorgulamak, kurmak ve yönetmek için PackageKit'ten yararlanır. Yani packagekit yazılım istekleri ve paket yöneticiniz arasında bir çevirmendir."
 
 #: app/src/wropasi/dashboard.py:245
 msgid ""
@@ -444,7 +444,7 @@ msgid ""
 "plugins) Snap. Installing it gives you a complete visual interface that "
 "wropasi can hand compatible packages and companion tool installations over "
 "to."
-msgstr "GNOME Software; PackageKit yerel depolarını, yerel .deb/.rpm dosyalarını, Flatpak'i ve (eklentilerle) Snap'i destekleyen kullanıcı dostu bir grafiksel uygulama mağazasıdır. Kurduğunuzda wropasi'nin uyumlu paketleri ve yardımcı araç kurulumlarını devredebileceği eksiksiz bir görsel arayüze sahip olursunuz."
+msgstr "GNOME Software; PackageKit yerel depolarını, yerel .deb/.rpm dosyalarını, Flatpak'i ve (eklentilerle) Snap'i destekleyen kullanıcı dostu bir grafiksel uygulama mağazasıdır. Kurduğunuzda wropasi'nin uyumlu paketleri ve yardımcı araç kurulumlarını devredebileceği eksiksiz bir görsel arayüze sahip olursunuz." KDE'deki kardeşi "Discover" gibi buda oldukça hantaldır ama iş görür.
 
 #: app/src/wropasi/dashboard.py:250
 msgid ""
@@ -453,7 +453,7 @@ msgid ""
 "icons, creates desktop menu entries, and supports in-place updates. It is "
 "installed from Flathub via Flatpak and integrates directly with wropasi's "
 "AppImage dialog."
-msgstr "Gear Lever, AppImage dosyalarını yönetmek için geliştirilmiş özel bir araçtır. AppImage dosyalarını tek bir klasörde toplar, çalıştırma izinlerini güvenle ayarlar, simgeleri çıkarır, masaüstü menü girdileri oluşturur ve yerinde güncellemeyi destekler. Flathub üzerinden Flatpak ile kurulur ve wropasi'nin AppImage penceresiyle doğrudan bütünleşir."
+msgstr "Gear Lever, AppImage dosyalarını yönetmek için geliştirilmiş özel bir araçtır. AppImage dosyalarını tek bir klasörde toplar, çalıştırma izinlerini güvenle ayarlar, simgeleri çıkarır, masaüstü menü girdileri oluşturur ve otomatik güncellemeyi destekler. Flathub üzerinden kurulur ve wropasi'nin AppImage penceresiyle doğrudan bütünleşir."
 
 #: app/src/wropasi/dashboard.py:363
 msgid "Refresh System Information"
@@ -1653,3 +1653,407 @@ msgstr ""
 
 msgid "Report a Bug"
 msgstr "Hata Bildir"
+
+#: new handler
+msgid "<b>{name}</b> is a desktop entry file. Desktop entries can launch arbitrary commands, so inspect the Exec line before trusting it."
+msgstr "<b>{name}</b> bir masaüstü girdisi dosyasıdır. Masaüstü girdileri rastgele komutlar başlatabilir; bu nedenle güvenmeden önce Exec satırını inceleyin."
+
+#: new handler
+msgid "Validate Desktop Entry"
+msgstr "Masaüstü Girdisini Doğrula"
+
+#: new handler
+msgid "Run this command to validate the desktop entry file:"
+msgstr "Masaüstü girdisi dosyasını doğrulamak için bu komutu çalıştırın:"
+
+#: new handler
+msgid "Open with Default Application"
+msgstr "Varsayılan Uygulamayla Aç"
+
+#: new handler
+msgid "Open Desktop Entry"
+msgstr "Masaüstü Girdisini Aç"
+
+#: new handler
+msgid "Nothing is launched silently. Run this command only if you trust this file."
+msgstr "Hiçbir şey sessizce başlatılmaz. Bu komutu yalnızca dosyaya güveniyorsanız çalıştırın."
+
+#: new handler
+msgid "Open in Editor"
+msgstr "Düzenleyicide Aç"
+
+#: new handler
+msgid "Open the desktop entry in your default text editor:"
+msgstr "Masaüstü girdisini varsayılan metin düzenleyicinizde açın:"
+
+#: new handler
+msgid "Desktop Entry — Review Before Launching"
+msgstr "Masaüstü Girdisi — Başlatmadan Önce İnceleyin"
+
+#: new handler
+msgid "Inspect Exec Command"
+msgstr "Exec Komutunu İncele"
+
+#: new handler
+msgid "Desktop Entry Exec Command"
+msgstr "Masaüstü Girdisi Exec Komutu"
+
+#: new handler
+msgid "This is the command recorded in the desktop entry. Nothing is executed automatically; review it before running."
+msgstr "Bu, masaüstü girdisinde kayıtlı komuttur. Hiçbir şey otomatik çalıştırılmaz; çalıştırmadan önce inceleyin."
+
+#: new handler
+msgid "Entry type: <b>{type}</b>."
+msgstr "Girdi türü: <b>{type}</b>."
+
+#: new handler
+msgid "Inspect Script Syntax"
+msgstr "Betik Sözdizimini İncele"
+
+#: new handler
+msgid "Inspect Shell Script"
+msgstr "Kabuk Betiğini İncele"
+
+#: new handler
+msgid "Check the script without executing it:"
+msgstr "Betiği çalıştırmadan denetleyin:"
+
+#: new handler
+msgid "Make Executable and Run in Terminal"
+msgstr "Çalıştırılabilir Yap ve Uçbirimde Çalıştır"
+
+#: new handler
+msgid "Run Shell Script"
+msgstr "Kabuk Betiğini Çalıştır"
+
+#: new handler
+msgid "Shell scripts can change your system or run any command. Read the script carefully before running this command."
+msgstr "Kabuk betikleri sisteminizi değiştirebilir veya herhangi bir komutu çalıştırabilir. Bu komutu çalıştırmadan önce betiği dikkatlice okuyun."
+
+#: new handler
+msgid "Open Shell Script"
+msgstr "Kabuk Betiğini Aç"
+
+#: new handler
+msgid "Open the script in your default editor:"
+msgstr "Betiği varsayılan düzenleyicinizde açın:"
+
+#: new handler
+msgid "Copy Path"
+msgstr "Yolu Kopyala"
+
+#: new handler
+msgid "Copy Script Path"
+msgstr "Betik Yolunu Kopyala"
+
+#: new handler
+msgid "Copy the path to this shell script:"
+msgstr "Bu kabuk betiğinin yolunu kopyalayın:"
+
+#: new handler
+msgid "Shell Script — Inspect Before Running"
+msgstr "Kabuk Betiği — Çalıştırmadan Önce İnceleyin"
+
+#: new handler
+msgid "<b>{name}</b> is a shell script, not an installable package. It will never be executed automatically; inspect its contents first."
+msgstr "<b>{name}</b> bir kabuk betiğidir, kurulabilir bir paket değildir. Asla otomatik çalıştırılmaz; önce içeriğini inceleyin."
+
+#: new handler
+msgid "Debian Installer Package (udeb)"
+msgstr "Debian Yükleyici Paketi (udeb)"
+
+#: new handler
+msgid "Inspect Package Metadata"
+msgstr "Paket Üst Verisini İncele"
+
+#: new handler
+msgid "Inspect udeb"
+msgstr "udeb Dosyasını İncele"
+
+#: new handler
+msgid "View control metadata of this udeb:"
+msgstr "Bu udeb dosyasının denetim üst verisini görüntüleyin:"
+
+#: new handler
+msgid "Extract Package"
+msgstr "Paketi Çıkar"
+
+#: new handler
+msgid "Extract udeb"
+msgstr "udeb Dosyasını Çıkar"
+
+#: new handler
+msgid "Extract the contents into a local directory:"
+msgstr "İçeriği yerel bir dizine çıkarın:"
+
+#: new handler
+msgid "Inspect File"
+msgstr "Dosyayı İncele"
+
+#: new handler
+msgid "dpkg-deb is missing; inspect the file directly:"
+msgstr "dpkg-deb yok; dosyayı doğrudan inceleyin:"
+
+#: new handler
+msgid "<b>{name}</b> is a Debian installer micro-package (.udeb) meant for system installers, not for regular desktop installation."
+msgstr "<b>{name}</b>, sistem yükleyicileri için tasarlanmış bir Debian yükleyici mikro paketidir (.udeb); normal masaüstü kurulumu için değildir."
+
+#: new handler
+msgid "Inspect Repository File"
+msgstr "Depo Dosyasını İncele"
+
+#: new handler
+msgid "Inspect Flatpak Repository"
+msgstr "Flatpak Deposunu İncele"
+
+#: new handler
+msgid "View the contents of the repository configuration:"
+msgstr "Depo yapılandırmasının içeriğini görüntüleyin:"
+
+#: new handler
+msgid "Install Flatpak first, then add this repository:"
+msgstr "Önce Flatpak kurun, ardından bu depoyu ekleyin:"
+
+#: new handler
+msgid "Add Flatpak Repository"
+msgstr "Flatpak Deposu Ekle"
+
+#: new handler
+msgid "Add Flatpak Remote"
+msgstr "Flatpak Uzak Deposu Ekle"
+
+#: new handler
+msgid "Run this command to add the repository:"
+msgstr "Depoyu eklemek için bu komutu çalıştırın:"
+
+#: new handler
+msgid "Flatpak Repository Ready"
+msgstr "Flatpak Deposu Hazır"
+
+#: new handler
+msgid "<b>{name}</b> is a Flatpak repository configuration, but Flatpak is not installed on this system."
+msgstr "<b>{name}</b> bir Flatpak depo yapılandırmasıdır, ancak Flatpak bu sistemde kurulu değil."
+
+#: new handler
+msgid "<b>{name}</b> is a Flatpak repository configuration. Flatpak is installed, so you can add this remote."
+msgstr "<b>{name}</b> bir Flatpak depo yapılandırmasıdır. Flatpak kurulu olduğundan bu uzak depoyu ekleyebilirsiniz."
+
+#: new handler
+msgid "Inspect Gentoo File"
+msgstr "Gentoo Dosyasını İncele"
+
+#: new handler
+msgid "View the contents of this Gentoo file:"
+msgstr "Bu Gentoo dosyasının içeriğini görüntüleyin:"
+
+#: new handler
+msgid "Copy the path to this file:"
+msgstr "Bu dosyanın yolunu kopyalayın:"
+
+#: new handler
+msgid "Portage Not Found"
+msgstr "Portage Bulunamadı"
+
+#: new handler
+msgid "Install with Portage"
+msgstr "Portage ile Kur"
+
+#: new handler
+msgid "Gentoo Portage"
+msgstr "Gentoo Portage"
+
+#: new handler
+msgid "Run this command in your terminal:"
+msgstr "Bu komutu uçbiriminizde çalıştırın:"
+
+#: new handler
+msgid "Gentoo Package Ready"
+msgstr "Gentoo Paketi Hazır"
+
+#: new handler
+msgid "<b>{name}</b> is a Gentoo {fmt} file, but emerge/Portage is not available on this system. You can still inspect the file."
+msgstr "<b>{name}</b> bir Gentoo {fmt} dosyasıdır, ancak emerge/Portage bu sistemde kullanılamıyor. Dosyayı yine de inceleyebilirsiniz."
+
+#: new handler
+msgid "<b>{name}</b> is a Gentoo {fmt} file and Portage is available on your system."
+msgstr "<b>{name}</b> bir Gentoo {fmt} dosyasıdır ve Portage sisteminizde kullanılabilir."
+
+#: new handler
+msgid "GnuPG Not Found"
+msgstr "GnuPG Bulunamadı"
+
+#: new handler
+msgid "Inspect PGP Key"
+msgstr "PGP Anahtarını İncele"
+
+#: new handler
+msgid "Show the key identifiers without importing:"
+msgstr "İçe aktarmadan anahtar kimliklerini gösterin:"
+
+#: new handler
+msgid "Import PGP Key"
+msgstr "PGP Anahtarını İçe Aktar"
+
+#: new handler
+msgid "Run this command to import the key into your keyring:"
+msgstr "Anahtarı anahtar halkanıza aktarmak için bu komutu çalıştırın:"
+
+#: new handler
+msgid "Inspect Key File"
+msgstr "Anahtar Dosyasını İncele"
+
+#: new handler
+msgid "gpg is missing; inspect the key file directly:"
+msgstr "gpg yok; anahtar dosyasını doğrudan inceleyin:"
+
+#: new handler
+msgid "PGP Key File"
+msgstr "PGP Anahtar Dosyası"
+
+#: new handler
+msgid "<b>{name}</b> is a PGP/GPG key file, but gpg is not installed on this system."
+msgstr "<b>{name}</b> bir PGP/GPG anahtar dosyasıdır, ancak gpg bu sistemde kurulu değil."
+
+#: new handler
+msgid "<b>{name}</b> is a PGP/GPG key file. Inspect it before importing into your keyring."
+msgstr "<b>{name}</b> bir PGP/GPG anahtar dosyasıdır. Anahtar halkanıza aktarmadan önce inceleyin."
+
+#: new handler
+msgid "Inspect Source Package"
+msgstr "Kaynak Paketi İncele"
+
+#: new handler
+msgid "Inspect Source RPM"
+msgstr "Kaynak RPM Dosyasını İncele"
+
+#: new handler
+msgid "View metadata of the source package:"
+msgstr "Kaynak paketinin üst verisini görüntüleyin:"
+
+#: new handler
+msgid "RPM Build Tools Missing"
+msgstr "RPM Derleme Araçları Eksik"
+
+#: new handler
+msgid "Rebuild with Mock"
+msgstr "Mock ile Yeniden Derle"
+
+#: new handler
+msgid "Rebuild Source RPM"
+msgstr "Kaynak RPM Dosyasını Yeniden Derle"
+
+#: new handler
+msgid "Rebuild the source package with Mock:"
+msgstr "Kaynak paketini Mock ile yeniden derleyin:"
+
+#: new handler
+msgid "Source RPM Ready to Rebuild"
+msgstr "Kaynak RPM Yeniden Derlemeye Hazır"
+
+#: new handler
+msgid "Rebuild with rpmbuild"
+msgstr "rpmbuild ile Yeniden Derle"
+
+#: new handler
+msgid "Rebuild the source package with rpmbuild:"
+msgstr "Kaynak paketini rpmbuild ile yeniden derleyin:"
+
+#: new handler
+msgid "<b>{name}</b> is an RPM source package, but neither rpmbuild nor mock was found on this system."
+msgstr "<b>{name}</b> bir RPM kaynak paketidir, ancak bu sistemde ne rpmbuild ne de mock bulundu."
+
+#: new handler
+msgid "<b>{name}</b> is an RPM source package. It is meant for rebuilding packages from source rather than direct installation."
+msgstr "<b>{name}</b> bir RPM kaynak paketidir. Doğrudan kurulum yerine paketleri kaynaktan yeniden derlemek içindir."
+
+#: new handler
+msgid "View Metadata"
+msgstr "Üst Veriyi Görüntüle"
+
+#: new handler
+msgid "View AppStream Metadata"
+msgstr "AppStream Üst Verisini Görüntüle"
+
+#: new handler
+msgid "View this AppStream metadata file:"
+msgstr "Bu AppStream üst veri dosyasını görüntüleyin:"
+
+#: new handler
+msgid "appstreamcli Not Found"
+msgstr "appstreamcli Bulunamadı"
+
+#: new handler
+msgid "Validate Metadata"
+msgstr "Üst Veriyi Doğrula"
+
+#: new handler
+msgid "Validate AppStream Metadata"
+msgstr "AppStream Üst Verisini Doğrula"
+
+#: new handler
+msgid "Validate the AppStream metadata file:"
+msgstr "AppStream üst veri dosyasını doğrulayın:"
+
+#: new handler
+msgid "AppStream Metadata Ready"
+msgstr "AppStream Üst Verisi Hazır"
+
+#: new handler
+msgid "<b>{name}</b> is AppStream metadata, but appstreamcli is not installed on this system."
+msgstr "<b>{name}</b> AppStream üst verisidir, ancak appstreamcli bu sistemde kurulu değil."
+
+#: new handler
+msgid "<b>{name}</b> is AppStream metadata. appstreamcli is available so you can validate this file."
+msgstr "<b>{name}</b> AppStream üst verisidir. appstreamcli kullanılabilir olduğundan bu dosyayı doğrulayabilirsiniz."
+
+#: new handler
+msgid "Inspect Source Metadata"
+msgstr "Kaynak Üst Verisini İncele"
+
+#: new handler
+msgid "Inspect Debian Source Metadata"
+msgstr "Debian Kaynak Üst Verisini İncele"
+
+#: new handler
+msgid "View the source control file:"
+msgstr "Kaynak denetim dosyasını görüntüleyin:"
+
+#: new handler
+msgid "Debian Source Tools Missing"
+msgstr "Debian Kaynak Araçları Eksik"
+
+#: new handler
+msgid "Extract Source Package"
+msgstr "Kaynak Paketini Çıkar"
+
+#: new handler
+msgid "Extract Debian Source"
+msgstr "Debian Kaynağını Çıkar"
+
+#: new handler
+msgid "Extract and unpack the source package:"
+msgstr "Kaynak paketini çıkarın ve açın:"
+
+#: new handler
+msgid "Build Debian Source Package"
+msgstr "Debian Kaynak Paketini Derle"
+
+#: new handler
+msgid "Run this command to build the package:"
+msgstr "Paketi derlemek için bu komutu çalıştırın:"
+
+#: new handler
+msgid "Debian Source Package Ready"
+msgstr "Debian Kaynak Paketi Hazır"
+
+#: new handler
+msgid "<b>{name}</b> is a Debian source control file, but dpkg-source, debuild and sbuild were not found on this system."
+msgstr "<b>{name}</b> bir Debian kaynak denetim dosyasıdır, ancak bu sistemde dpkg-source, debuild ve sbuild bulunamadı."
+
+#: new handler
+msgid "Build with {tool}"
+msgstr "{tool} ile Derle"
+
+#: new handler
+msgid "<b>{name}</b> is a Debian source control file. Build tooling is available to inspect or build it."
+msgstr "<b>{name}</b> bir Debian kaynak denetim dosyasıdır. İncelemek veya derlemek için derleme araçları kullanılabilir."

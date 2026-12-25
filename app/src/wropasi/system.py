@@ -29,6 +29,7 @@ PM_DISPLAY: dict[str, str] = {
     "eopkg":  "eopkg (Solus)",
     "xbps":   "XBPS (Void)",
     "apk":    "APK (Alpine)",
+    "nix":    "Nix",
 }
 
 PM_BINARIES: dict[str, str] = {
@@ -121,6 +122,8 @@ DISTRO_PM_MAP: dict[str, str] = {
     "void": "xbps",
     # Alpine Linux
     "alpine": "apk",
+    # NixOS
+    "nixos": "nix",
 }
 
 
@@ -208,7 +211,7 @@ def _detect_native_pm_from_os_release() -> str | None:
 
 
 def _detect_native_pm_from_path() -> str | None:
-    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm", "xbps", "apk", "eopkg", "pisi"):
+    for pm in ("pacman", "dnf", "zypper", "apt", "dpkg", "rpm", "xbps", "apk", "eopkg", "pisi", "nix"):
         if shutil.which(PM_BINARIES.get(pm, pm)):
             return pm
     return None
