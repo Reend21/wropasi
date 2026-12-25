@@ -94,4 +94,21 @@
     <glob pattern="*.apk" weight="80"/>
   </mime-type>
 
+  <!-- Nix expression (.nix) -->
+  <mime-type type="application/x-nix">
+    <comment>Nix Expression</comment>
+    <comment xml:lang="tr">Nix İfadesi</comment>
+    <acronym>Nix</acronym>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.nix" weight="80"/>
+  </mime-type>
+
+  <!-- Nix derivation (.drv) -->
+  <mime-type type="application/x-nix-derivation">
+    <comment>Nix Derivation</comment>
+    <comment xml:lang="tr">Nix Türetmesi</comment>
+    <acronym>Nix</acronym>
+    <glob pattern="*.drv" weight="80"/>
+  </mime-type>
+
 </mime-info>

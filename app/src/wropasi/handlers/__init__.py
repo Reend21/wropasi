@@ -22,6 +22,16 @@ from .pisi import PisiHandler
 from .xbps import XbpsHandler
 from .eopkg import EopkgHandler
 from .apk import AlpineApkHandler, is_android_apk
+from .nix import NixHandler
+from .desktop import DesktopEntryHandler
+from .script import ShellScriptHandler
+from .gentoo import GentooHandler
+from .flatpakrepo import FlatpakRepoHandler
+from .srcrpm import SrcRpmHandler
+from .udeb import UdebHandler
+from .appstream import AppStreamHandler
+from .pgp import PgpKeyHandler
+from .debsrc import DebSourceHandler
 
 _HANDLERS: list[BaseFormatHandler] = [
     DebHandler(),
@@ -36,6 +46,16 @@ _HANDLERS: list[BaseFormatHandler] = [
     XbpsHandler(),
     EopkgHandler(),
     AlpineApkHandler(),
+    NixHandler(),
+    DesktopEntryHandler(),
+    ShellScriptHandler(),
+    GentooHandler(),
+    FlatpakRepoHandler(),
+    SrcRpmHandler(),
+    UdebHandler(),
+    AppStreamHandler(),
+    PgpKeyHandler(),
+    DebSourceHandler(),
 ]
 
 _PKGBUILD_HANDLER = next(
@@ -62,7 +82,48 @@ _APK_HANDLER = next(
     handler for handler in _HANDLERS if isinstance(handler, AlpineApkHandler)
 )
 
+_NIX_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, NixHandler)
+)
+
+_DESKTOP_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, DesktopEntryHandler)
+)
+
+_SCRIPT_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, ShellScriptHandler)
+)
+
+_GENTOO_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, GentooHandler)
+)
+
+_FLATPAKREPO_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, FlatpakRepoHandler)
+)
+
+_SRCRPM_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, SrcRpmHandler)
+)
+
+_UDEB_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, UdebHandler)
+)
+
+_APPSTREAM_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, AppStreamHandler)
+)
+
+_PGP_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, PgpKeyHandler)
+)
+
+_DEBSRC_HANDLER = next(
+    handler for handler in _HANDLERS if isinstance(handler, DebSourceHandler)
+)
+
 _ARCH_PKG_PATTERN = re.compile(r"\.pkg\.tar(\.[a-z0-9]+)?$", re.I)
+_GENTOO_GPKG_RE = re.compile(r"\.gpkg\.tar(\.[a-z0-9]+)?$")
 
 _REGISTRY: dict[str, BaseFormatHandler] = {}
 for _handler in _HANDLERS:
@@ -190,11 +251,32 @@ def get_handler(filepath_or_mime: str) -> BaseFormatHandler | None:
             return None
         return _APK_HANDLER
 
-    # These formats share a MIME type with a supported handler or are distinct
-    # non-installable variants; reject them instead of routing to the wrong handler.
+    # Nix expressions (.nix) and derivations (.drv)
+    if basename.lower().endswith((".nix", ".drv")):
+        return _NIX_HANDLER
+
     lower_name = basename.lower()
-    if lower_name.endswith((".udeb", ".src.rpm", ".nosrc.rpm", ".spm", ".flatpakrepo")):
-        return None
+
+    # Extension routing takes priority over generic MIME fallback so formats
+    # that share MIME types with other handlers are not misrouted.
+    if lower_name.endswith(".desktop"):
+        return _DESKTOP_HANDLER
+    if lower_name.endswith((".sh",)):
+        return _SCRIPT_HANDLER
+    if lower_name.endswith((".ebuild", ".gpkg.tar")) or _GENTOO_GPKG_RE.search(lower_name) or lower_name.endswith(".tbz2"):
+        return _GENTOO_HANDLER
+    if lower_name.endswith(".flatpakrepo"):
+        return _FLATPAKREPO_HANDLER
+    if lower_name.endswith((".src.rpm", ".nosrc.rpm", ".spm")):
+        return _SRCRPM_HANDLER
+    if lower_name.endswith(".udeb"):
+        return _UDEB_HANDLER
+    if lower_name.endswith((".metainfo.xml", ".appdata.xml")):
+        return _APPSTREAM_HANDLER
+    if lower_name.endswith((".asc", ".gpg", ".pgp", ".key")):
+        return _PGP_HANDLER
+    if lower_name.endswith((".dsc", ".changes")):
+        return _DEBSRC_HANDLER
 
     mime_type = _detect_mime_type(filepath_or_mime)
     if mime_type is None:
@@ -225,25 +307,7 @@ def get_unsupported_result(filepath: str) -> FormatResult | None:
             close_label=_("OK"),
             close_suggested=True,
         )
-    if lower_name.endswith((".src.rpm", ".nosrc.rpm", ".spm")):
-        fmt_label = ".spm" if lower_name.endswith(".spm") else ".src.rpm"
-        detail = _(
-            "<b>{ext}</b> is an RPM source package meant for building packages from source, "
-            "not for direct desktop installation."
-        )
-    elif lower_name.endswith(".udeb"):
-        fmt_label = ".udeb"
-        detail = _(
-            "<b>{ext}</b> is a Debian installer micro-package (udeb) meant for system installers, "
-            "not for regular user systems."
-        )
-    elif lower_name.endswith(".flatpakrepo"):
-        fmt_label = ".flatpakrepo"
-        detail = _(
-            "<b>{ext}</b> is a Flatpak repository configuration file, not an application package. "
-            "Add it with <b>flatpak remote-add</b> or your software center."
-        )
-    elif lower_name.endswith(".apk") and is_android_apk(filepath):
+    if lower_name.endswith(".apk") and is_android_apk(filepath):
         fmt_label = ".apk (Android)"
         detail = _(
             "<b>{ext}</b> is an Android application package, not a native Linux package. "

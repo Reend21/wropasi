@@ -22,6 +22,7 @@ from wropasi.handlers.appimage import AppImageHandler
 from wropasi.handlers.deb import DebHandler
 from wropasi.handlers.eopkg import EopkgHandler
 from wropasi.handlers.flatpak import FlatpakBundleHandler, FlatpakRefHandler
+from wropasi.handlers.nix import NixHandler
 from wropasi.handlers.pacman import PKGBUILDHandler, PkgTarHandler
 from wropasi.handlers.pisi import PisiHandler
 from wropasi.handlers.rpm import RpmHandler
@@ -44,6 +45,8 @@ class HandlerResolutionTests(unittest.TestCase):
         self.assertIsInstance(get_handler("application/x-xbps"), XbpsHandler)
         self.assertIsInstance(get_handler("application/x-eopkg"), EopkgHandler)
         self.assertIsInstance(get_handler("application/x-alpine-apk"), AlpineApkHandler)
+        self.assertIsInstance(get_handler("application/x-nix"), NixHandler)
+        self.assertIsInstance(get_handler("application/x-nix-derivation"), NixHandler)
 
     def test_real_files_with_magic_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -212,6 +215,74 @@ class MetadataAndRegressionTests(unittest.TestCase):
             unsupported = get_unsupported_result(str(android_path))
             self.assertIsNotNone(unsupported)
             self.assertIn("Android", unsupported.status.body)
+
+    def test_nix_routing_names_and_analysis(self):
+        # Extension routing works even for files that do not exist yet.
+        self.assertIsInstance(get_handler("/tmp/configuration.nix"), NixHandler)
+        self.assertIsInstance(get_handler("/tmp/hello.drv"), NixHandler)
+        self.assertIsInstance(get_handler("/tmp/HELLO.DRV"), NixHandler)
+
+        handler = NixHandler()
+        self.assertEqual(handler.extract_name("/tmp/configuration.nix"), "configuration")
+        self.assertEqual(
+            handler.extract_name(
+                "/nix/store/0123456789abcdefghijklmnopqrstuv-hello-2.12.drv"
+            ),
+            "hello-2.12",
+        )
+        # Fallback to the basename when stripping leaves nothing.
+        self.assertEqual(handler.extract_name("/tmp/.nix"), ".nix")
+
+        # Compatible: native_pm is nix.
+        res_ok = handler.analyze("/tmp/configuration.nix", {"native_pm": "nix"})
+        self.assertEqual(res_ok.status.css_class, "success")
+        self.assertIn("Configuration", res_ok.status.body)
+        cmd_action = next(a for a in res_ok.actions if a.action_type == "command")
+        self.assertIn("nix-build", cmd_action.payload)
+        self.assertIn("/tmp/configuration.nix", cmd_action.payload)
+
+        # Compatible: nix binary present even without native_pm == nix.
+        with mock.patch("shutil.which", return_value="/usr/bin/nix"):
+            res_bin = handler.analyze("/tmp/hello.drv", {"native_pm": "apt"})
+        self.assertEqual(res_bin.status.css_class, "success")
+        cmd_action = next(a for a in res_bin.actions if a.action_type == "command")
+        self.assertIn("nix-store --realise", cmd_action.payload)
+        self.assertIn("/tmp/hello.drv", cmd_action.payload)
+
+        # Paths with spaces are always shell-quoted.
+        with mock.patch("shutil.which", return_value=None):
+            res_quote = handler.analyze(
+                "/tmp/my app.nix", {"native_pm": "nix", "has_nix": True}
+            )
+        cmd_action = next(a for a in res_quote.actions if a.action_type == "command")
+        self.assertIn("'/tmp/my app.nix'", cmd_action.payload)
+
+        # Missing Nix: warning, official download action, and repo search alternative.
+        with mock.patch("shutil.which", return_value=None):
+            res_missing = handler.analyze(
+                "/tmp/<bad>&.nix",
+                {"native_pm": "apt", "has_flatpak": False, "has_snap": False},
+            )
+        self.assertEqual(res_missing.status.css_class, "warning")
+        self.assertIn("Nix is not installed", res_missing.status.title)
+        self.assertIn("&lt;bad&gt;&amp;", res_missing.status.body)
+        self.assertNotIn("<bad>", res_missing.status.body)
+        download = next(a for a in res_missing.actions if a.action_type == "url")
+        self.assertEqual(download.payload, "https://nixos.org/download/")
+        self.assertTrue(
+            any(a.action_type == "repo_search" for a in res_missing.actions)
+        )
+
+        # Missing Nix on a system without a native PM: no repo search action.
+        with mock.patch("shutil.which", return_value=None):
+            res_no_pm = handler.analyze(
+                "/tmp/app.drv",
+                {"native_pm": None, "has_flatpak": False, "has_snap": False},
+            )
+        self.assertEqual(res_no_pm.status.css_class, "warning")
+        self.assertFalse(
+            any(a.action_type == "repo_search" for a in res_no_pm.actions)
+        )
 
     def test_pkgbuild_incompatible_respects_mock_system_info(self):
         with mock.patch("shutil.which", return_value="/usr/bin/makepkg"):

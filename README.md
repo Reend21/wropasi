@@ -42,6 +42,7 @@ Wropasi supports very few package managers. Lets take a look at them.
 -  **AppImage** based package managements
 -  **Snap** based package managements (SNAP)
 -  **Solus and Pisi Linux** based package managements (EOPKG/PISI)
+-  **Nix** based package managements (NIX/.nix/.drv)
   
 ## Development
 
@@ -69,7 +70,7 @@ cd wropasi
 PYTHONPATH=app/src python3 -m wropasi --install
 ```
 
-Make sure `~/.local/bin` is in your `PATH`. Once installed, running supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`, `.pisi`, `.eopkg`, `.xbps`, `.apk`) in your file manager will open `wropasi`, or you can run them via terminal:
+Make sure `~/.local/bin` is in your `PATH`. Once installed, running supported package files (`.deb`, `.rpm`, `.flatpak`, `.flatpakref`, `.snap`, `.AppImage`, `.pkg.tar.*`, `PKGBUILD`, `.pisi`, `.eopkg`, `.xbps`, `.apk`, `.desktop`, `.sh`, `.ebuild`, `.gpkg.tar`, `.tbz2`, `.flatpakrepo`, `.src.rpm`, `.udeb`, `.metainfo.xml`, `.asc`, `.dsc`) in your file manager will open `wropasi`, or you can run them via terminal:
 
 ```bash
 wropasi /path/to/package.deb
