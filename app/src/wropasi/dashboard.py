@@ -59,13 +59,11 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-debian", "debian-logo", "application-vnd.debian.binary-package", "application-x-deb", "drive-harddisk-symbolic")
             ),
             "description": _(
-                "The .deb format is the native binary package format of Debian and its many derivatives, "
-                "including Ubuntu, Linux Mint, Pop!_OS, elementary OS, Zorin OS, Kali Linux, and Raspberry Pi OS. "
-                "Inside a .deb archive are control metadata (dependencies, maintainer scripts, architecture) and "
-                "the filesystem payload installed via dpkg and managed through APT. "
-                "On compatible systems, wropasi hands the package directly to your software center or gives you "
-                "the exact apt command. On non-Debian distributions, wropasi checks CPU architecture, warns you "
-                "before anything breaks, and guides you toward Flathub, Snap Store, or alien conversion when available."
+                "DPKG (Debian Package) is the package management system of many distributions such as Debian, Ubuntu, "
+                "Linux Mint, Pop!_OS, Zorin OS, Kali Linux, and Raspberry Pi OS. DPKG is almost always used with the "
+                "APT (Advanced Package Tool) package manager. Compared to RPM, DPKG/APT has a more flexible structure "
+                "that requires \"manual control\". Architecturally it is not very \"user-friendly\", but it is still the "
+                "package management system with the highest compatibility in the Linux ecosystem."
             ),
         },
         {
@@ -78,12 +76,12 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-fedora", "fedora-logo-icon", "application-x-rpm", "system-software-install-symbolic")
             ),
             "description": _(
-                "RPM (RPM Package Manager) is the native package format used across Fedora, Red Hat Enterprise Linux, "
-                "CentOS Stream, Rocky Linux, AlmaLinux, Nobara, and the openSUSE family (Tumbleweed, Leap, Slowroll). "
-                "RPM packages embed cryptographic headers, dependency specs, and architecture metadata that DNF or Zypper "
-                "resolves against system repositories. When opened on a matching system, wropasi offers GUI or terminal "
-                "installation; on incompatible systems it explains the mismatch, guards against source RPM (.src.rpm) "
-                "confusion, and suggests universal alternatives or alien conversion."
+                "RPM (Red Hat Package Manager) is the native package management system used by Fedora, Red Hat Enterprise "
+                "Linux, CentOS, Rocky Linux, AlmaLinux, Nobara, and openSUSE distributions. RPM packages are managed by "
+                "RPM-based package managers such as DNF (Fedora) or Zypper (openSUSE) and work with the .rpm package "
+                "format. Compared to its counterpart APT/DPKG, RPM is far better at dependency resolution and is much "
+                "\"smarter\" than APT. Its compatibility is as broad as DPKG, but some newly released software is still "
+                "more often distributed first as a .deb package."
             ),
         },
         {
@@ -97,11 +95,12 @@ def _format_pm_descriptions() -> list[dict]:
                 ("application-vnd.flatpak", "flatpak", "org.gnome.Software-symbolic", "application-x-addon-symbolic")
             ),
             "description": _(
-                "Flatpak is a distribution-independent sandboxing framework designed to run the same desktop application "
-                "on almost any Linux system with consistent runtimes and permission isolation. "
-                "wropasi handles both offline bundles (.flatpak) and remote installation references (.flatpakref). "
-                "If Flatpak is already installed, it opens your software center or provides the exact flatpak install command. "
-                "If Flatpak is missing, wropasi offers to install it for you via PackageKit or your native package manager."
+                "Say hello to Linux's universal package manager! Flatpak runs applications in a sandbox isolated from "
+                "your system, so it works on almost every Linux distribution. Flatpak packages can be discovered and "
+                "downloaded through Flathub. Flatpak packages may be a bit bulkier compared to native package managers, "
+                "may not follow the system theme, or may stay exempt from certain system features. (Of course, package "
+                "permissions can be controlled.) But for obvious reasons, it is Linux's most compatible package manager "
+                "and is \"safer\" compared to the others."
             ),
         },
         {
@@ -115,11 +114,11 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-ubuntu", "application-vnd.snap", "snap-store", "folder-download-symbolic")
             ),
             "description": _(
-                "Snap is Canonical's universal self-contained package format backed by the snapd daemon. "
-                "Each .snap file is a read-only SquashFS image bundled with its dependencies and confinement policy, "
-                "allowing it to work across Ubuntu and other distributions where snapd is enabled. "
-                "wropasi detects whether snapd is present on your device: when available, it guides you to install the "
-                "local snap with the appropriate flags; when missing, it explains how to enable snapd or find the app elsewhere."
+                "Snap is a universal, self-contained package format developed by Canonical that works with the snapd "
+                "service in the background. Each .snap file is a read-only SquashFS image packaged together with its "
+                "dependencies and confinement policy; this way it works on Ubuntu and other distributions where snapd "
+                "is enabled. Although it is universal like Flatpak, it is much less common and is a package manager "
+                "generally used only in the Ubuntu ecosystem."
             ),
         },
         {
@@ -133,11 +132,8 @@ def _format_pm_descriptions() -> list[dict]:
                 ("application-vnd.appimage", "application-x-iso9660-appimage", "application-x-executable-symbolic")
             ),
             "description": _(
-                "AppImage is a portable single-file application format that requires no root permissions or system-wide "
-                "installation—you simply mark the file executable and run it. "
-                "Because new users often double-click an AppImage expecting a wizard, wropasi explains what it is, "
-                "lets you launch it directly (setting only the safe user execute bit), optionally remembers trusted files "
-                "using SHA-256 tamper verification, and integrates smoothly with Gear Lever for desktop menu management."
+                "AppImage is a portable single-file application format that does not require root privileges or "
+                "system-wide installation; you can mark the file as executable and launch it directly."
             ),
         },
         {
@@ -150,11 +146,10 @@ def _format_pm_descriptions() -> list[dict]:
                 ("text-x-script-symbolic", "text-x-generic-symbolic")
             ),
             "description": _(
-                "Arch Linux and its derivatives—Manjaro, EndeavourOS, CachyOS, Garuda, Artix, and BlackArch—use "
-                "compressed tar archives ending in .pkg.tar.zst (or legacy .xz/.gz/.bz2) containing a .PKGINFO manifest. "
-                "Pacman manages these packages directly with rolling-release dependencies. "
-                "wropasi inspects the package metadata (even inside zstd archives), validates CPU architecture, "
-                "and offers sudo pacman -U on Arch-based systems or clear alternatives everywhere else."
+                "Arch Linux and Arch-based distributions (such as CachyOS, Manjaro, EndeavourOS) use compressed tar "
+                "archives with the .pkg.tar.zst (or legacy .xz/.gz/.bz2) extension containing a .PKGINFO manifest as "
+                "packages. These packages are managed and installed with the Pacman package manager (not the game). "
+                "Pacman offers a minimal structure in line with the KISS philosophy, but it is not very user-friendly."
             ),
         },
         {
@@ -165,10 +160,9 @@ def _format_pm_descriptions() -> list[dict]:
             "universal": False,
             "icon": _resolve_icon_name(("text-x-script-symbolic", "text-x-generic-symbolic")),
             "description": _(
-                "A PKGBUILD is not a precompiled binary package—it is a shell build recipe used by makepkg and the "
-                "Arch User Repository (AUR) to download source code, verify checksums, compile software, and produce "
-                "a pacman-installable archive. wropasi warns users to always inspect PKGBUILD files before running them, "
-                "shows the makepkg -si workflow on Arch systems, and explains why these scripts cannot be installed on other distros."
+                ".PKGBUILD is a file generally obtained through the AUR (Arch User Repository) that contains uncompiled "
+                "package recipes, and these files can be installed on Arch Linux and Arch-based distributions. They are "
+                "usually installed on the system with AUR managers such as \"paru\" or \"yay\"."
             ),
         },
         {
@@ -181,10 +175,9 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-pisilinux", "pisilinux", "application-x-pisi", "applications-other-symbolic")
             ),
             "description": _(
-                "The .pisi format is a ZIP-based package containing a metadata.xml descriptor and payload files, "
-                "originally created for Pardus and actively used by Pisi Linux as well as older Solus releases. "
-                "wropasi reads metadata.xml to distinguish whether a .pisi archive belongs to Pisi Linux or Solus, "
-                "ensuring you never accidentally receive a compatible badge for the wrong ecosystem."
+                "The .pisi format is a ZIP-based package originally created for Pardus, now used by Pisi Linux and older "
+                "Solus releases, containing a metadata.xml descriptor and package files. Although nostalgic, it is now "
+                "an old and almost never preferred package manager."
             ),
         },
         {
@@ -197,10 +190,9 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-solus", "solus", "application-x-eopkg", "emblem-system-symbolic")
             ),
             "description": _(
-                "eopkg is the modern evolution of the PiSi package format used exclusively by Solus Linux. "
-                "Like .pisi, an .eopkg file is a structured archive containing XML metadata (name, release, architecture, "
-                "and dependencies). On Solus, wropasi provides the sudo eopkg it installation path and software center handoff; "
-                "on other systems it clearly explains the incompatibility and points to universal alternatives."
+                "eopkg is a modern fork of the PiSi package manager used exclusively by Solus Linux. Like .pisi, an "
+                ".eopkg file is a structured archive containing metadata.xml. It is used on Solus Linux and is \"just "
+                "some package manager.\""
             ),
         },
         {
@@ -213,10 +205,10 @@ def _format_pm_descriptions() -> list[dict]:
                 ("distributor-logo-void", "void-logo", "application-x-xbps", "computer-symbolic")
             ),
             "description": _(
-                "XBPS (X Binary Package System) is the fast, independent package manager designed for Void Linux "
-                "on both glibc and musl architectures. An .xbps file is a compressed tar archive containing a "
-                "props.plist metadata file. wropasi parses props.plist (supporting zstd archives as well), handles "
-                "musl architecture tokens, and prepares the proper local-repository xbps-install -R command on Void."
+                "XBPS (X Binary Package System) is a fast and independent package manager for Void Linux that works on "
+                "both glibc and musl architectures. An .xbps file is a compressed tar archive containing a props.plist "
+                "metadata file. XBPS is a fast and minimal package manager, but compared to Pacman it \"tires you out "
+                "less.\""
             ),
         },
         {
@@ -230,9 +222,10 @@ def _format_pm_descriptions() -> list[dict]:
             ),
             "description": _(
                 "Alpine Linux uses lightweight .apk archives (concatenated gzip/tar streams with a .PKGINFO manifest) "
-                "tailored for minimal, security-oriented, and container-based systems powered by musl libc and BusyBox. "
-                "Because Android also uses the .apk extension, wropasi inspects the archive contents to reliably separate "
-                "Alpine packages from Android APKs (ZIP archives containing AndroidManifest.xml)."
+                "developed for minimal, security-oriented, and container-based systems using musl libc and BusyBox. "
+                "Since Android also uses the .apk extension, wropasi inspects the archive contents to reliably distinguish "
+                "Alpine packages from Android APK files (ZIP archives containing AndroidManifest.xml). It is a very "
+                "minimal and fast package manager."
             ),
         },
     ]
@@ -242,10 +235,9 @@ def _tool_descriptions() -> dict[str, str]:
     """Long explanatory descriptions for companion package-management tools."""
     return {
         "flatpak": _(
-            "Flatpak is the most widely adopted universal desktop packaging system on Linux. "
-            "Installing Flatpak enables access to Flathub, where thousands of modern apps are shipped in "
-            "isolated sandboxes with up-to-date dependencies. Whenever a downloaded .deb, .rpm, or other "
-            "native package does not match your distribution, Flatpak is usually the safest and easiest alternative."
+            "Flatpak is Linux's most common universal package manager. Packages installed through Flatpak run in "
+            "isolated sandboxes, and each one uses only its own dependencies. It is user-friendly, reliable, compatible, "
+            "and practical, but it can be a bit \"bulky\" and some applications may require manual permission changes."
         ),
         "snapd": _(
             "Snapd is the background service required to install and run Snap packages from the Snap Store. "
@@ -271,20 +263,22 @@ def _tool_descriptions() -> dict[str, str]:
             "and development packages in a separate user-space container while keeping your base operating system clean and reproducible."
         ),
         "packagekit": _(
-            "PackageKit provides a unified D-Bus service and the pkcon command-line utility that sit on top of your "
-            "distribution's native package manager (APT, DNF, Zypper, Pacman, and more). Graphical software centers "
-            "and wropasi itself rely on PackageKit to query, install, and manage packages consistently without needing "
-            "distribution-specific GUI frontends."
+            "PackageKit provides a unified D-Bus service and the pkcon command-line tool that run on top of your "
+            "distribution's native package manager (APT, DNF, Zypper, Pacman, etc.). Graphical software centers and "
+            "wropasi itself use PackageKit to query, install, and manage packages without depending on "
+            "distribution-specific interfaces. In other words, PackageKit is a translator between software requests "
+            "and your package manager."
         ),
         "gnome-software": _(
-            "GNOME Software is a user-friendly graphical app store that supports PackageKit native repositories, "
-            "local .deb/.rpm files, Flatpak, and (with plugins) Snap. Installing it gives you a complete visual "
-            "interface that wropasi can hand compatible packages and companion tool installations over to."
+            "GNOME Software is a user-friendly graphical app store that supports PackageKit native repositories, local "
+            ".deb/.rpm files, Flatpak, and (with plugins) Snap. When you install it, you get a complete visual interface "
+            "that wropasi can hand compatible packages and companion tool installations over to. Like its KDE sibling "
+            "\"Discover\", it is also quite bulky, but it gets the job done."
         ),
         "gearlever": _(
-            "Gear Lever is a dedicated utility for managing AppImage files. It moves AppImages into a single folder, "
-            "sets executable permissions safely, extracts icons, creates desktop menu entries, and supports in-place "
-            "updates. It is installed from Flathub via Flatpak and integrates directly with wropasi's AppImage dialog."
+            "Gear Lever is a dedicated tool developed for managing AppImage files. It collects AppImage files into a "
+            "single folder, safely sets execute permissions, extracts icons, creates desktop menu entries, and supports "
+            "automatic updates. It is installed from Flathub and integrates directly with wropasi's AppImage window."
         ),
     }
 

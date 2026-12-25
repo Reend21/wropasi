@@ -13,3 +13,13 @@ app/src/wropasi/handlers/pisi.py
 app/src/wropasi/handlers/xbps.py
 app/src/wropasi/handlers/eopkg.py
 app/src/wropasi/handlers/apk.py
+app/src/wropasi/handlers/appstream.py
+app/src/wropasi/handlers/debsrc.py
+app/src/wropasi/handlers/desktop.py
+app/src/wropasi/handlers/flatpakrepo.py
+app/src/wropasi/handlers/gentoo.py
+app/src/wropasi/handlers/nix.py
+app/src/wropasi/handlers/pgp.py
+app/src/wropasi/handlers/script.py
+app/src/wropasi/handlers/srcrpm.py
+app/src/wropasi/handlers/udeb.py
