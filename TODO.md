@@ -15,8 +15,8 @@
 ## REPOSITORY
 
 - [ !STABLE! ] README will be updated.
-- [ NEXT ] Social preview image will be added.
-- [ NEXT ] Issue templates will be created. (Feature Request, Bug and Algorithm)
+- [ !STABLE! ] Social preview image will be added.
+- [ !STABLE! ] Issue templates will be created. (Feature Request, Bug and Algorithm)
 - [ !STABLE! ] Discussions page will be added.
 - [ !STABLE! ] Release tags will be added.
 - [ LATER ] Sponsor button will be added.
